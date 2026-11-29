@@ -1051,19 +1051,28 @@
     }
     const usedGrams = [];
     function rememberGrams(text) {
-      const g = bigrams(normText(text));
-      if (Object.keys(g).length) usedGrams.push(g);
+      const norm = normText(text);
+      const g = bigrams(norm);
+      if (!Object.keys(g).length) return;
+      const runs = {};
+      for (let i = 0; i < norm.length - 5; i++) runs[norm.slice(i, i + 6)] = true;
+      usedGrams.push({ grams: g, runs: runs });
     }
     function tooSimilar(text) {
-      const g = bigrams(normText(text));
+      const norm = normText(text);
+      const g = bigrams(norm);
       const keys = Object.keys(g);
       if (!keys.length) return false;
+      const runs = {};
+      for (let i = 0; i < norm.length - 5; i++) runs[norm.slice(i, i + 6)] = true;
       for (let i = 0; i < usedGrams.length; i++) {
         const o = usedGrams[i];
         let inter = 0;
-        for (let j = 0; j < keys.length; j++) if (o[keys[j]]) inter++;
-        const union = keys.length + Object.keys(o).length - inter;
-        if (union > 0 && inter / union > 0.42) return true;
+        for (let j = 0; j < keys.length; j++) if (o.grams[keys[j]]) inter++;
+        const union = keys.length + Object.keys(o.grams).length - inter;
+        if (union > 0 && inter / union > 0.32) return true;
+        // 세 말투가 사실상 같은 문장인 경우(같은 구절이 길게 걸치는 경우)도 걸러낸다
+        for (const r in runs) if (o.runs[r]) return true;
       }
       return false;
     }
