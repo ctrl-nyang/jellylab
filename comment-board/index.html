@@ -256,6 +256,13 @@
   .c-main { min-width: 0; flex: 1; }
   .c-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
   .c-name { font-size: 12.5px; font-weight: 800; color: #3a332d; letter-spacing: -.2px; }
+  .c-tag {
+    font-size: 9.5px; font-weight: 800; letter-spacing: -.1px;
+    padding: 1.5px 6px; border-radius: 999px; vertical-align: 1px;
+    border: 1px solid transparent;
+  }
+  .c-tag.tip { color: #8a6a12; background: #fdf4d7; border-color: #f2e3ae; }
+  .c-tag.lens { color: #3c5a86; background: #e9f0fa; border-color: #d3e0f2; }
   .c-time { font-size: 10.5px; color: #aaa092; font-variant-numeric: tabular-nums; }
   .c-text { margin: 3px 0 0; font-size: 13.8px; line-height: 1.6; color: #3b352f; white-space: pre-wrap; }
   .typing { display: flex; align-items: center; gap: 8px; padding: 2px 0 2px 2px; animation: fadeIn .3s ease both; }
@@ -604,10 +611,10 @@
     { name: "야근중인 7년차", emoji: "🌙", voice: "dry" },
     { name: "팩폭러인데 내 편", emoji: "🧊", voice: "dry" },
     { name: "월급루팡 팀장", emoji: "💸", voice: "dry" },
-    { name: "경리과 김대리", emoji: "🧾", voice: "dry" },
     { name: "퇴근 3분 전 대리", emoji: "🕒", voice: "dry" },
-    { name: "이직 준비 3년차", emoji: "📚", voice: "dry" },
     { name: "연봉협상 대기중", emoji: "📈", voice: "dry" },
+    { name: "새벽 배달 라이더", emoji: "🛵", voice: "dry" },
+    { name: "월요병 만성환자", emoji: "😵‍💫", voice: "dry" },
     { name: "과몰입 F언니", emoji: "💐", voice: "warm" },
     { name: "무한긍정 담당", emoji: "🌻", voice: "warm" },
     { name: "지나가던 냥집사", emoji: "🐱", voice: "warm" },
@@ -615,6 +622,8 @@
     { name: "새벽감성 대학생", emoji: "🌃", voice: "warm" },
     { name: "카페 사장님", emoji: "☕", voice: "warm" },
     { name: "엄마 친구 아들", emoji: "🧑‍🍳", voice: "warm" },
+    { name: "고양이 3마리 집사", emoji: "🐈", voice: "warm" },
+    { name: "옆자리 사수", emoji: "🪑", voice: "warm" },
     { name: "유쾌한 드립러", emoji: "🤡", voice: "fun" },
     { name: "떡볶이 두 그릇", emoji: "🍜", voice: "fun" },
     { name: "노래방 18번", emoji: "🎤", voice: "fun" },
@@ -622,21 +631,26 @@
     { name: "취미 부자", emoji: "🎨", voice: "fun" },
     { name: "회의실 러버", emoji: "📎", voice: "fun" },
     { name: "헬스장 3일차", emoji: "🏋️", voice: "fun" },
-    { name: "조용한 관찰자", emoji: "👀", voice: "calm" },
-    { name: "새벽 2시 라디오", emoji: "📻", voice: "calm" },
-    { name: "산책 1만 보", emoji: "🚶", voice: "calm" },
-    { name: "번아웃 직전 사원", emoji: "🫠", voice: "calm" },
-    { name: "다이어트 12년차", emoji: "🥗", voice: "calm" },
-    { name: "퇴근길 지하철러", emoji: "🚇", voice: "calm" },
-    { name: "고양이 3마리 집사", emoji: "🐈", voice: "warm" },
-    { name: "동네 헬스 트레이너", emoji: "🧢", voice: "fun" },
-    { name: "책상 정리 장인", emoji: "🗂️", voice: "calm" },
-    { name: "새벽 배달 라이더", emoji: "🛵", voice: "dry" },
     { name: "어른이 3호", emoji: "🍼", voice: "fun" },
-    { name: "월요병 만성환자", emoji: "😵‍💫", voice: "dry" },
     { name: "칼퇴 요정", emoji: "🧚", voice: "fun" },
-    { name: "무념무상 직장인", emoji: "🫥", voice: "calm" },
-    { name: "옆자리 사수", emoji: "🪑", voice: "warm" }
+    { name: "번아웃 직전 사원", emoji: "🫠", voice: "calm" },
+    { name: "퇴근길 지하철러", emoji: "🚇", voice: "calm" },
+    { name: "조용한 관찰자", emoji: "👀", voice: "lens" },
+    { name: "새벽 2시 라디오", emoji: "📻", voice: "lens" },
+    { name: "산책 1만 보", emoji: "🚶", voice: "lens" },
+    { name: "무념무상 직장인", emoji: "🫥", voice: "lens" },
+    { name: "10년 뒤의 나", emoji: "🔭", voice: "lens" },
+    { name: "인생 2회차", emoji: "🎞️", voice: "lens" },
+    { name: "먼 데서 온 사람", emoji: "🧳", voice: "lens" },
+    { name: "경리과 김대리", emoji: "🧾", voice: "tip" },
+    { name: "이직 준비 3년차", emoji: "📚", voice: "tip" },
+    { name: "동네 헬스 트레이너", emoji: "🧢", voice: "tip" },
+    { name: "다이어트 12년차", emoji: "🥗", voice: "tip" },
+    { name: "책상 정리 장인", emoji: "🗂️", voice: "tip" },
+    { name: "꿀팁 수집가", emoji: "💡", voice: "tip" },
+    { name: "10년차 과장님", emoji: "📊", voice: "tip" },
+    { name: "가계부 5년차", emoji: "🧮", voice: "tip" },
+    { name: "수면 연구원", emoji: "😴", voice: "tip" }
   ];
 
   const TOPICS = [
@@ -748,7 +762,32 @@
       ["dry", "p", "이거는 진짜 축하할 일임. 오늘은 그 기분 그대로 계셈."],
       ["warm", "p", "좋은 일은 나누면 더 커져요. 들어 주셔서 저도 기뻐요."],
       ["fun", "p", "오늘 님 좀 멋짐 ㅋㅋ 인정."],
-      ["calm", "p", "이 기분을 어디 적어 두세요. 힘든 날 꺼내 보라고요."]
+      ["calm", "p", "이 기분을 어디 적어 두세요. 힘든 날 꺼내 보라고요."],
+
+      ["tip", "work", "회의 끝나면 결론·할 일·담당자 세 줄만 적어 두셈. 다음 회의가 확 짧아짐."],
+      ["tip", "work", "퇴근 후 업무 메신저 알림은 꺼 두는 게 좋음. 회복 속도가 눈에 띄게 달라짐."],
+      ["tip", "work", "보고서는 결론부터 쓰고 근거를 뒤에 붙이면 수정 요청이 절반으로 줄어듦."],
+      ["tip", "work", "상사에겐 'A·B 중 뭐가 먼저인가요' 한 줄로 물으면 일이 덜 꼬임."],
+      ["tip", "tired", "잠들기 30분 전에 폰을 침대 밖에 두는 것만으로도 잠드는 시간이 줄어듦."],
+      ["tip", "money", "카드값은 결제일이 아니라 사용일 기준으로 보셈. 새는 곳이 바로 보임."],
+      ["tip", "health", "병원 갈 땐 증상 시작일, 언제 심한지, 먹은 약을 메모해 가면 진료가 훨씬 빨라짐."],
+      ["tip", "diet", "식사 시작할 때 단백질 먼저 먹으면 후반 폭식이 줄어듦. 계란·두부면 충분함."],
+      ["tip", "study", "공부는 25분 집중·5분 휴식으로 끊어 가는 게 오래 앉아 있는 것보다 남음."],
+      ["tip", "love", "불안할 땐 추측을 길게 하는 대신 '저는 이렇게 느꼈어요' 한 문장으로 물어보셈."],
+      ["tip", 0, "고민이 클수록 '내가 바꿀 수 있는 것 / 없는 것' 두 칸으로 나눠 적어 보셈. 절반이 정리됨."],
+      ["tip", 0, "중요한 결정은 배고플 때나 밤늦게 하지 말고 다음 날 아침에 한 번 더 보셈."],
+      ["tip", "alone", "혼자인 저녁엔 누군가에게 짧은 안부 하나 보내 보셈. 연결감은 생각보다 빨리 돌아옴."],
+      ["tip", "happy", "좋은 일은 그날 한 줄이라도 적어 두셈. 힘든 날 꺼내 보면 그게 제일 큰 힘이 됨."],
+
+      ["lens", "work", "회사에서의 나는 역할이고, 퇴근한 뒤의 내가 본체임. 오늘 평가받은 건 역할이지 사람이 아님."],
+      ["lens", 0, "그 사람의 말은 그 사람의 조급함이지 님에 대한 평가가 아님. 대부분 자기 사정에서 나온 말임."],
+      ["lens", 0, "지금 이 일이 10년 뒤에도 중요할까 생각해 보면, 대부분의 오늘은 생각보다 작은 하루임."],
+      ["lens", "worry", "선택이 어려운 건 못 골라서가 아니라 둘 다 아까워서일 수 있음. 그럼 덜 아픈 쪽을 고르면 됨."],
+      ["lens", "tired", "쉬고 싶은 마음은 게으름이 아니라 몸이 보내는 계산임. 오늘은 그 계산을 믿어도 됨."],
+      ["lens", "love", "상대의 답장 속도는 님의 가치와 무관함. 사람마다 속도가 다를 뿐임."],
+      ["lens", "diet", "몸은 저울 숫자 하나로 설명되지 않음. 잠·수분·주기만 바뀌어도 숫자는 흔들림."],
+      ["lens", 0, "잘 안 풀린 게 아니라 아직 안 끝난 것임. 끝난 게 아니면 평가도 아직 못 함."],
+      ["lens", "alone", "혼자 있는 시간은 비어 있는 게 아니라, 님 것으로만 채워도 되는 시간임."]
     ],
 
     thread: [
@@ -805,7 +844,27 @@
       ["warm", "p", "이런 소식은 꼭 널리 알려야 해요! 진심으로 축하드려요 🎉"],
       ["fun", "p", "와! 오늘 님 하루 최고네요 😆"],
       ["calm", "p", "좋은 일을 알아보는 마음도 능력이에요. 축하해요 🌸"],
-      ["dry", "p", "잘 됐네요. 이런 날은 기록해 두면 나중에 힘이 됩니다."]
+      ["dry", "p", "잘 됐네요. 이런 날은 기록해 두면 나중에 힘이 됩니다."],
+
+      ["tip", "work", "회의가 끝나면 결론·할 일·담당자 세 줄만 적어 두세요. 다음 회의가 훨씬 가벼워져요 📝"],
+      ["tip", "tired", "자기 전 30분만 휴대폰을 침대 밖에 두어 보세요. 잠드는 시간이 달라진다고 해요 🌙"],
+      ["tip", "health", "병원에 가실 땐 증상이 시작된 날과 심해지는 시간, 먹은 약을 메모해 가시면 진료가 빨라져요 🩺"],
+      ["tip", "money", "고정 지출을 한 번만 표로 정리해 두면 매달 확인할 게 확 줄어요. 카드·구독부터요 💳"],
+      ["tip", "diet", "식사는 단백질을 먼저 드셔 보세요. 계란·두부만으로도 후반 폭식이 줄어요 🥚"],
+      ["tip", "study", "25분 집중하고 5분 쉬는 방식이 오래 앉아 있는 것보다 기억에 남는다고 해요 ⏱️"],
+      ["tip", "love", "마음이 불안할 땐 추측보다 '저는 이렇게 느꼈어요' 한 문장이 훨씬 잘 통합니다 💬"],
+      ["tip", 0, "큰 결정은 배고프거나 늦은 밤에 하지 말고, 다음 날 아침에 한 번 더 보세요 ☀️"],
+      ["tip", "alone", "혼자인 저녁엔 좋아하는 사람에게 짧은 안부를 보내 보세요. 연결감은 생각보다 빨리 돌아와요 💌"],
+      ["tip", "happy", "좋은 일은 그날 한 줄이라도 적어 두세요. 힘든 날 꺼내 보면 큰 힘이 됩니다 📔"],
+
+      ["lens", 0, "지금의 나는 역할이고, 집에 돌아온 내가 본체예요. 오늘 평가받은 건 역할이지 사람이 아니에요 🌿"],
+      ["lens", "work", "그 말은 그 사람의 조급함이지, 님의 실력을 재는 자는 아니에요 ⚖️"],
+      ["lens", "worry", "선택이 어려운 건 못 골라서가 아니라 둘 다 아까워서일지도요. 그럼 덜 아픈 쪽을 고르면 됩니다 🧭"],
+      ["lens", "love", "답장 속도는 님의 가치와 상관없어요. 사람마다 속도가 다를 뿐이에요 💌"],
+      ["lens", "tired", "쉬고 싶은 마음은 게으름이 아니라 몸의 계산이에요. 오늘은 그 계산을 믿어도 괜찮아요 🌤️"],
+      ["lens", "diet", "몸은 숫자 하나로 설명되지 않아요. 잠과 수분, 주기만 달라져도 저울은 흔들립니다 ⚖️"],
+      ["lens", 0, "잘 안 된 게 아니라 아직 끝나지 않은 거예요. 끝나지 않았으면 평가도 아직 없어요 🌱"],
+      ["lens", "alone", "혼자인 시간은 비어 있는 게 아니라, 님 것으로만 채워도 되는 시간이에요 🕯️"]
     ],
 
     dc: [
@@ -862,7 +921,27 @@
       ["fun", "p", "오늘 님 레전드 찍었네 ㅋㅋ 축하한다 진짜"],
       ["warm", "p", "이거 진짜 잘된 거임. 오늘은 마음껏 기뻐하셈."],
       ["dry", "p", "잘했다 ㅇㅇ 다음에도 이 기세로 가자."],
-      ["calm", "p", "좋은 날엔 좋다고 말해 두는 게 좋음. 축하한다."]
+      ["calm", "p", "좋은 날엔 좋다고 말해 두는 게 좋음. 축하한다."],
+
+      ["tip", "work", "회의 끝나면 결론·할 일·담당자 세 줄만 적어둬. 다음 회의 개짧아짐 ㅇㅇ"],
+      ["tip", "work", "퇴근하고 업무톡 알림 끄는 것만 해도 회복 속도 다름. 진짜 해봐."],
+      ["tip", "tired", "자기 전에 폰 30분만 침대 밖에 둬봐. 잠드는 속도 다름."],
+      ["tip", "money", "카드값은 결제일 말고 사용일 기준으로 보셈. 새는 데가 보임 ㅋㅋ"],
+      ["tip", "health", "병원 갈 때 증상 시작일이랑 먹은 약 메모해 가면 진료 빨라짐. 이거 진짜임."],
+      ["tip", "diet", "밥 먹을 때 단백질 먼저 먹어봐. 계란·두부면 충분함. 폭식 줄어듦."],
+      ["tip", "study", "25분 하고 5분 쉬기. 이게 오래 앉아 있는 것보다 남음 ㅇㅇ"],
+      ["tip", 0, "고민 크면 '내가 바꿀 수 있는 것 / 없는 것' 두 칸으로 나눠 적어봐. 머리 좀 비워짐."],
+      ["tip", "alone", "혼자 있는 저녁엔 아무한테나 짧게 안부 하나 보내봐. 연결감 빨리 돌아옴."],
+      ["tip", "love", "불안하면 추측만 하지 말고 '나 이렇게 느꼈어' 한 줄로 물어봐. 그게 빨라."],
+
+      ["lens", "work", "회사에서의 님은 역할임. 퇴근한 님이 본체고 ㅇㅇ"],
+      ["lens", 0, "그 사람 말은 그 사람 사정에서 나온 거임. 님 평가 아님."],
+      ["lens", 0, "이게 10년 뒤에도 중요할까? 생각보다 대부분 아닐 거임 ㅋㅋ"],
+      ["lens", "love", "답장 느린 건 님 가치랑 무관함. 사람마다 속도가 다를 뿐임."],
+      ["lens", "worry", "못 골라서 어려운 게 아니라 둘 다 아까워서 그런 거임. 덜 아픈 쪽 고르셈."],
+      ["lens", "tired", "쉬고 싶은 건 게으름이 아니라 몸이 계산한 거임. 오늘은 그거 믿어."],
+      ["lens", "diet", "몸은 숫자 하나로 설명 안 됨. 잠·수분·주기만 바뀌어도 저울은 흔들림."],
+      ["lens", "alone", "혼자인 시간은 빈 게 아니라 님 걸로만 채워도 되는 시간임."]
     ]
   };
 
@@ -885,11 +964,32 @@
     (post.comments || []).forEach(function (c) { usedNames[c.name] = true; });
 
     const chars = shuffle(CHARS).filter(function (c) { return !usedNames[c.name]; });
-    const chosen = chars.slice(0, count);
+    const tipNeed = count >= 7 ? 2 : 1;
+    const lensNeed = count >= 7 ? 2 : 1;
+    const picked = [];
+    function takeVoice(voice, n) {
+      for (let i = 0; i < chars.length && n > 0; i++) {
+        if (chars[i].voice === voice && picked.indexOf(chars[i]) === -1) {
+          picked.push(chars[i]);
+          n--;
+        }
+      }
+    }
+    takeVoice("tip", tipNeed);
+    takeVoice("lens", lensNeed);
+    for (let i = 0; i < chars.length && picked.length < count; i++) {
+      if (picked.indexOf(chars[i]) === -1) picked.push(chars[i]);
+    }
     // 캐릭터가 모자라면 이름만 새로 붙여 채운다
-    while (chosen.length < count) {
+    while (picked.length < count) {
       const c = pick(CHARS);
-      chosen.push({ name: c.name + " " + (chosen.length + 1), emoji: c.emoji, voice: c.voice });
+      picked.push({ name: c.name + " " + (picked.length + 1), emoji: c.emoji, voice: c.voice });
+    }
+    const chosen = shuffle(picked);
+    function kindOf(voice) {
+      if (voice === "tip") return "꿀팁";
+      if (voice === "lens") return "관점";
+      return "공감";
     }
 
     const usedLines = {};
@@ -920,8 +1020,13 @@
       : Math.min(count, Math.max(2, Math.round(count * 0.4)));
 
     return chosen.map(function (c, i) {
-      let line = i < nTopic ? take(c.voice, true) : null;
-      if (!line) line = take(c.voice, false);
+      let line = null;
+      if (c.voice === "tip" || c.voice === "lens") {
+        line = take(c.voice, true) || take(c.voice, false);
+      } else {
+        line = i < nTopic ? take(c.voice, true) : null;
+        if (!line) line = take(c.voice, false);
+      }
       if (!line) {
         const left = pool.filter(function (l) { return !usedLines[lineText(l)]; });
         line = left.length ? pick(left) : pick(pool);
@@ -930,7 +1035,9 @@
       return {
         name: c.name,
         emoji: c.emoji,
-        text: lineText(line)
+        text: lineText(line),
+        role: c.voice,
+        kind: kindOf(c.voice)
       };
     });
   }
@@ -948,9 +1055,10 @@
           properties: {
             name: { type: "string" },
             emoji: { type: "string" },
+            kind: { type: "string", enum: ["공감", "꿀팁", "관점"] },
             text: { type: "string" }
           },
-          required: ["name", "emoji", "text"]
+          required: ["name", "emoji", "kind", "text"]
         }
       }
     },
@@ -997,6 +1105,8 @@
     const avoid = (avoidNames && avoidNames.length)
       ? "이미 달린 닉네임(" + avoidNames.slice(0, 20).join(", ") + ")과 겹치지 않게, 그리고 서로 완전히 다른 닉네임으로."
       : "서로 완전히 다른 닉네임으로.";
+    const tipQ = count >= 7 ? 2 : 1;
+    const lensQ = count >= 7 ? 2 : 1;
     return [
       "너는 한국의 익명 커뮤니티 '" + b.label + "'에서 활동 중인 서로 다른 유저 " + count + "명이다.",
       "아래 글을 읽고, 각자 성격과 말투가 확실히 다른 익명 댓글 " + count + "개를 만들어라.",
@@ -1004,17 +1114,24 @@
       "[게시판 분위기]",
       b.persona,
       "",
+      "[댓글 구성 — 반드시 지킬 것]",
+      "- '꿀팁' 유형 최소 " + tipQ + "개: 글쓴이의 상황에 실제로 도움이 되는 구체적이고 실행 가능한 정보·생활 꿀팁을 한 가지씩. (예: 회의 뒤 결론·할 일·담당자 3줄 메모, 자기 전 30분 폰을 침대 밖에 두기, 카드값은 결제일 대신 사용일 기준으로 확인)",
+      "- '관점' 유형 최소 " + lensQ + "개: 생각을 다른 각도로 돌려 보는 한마디. 설교하지 말고 짧고 담백하게. (예: 회사에서의 나는 역할이고 퇴근 후의 내가 본체, 남의 말은 그 사람 사정에서 나온 것)",
+      "- 나머지는 '공감' 유형: 솔직한 공감·유머·응원.",
+      "- 세 유형이 섞여야 하며, 한 유형으로만 채우면 안 된다.",
+      "",
       "[규칙]",
-      "- 닉네임은 한국 커뮤니티에서 흔한 익명 닉네임 스타일, 2~12자. " + avoid + " (예: 야근중인 7년차, 지나가던 냥집사, 팩폭러인데 내 편)",
+      "- 닉네임은 한국 커뮤니티에서 흔한 익명 닉네임 스타일, 2~12자. " + avoid + " (예: 야근중인 7년차, 지나가던 냥집사, 팩폭러인데 내 편, 꿀팁 수집가, 10년 뒤의 나)",
       "- emoji: 그 유저의 성격을 나타내는 이모지 1개.",
-      "- 성격을 뚜렷하게 갈라라: 어떤 이는 팩폭, 어떤 이는 다정, 어떤 이는 드립, 어떤 이는 조용한 위로.",
+      "- 성격을 뚜렷하게 갈라라: 어떤 이는 팩폭, 어떤 이는 다정, 어떤 이는 드립, 어떤 이는 조언자, 어떤 이는 다른 시선.",
       "- 글에 나온 구체적인 단어와 상황을 반영해서, 어디에나 붙일 수 있는 뻔한 말은 피한다.",
+      "- 꿀팁은 의학적 진단·단정, 투자 권유, 법률 단정 금지. 누구나 안전하게 해볼 수 있는 수준으로.",
       "- 과한 비속어, 인신공격, 악플, 혐오, 정치·종교 논쟁 금지.",
       "- 결국 모두 글쓴이 편이 되어 따뜻하게 응원하고 힘을 주는 느낌으로 끝난다.",
-      "- 댓글마다 1~3문장, 120자 이내. 이모지는 0~2개만.",
+      "- 댓글마다 1~3문장, 150자 이내. 이모지는 0~2개만.",
       "- 글쓴이의 개인정보를 추측하거나 물어보지 않는다.",
       "",
-      '출력은 JSON만: {"comments":[{"name":"...","emoji":"...","text":"..."}]}',
+      '출력은 JSON만: {"comments":[{"name":"...","emoji":"...","kind":"공감|꿀팁|관점","text":"..."}]}',
       "",
       "[글]",
       "제목: " + (post.title || "(없음)"),
@@ -1033,12 +1150,34 @@
     const list = obj && Array.isArray(obj.comments) ? obj.comments : [];
     return list.filter(function (c) { return c && typeof c.text === "string" && c.text.trim(); })
       .map(function (c) {
+        const k = String(c.kind || "").trim();
         return {
           name: String(c.name || "익명").trim().slice(0, 20),
           emoji: String(c.emoji || "🙂").trim().slice(0, 8),
+          kind: (k === "꿀팁" || k === "관점") ? k : "공감",
           text: String(c.text).trim().slice(0, 400)
         };
       });
+  }
+
+  // AI가 꿀팁·관점을 하나도 안 줬으면 내장 풀에서 한 개씩 보태 구성이 무너지지 않게
+  function ensureKindMix(list, post) {
+    const has = function (k) {
+      return list.some(function (c) { return c.kind === k; });
+    };
+    const need = [];
+    if (!has("꿀팁")) need.push("tip");
+    if (!has("관점")) need.push("lens");
+    if (!need.length) return list;
+    const fills = buildOfflineComments(post, 4, list.map(function (c) { return c.name; }))
+      .filter(function (c) { return need.indexOf(c.role) !== -1; });
+    const added = {};
+    fills.forEach(function (c) {
+      if (list.length >= 12 || added[c.role]) return;
+      added[c.role] = true;
+      list.push({ name: c.name, emoji: c.emoji, text: c.text, kind: c.kind });
+    });
+    return list;
   }
 
   async function makeComments(post, count, avoidNames) {
@@ -1047,8 +1186,8 @@
       for (let i = 0; i < MODELS.length; i++) {
         try {
           const text = await geminiRequest(prompt, MODELS[i], settings.apiKey, { temperature: 1.2, maxOutputTokens: 2048 });
-          const list = parseCommentsJSON(text);
-          if (list.length) return { mode: "ai", list: list.slice(0, count) };
+          const list = parseCommentsJSON(text).slice(0, count);
+          if (list.length) return { mode: "ai", list: ensureKindMix(list, post) };
         } catch (e) {
           console.warn("[gemini] " + MODELS[i] + " 실패:", e);
           if (e && (e.status === 400 || e.status === 403)) break; // 키 문제면 모델 바꿔도 소용없음
@@ -1109,6 +1248,7 @@
         name: result.list[i].name,
         emoji: result.list[i].emoji,
         text: result.list[i].text,
+        kind: result.list[i].kind || "공감",
         createdAt: Date.now()
       });
       save();
@@ -1131,10 +1271,14 @@
   function commentHTML(c) {
     const anim = seenComments[c.id] ? "" : " anim";
     seenComments[c.id] = true;
+    let tag = "";
+    if (c.kind === "꿀팁") tag = '<span class="c-tag tip">💡 꿀팁</span>';
+    else if (c.kind === "관점") tag = '<span class="c-tag lens">🔭 다른 시각</span>';
     return '<li class="comment' + anim + '">' +
       '<div class="c-avatar" aria-hidden="true">' + esc(c.emoji || "🙂") + "</div>" +
       '<div class="c-main">' +
-        '<div class="c-top"><span class="c-name">' + esc(c.name) + '</span><span class="c-time">' + timeAgo(c.createdAt) + "</span></div>" +
+        '<div class="c-top"><span class="c-name">' + esc(c.name) + "</span>" + tag +
+          '<span class="c-time">' + timeAgo(c.createdAt) + "</span></div>" +
         '<p class="c-text">' + esc(c.text) + "</p>" +
       "</div></li>";
   }
@@ -1382,7 +1526,7 @@
       const list = buildOfflineComments(post, randInt(3, 5), []);
       post.comments = list.map(function (c) {
         return {
-          id: uid(), name: c.name, emoji: c.emoji, text: c.text,
+          id: uid(), name: c.name, emoji: c.emoji, text: c.text, kind: c.kind,
           createdAt: s.createdAt + randInt(60000, 600000)
         };
       });
