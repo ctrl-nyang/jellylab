@@ -1970,6 +1970,7 @@
       settings.apiKey = v;
       saveSettings();
       updateModeUI();
+      hideAiNotice();
       showToast("키를 저장했어요. 이제 AI 모드로 달려요");
       testKey(v);
     });
@@ -1985,6 +1986,7 @@
       saveSettings();
       keyInput.value = "";
       updateModeUI();
+      hideAiNotice();
       showToast("키를 지웠어요. 내장 캐릭터 모드로 돌아왔어요");
     });
 
