@@ -1,0 +1,1544 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>익명 라운지 — 털어놓으면, 누군가 답장합니다</title>
+<meta name="description" content="익명으로 속마음을 털어놓으면 랜덤 캐릭터들이 따뜻한 댓글을 달아 주는 커뮤니티 앱." />
+<meta name="theme-color" content="#f6f2ec" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E" />
+<meta property="og:title" content="익명 라운지" />
+<meta property="og:description" content="털어놓으면, 누군가 답장합니다. 익명 게시판 & 랜덤 응원 댓글." />
+<meta property="og:type" content="website" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #f6f2ec;
+    --bg-deep: #efe7dc;
+    --card: #fffdfa;
+    --ink: #26221f;
+    --ink-soft: #4a433d;
+    --sub: #7b7168;
+    --line: #e8dfd2;
+    --line-soft: #f1eae0;
+    --accent: #2f4a6e;
+    --accent-soft: #e9eff7;
+    --accent-ink: #fff;
+    --heart: #e0556b;
+    --radius: 20px;
+    --shadow: 0 14px 34px -22px rgba(70, 52, 34, .55);
+    --font: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  }
+  body[data-board="thread"] { --accent: #bf5b38; --accent-soft: #fbeade; }
+  body[data-board="dc"] { --accent: #3b7550; --accent-soft: #e6f1e7; }
+
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 520px at 12% -8%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 62%),
+      radial-gradient(820px 420px at 100% 0%, var(--accent-soft), rgba(255, 255, 255, 0) 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    transition: background .5s ease;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* ── header ── */
+  .top {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(250, 246, 240, .86);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid rgba(180, 160, 135, .18);
+  }
+  .top-inner {
+    max-width: 760px; margin: 0 auto;
+    padding: 12px 16px 11px;
+    display: flex; align-items: center; gap: 11px;
+  }
+  .logo {
+    width: 38px; height: 38px; flex: none; border-radius: 12px;
+    display: grid; place-items: center; font-size: 19px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(140, 120, 95, .18);
+    transition: background .4s ease;
+  }
+  .brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .brand h1 {
+    margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -.35px; line-height: 1.2;
+  }
+  .brand p { margin: 0; font-size: 11.5px; color: var(--sub); letter-spacing: -.1px; }
+  .top-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  .mode-chip {
+    font-size: 10.5px; font-weight: 700; letter-spacing: .2px;
+    padding: 4px 8px; border-radius: 999px;
+    color: var(--accent); background: var(--accent-soft);
+    border: 1px solid rgba(120, 110, 95, .16);
+    white-space: nowrap;
+  }
+  .icon-btn {
+    appearance: none; border: 1px solid rgba(140, 120, 95, .22);
+    background: rgba(255, 255, 255, .65); color: var(--ink-soft);
+    width: 36px; height: 36px; border-radius: 11px; cursor: pointer;
+    display: grid; place-items: center; font-size: 16px; line-height: 1;
+    transition: transform .15s ease, background .2s ease, border-color .2s;
+  }
+  .icon-btn:hover { background: #fff; }
+  .icon-btn:active { transform: scale(.94); }
+
+  /* ── layout ── */
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 60px; }
+
+  /* ── tabs ── */
+  .tabs {
+    display: flex; gap: 4px; padding: 5px;
+    background: rgba(236, 228, 217, .85);
+    border: 1px solid rgba(180, 160, 135, .2);
+    border-radius: 999px; margin-bottom: 14px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    appearance: none; border: 0; cursor: pointer; white-space: nowrap;
+    flex: 1 1 0; min-width: 0;
+    padding: 9px 8px; border-radius: 999px;
+    font: inherit; font-size: 13px; font-weight: 700; letter-spacing: -.2px;
+    color: #6d6459; background: transparent;
+    transition: background .25s ease, color .25s ease, transform .15s ease, box-shadow .25s;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .tab .t-emoji { font-size: 14px; }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] {
+    background: var(--accent); color: #fff;
+    box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent) 75%, transparent);
+  }
+  .tab:active { transform: scale(.98); }
+  .tab .count {
+    font-size: 10.5px; font-weight: 700; opacity: .6;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(180, 160, 135, .22);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  /* ── composer ── */
+  .composer { padding: 14px 15px 13px; margin-bottom: 16px; position: relative; overflow: hidden; }
+  .composer::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 25%, transparent));
+    opacity: .8; transition: background .4s ease;
+  }
+  .composer-head {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 9px;
+  }
+  .who {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 12.5px; font-weight: 700; color: var(--ink-soft);
+  }
+  .who .anon-face {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-size: 14px;
+  }
+  .board-hint { margin-left: auto; font-size: 11px; color: var(--sub); text-align: right; }
+  .title-input, .body-input {
+    width: 100%; border: 0; background: transparent; font-family: inherit; color: var(--ink);
+    outline: none; resize: none;
+  }
+  .title-input {
+    font-size: 15px; font-weight: 700; letter-spacing: -.2px;
+    padding: 6px 2px 7px;
+  }
+  .title-input::placeholder { color: #b3a897; font-weight: 600; }
+  .body-input {
+    font-size: 14.5px; line-height: 1.62; padding: 2px 2px 6px;
+    min-height: 66px; max-height: 320px;
+  }
+  .body-input::placeholder { color: #ab9f8e; }
+  .composer-foot {
+    display: flex; align-items: center; gap: 10px;
+    border-top: 1px solid var(--line-soft); padding-top: 11px; margin-top: 4px;
+  }
+  .counter { font-size: 11px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .ghost-note { font-size: 11px; color: #9c9285; }
+  .primary {
+    appearance: none; border: 0; cursor: pointer; margin-left: auto;
+    font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -.2px;
+    color: var(--accent-ink); background: var(--accent);
+    padding: 10px 20px; border-radius: 999px;
+    transition: transform .15s ease, filter .2s ease, box-shadow .2s;
+    box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--accent) 80%, transparent);
+  }
+  .primary:hover { filter: brightness(1.06); }
+  .primary:active { transform: scale(.97); }
+  .primary:disabled { opacity: .55; cursor: progress; }
+
+  /* ── feed ── */
+  .feed { display: flex; flex-direction: column; gap: 14px; }
+  .post { padding: 15px 16px 12px; }
+  .post.anim { animation: rise .35s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .post-head { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+  .badge {
+    font-size: 10.5px; font-weight: 800; letter-spacing: -.1px;
+    padding: 4px 9px; border-radius: 999px;
+    color: var(--accent); background: var(--accent-soft);
+    border: 1px solid rgba(140, 120, 95, .12);
+    transition: color .4s, background .4s;
+  }
+  .post-time { font-size: 11.5px; color: #9c9285; font-variant-numeric: tabular-nums; }
+  .post-author { font-size: 11.5px; color: var(--sub); }
+  .post-head .del {
+    margin-left: auto; appearance: none; border: 0; background: transparent; cursor: pointer;
+    color: #bdb2a3; font-size: 13px; padding: 4px 5px; border-radius: 8px; line-height: 1;
+    transition: color .2s, background .2s;
+  }
+  .post-head .del:hover { color: var(--heart); background: #fdf0f0; }
+  .post-title {
+    margin: 0 0 6px; font-size: 16.5px; font-weight: 800; letter-spacing: -.4px; line-height: 1.42;
+  }
+  .post-body {
+    margin: 0; font-size: 14.5px; line-height: 1.7; color: #332e29;
+    white-space: pre-wrap;
+  }
+  .post-foot {
+    display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-soft);
+  }
+  .meta {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; color: var(--sub);
+    padding: 6px 8px; border-radius: 9px;
+    font-variant-numeric: tabular-nums;
+  }
+  .heart-btn {
+    appearance: none; border: 1px solid transparent; background: transparent; cursor: pointer;
+    font: inherit; font-size: 12px; font-weight: 700; color: var(--sub);
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 9px; border-radius: 9px; transition: color .2s, background .2s, border-color .2s;
+  }
+  .heart-btn:hover { background: #fdf2f3; color: var(--heart); }
+  .heart-btn.on { color: var(--heart); background: #fdeef0; border-color: #f8d9dd; }
+  .heart-btn.pop .h-ico { animation: pop .38s ease; }
+  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.42); } 100% { transform: scale(1); } }
+  .more-btn {
+    appearance: none; cursor: pointer; font: inherit;
+    font-size: 11.5px; font-weight: 700; color: var(--accent);
+    background: var(--accent-soft); border: 1px solid rgba(140, 120, 95, .14);
+    padding: 6px 11px; border-radius: 999px; margin-left: auto;
+    transition: transform .15s ease, filter .2s;
+  }
+  .more-btn:hover { filter: brightness(.97); }
+  .more-btn:active { transform: scale(.96); }
+  .more-btn:disabled { opacity: .55; cursor: progress; }
+
+  /* ── comments ── */
+  .comments { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .comment { display: flex; gap: 9px; }
+  .comment.anim { animation: slideIn .42s cubic-bezier(.2, .7, .3, 1) both; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-6px) scale(.985); } to { opacity: 1; transform: none; } }
+  .c-avatar {
+    flex: none; width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 15px;
+    background: #f2ede5; border: 1px solid rgba(160, 140, 115, .14);
+  }
+  .c-main { min-width: 0; flex: 1; }
+  .c-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .c-name { font-size: 12.5px; font-weight: 800; color: #3a332d; letter-spacing: -.2px; }
+  .c-time { font-size: 10.5px; color: #aaa092; font-variant-numeric: tabular-nums; }
+  .c-text { margin: 3px 0 0; font-size: 13.8px; line-height: 1.6; color: #3b352f; white-space: pre-wrap; }
+  .typing { display: flex; align-items: center; gap: 8px; padding: 2px 0 2px 2px; animation: fadeIn .3s ease both; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .typing .dots { display: inline-flex; gap: 3px; }
+  .typing .dots i {
+    width: 5px; height: 5px; border-radius: 50%; background: #b8ac9c; display: block;
+    animation: blink 1.15s infinite ease-in-out;
+  }
+  .typing .dots i:nth-child(2) { animation-delay: .16s; }
+  .typing .dots i:nth-child(3) { animation-delay: .32s; }
+  @keyframes blink { 0%, 70%, 100% { opacity: .35; transform: translateY(0); } 35% { opacity: 1; transform: translateY(-2px); } }
+  .typing span { font-size: 11.5px; color: #a3988a; }
+
+  /* ── empty ── */
+  .empty {
+    text-align: center; padding: 40px 20px 44px; color: var(--sub);
+  }
+  .empty .big { font-size: 30px; margin-bottom: 10px; }
+  .empty p { margin: 0 0 4px; font-size: 13.5px; line-height: 1.6; }
+  .empty small { font-size: 11.5px; color: #a89d8f; }
+
+  .foot {
+    margin-top: 26px; text-align: center; font-size: 11px; color: #a3988a; line-height: 1.7;
+  }
+
+  /* ── modal ── */
+  .modal {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(38, 31, 24, .42);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; animation: fadeIn .18s ease both;
+  }
+  .modal[hidden] { display: none; }
+  .sheet {
+    width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+    background: var(--card); border-radius: 22px;
+    border: 1px solid rgba(180, 160, 135, .25);
+    box-shadow: 0 30px 60px -30px rgba(30, 22, 14, .6);
+    padding: 18px 18px 16px;
+    animation: sheetIn .24s cubic-bezier(.2, .8, .3, 1) both;
+  }
+  @keyframes sheetIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+  .sheet-head { display: flex; align-items: center; margin-bottom: 4px; }
+  .sheet-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.3px; }
+  .sheet-head .x {
+    margin-left: auto; appearance: none; border: 0; background: #f2ece3; cursor: pointer;
+    width: 30px; height: 30px; border-radius: 50%; color: #6f6559; font-size: 15px; line-height: 1;
+  }
+  .sec { padding: 14px 0; border-top: 1px solid var(--line-soft); }
+  .sec:first-of-type { border-top: 0; padding-top: 8px; }
+  .sec h3 { margin: 0 0 4px; font-size: 13.5px; font-weight: 800; letter-spacing: -.2px; }
+  .sec p { margin: 0 0 10px; font-size: 11.8px; line-height: 1.6; color: var(--sub); }
+  .sec p.tight { margin-bottom: 8px; }
+  .field { position: relative; display: flex; gap: 6px; }
+  .field input[type="password"], .field input[type="text"] {
+    flex: 1; min-width: 0; font: inherit; font-size: 13px;
+    padding: 10px 42px 10px 12px; border-radius: 11px;
+    border: 1px solid var(--line); background: #fdfaf5; color: var(--ink);
+    outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .peek {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    appearance: none; border: 0; background: transparent; cursor: pointer;
+    font-size: 14px; padding: 6px; line-height: 1; color: #8b8073;
+  }
+  .row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+  .btn {
+    appearance: none; font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -.2px;
+    cursor: pointer; padding: 9px 13px; border-radius: 10px;
+    border: 1px solid var(--line); background: #fbf7f0; color: var(--ink-soft);
+    transition: background .2s, border-color .2s, transform .12s;
+  }
+  .btn:hover { background: #fff; }
+  .btn:active { transform: scale(.98); }
+  .btn.solid { background: var(--accent); color: #fff; border-color: transparent; }
+  .btn.danger { color: #b23a4e; border-color: #f0d3d7; background: #fdf3f4; }
+  .btn:disabled { opacity: .55; cursor: progress; }
+  .status {
+    margin-top: 9px; font-size: 11.5px; line-height: 1.55; color: var(--sub);
+    padding: 8px 10px; border-radius: 9px; background: #f6f1e8; border: 1px solid var(--line-soft);
+    word-break: break-word;
+  }
+  .status.ok { color: #2f6b45; background: #eef7ef; border-color: #d9eddc; }
+  .status.err { color: #a83a4c; background: #fdf1f2; border-color: #f6dadd; }
+  .status b { color: inherit; }
+  .fine { font-size: 11px; color: #a3988a; line-height: 1.6; margin-top: 8px; }
+  .fine a { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+  .link-row { display: flex; gap: 8px; margin-top: 9px; }
+  .link-row .btn { flex: 1; }
+
+  /* ── toast ── */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    background: #2c2620; color: #fdf8f0;
+    font-size: 12.5px; font-weight: 600; letter-spacing: -.2px;
+    padding: 10px 16px; border-radius: 999px;
+    box-shadow: 0 14px 30px -14px rgba(20, 12, 6, .7);
+    opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+    z-index: 80; max-width: 88vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 12px 12px 52px; }
+    .top-inner { padding: 10px 13px; }
+    .brand h1 { font-size: 15.5px; }
+    .brand p { font-size: 10.5px; }
+    .tab { font-size: 11.8px; padding: 8px 6px; gap: 3px; }
+    .tab .t-emoji { font-size: 13px; }
+    .tab .count { display: none; }
+    .post { padding: 14px 14px 11px; }
+    .post-title { font-size: 15.5px; }
+    .post-body { font-size: 14px; }
+    .c-text { font-size: 13.5px; }
+    .more-btn { margin-left: 0; }
+    .mode-chip { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body data-board="blind">
+
+<header class="top">
+  <div class="top-inner">
+    <div class="logo" id="logo" aria-hidden="true">🌿</div>
+    <div class="brand">
+      <h1>익명 라운지</h1>
+      <p>털어놓으면, 누군가 답장합니다</p>
+    </div>
+    <div class="top-actions">
+      <span class="mode-chip" id="modeChip">내장 캐릭터</span>
+      <button class="icon-btn" id="openSettings" type="button" aria-label="설정 열기" title="설정">⚙️</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="게시판 선택">
+    <button class="tab" role="tab" id="tab-blind" data-board="blind" aria-selected="true" aria-controls="feed">
+      <span class="t-emoji">🏢</span><span class="t-name">블라인드 라운지</span><span class="count" data-count="blind"></span>
+    </button>
+    <button class="tab" role="tab" id="tab-thread" data-board="thread" aria-selected="false" aria-controls="feed">
+      <span class="t-emoji">🧵</span><span class="t-name">스레드 감성 타래</span><span class="count" data-count="thread"></span>
+    </button>
+    <button class="tab" role="tab" id="tab-dc" data-board="dc" aria-selected="false" aria-controls="feed">
+      <span class="t-emoji">🎋</span><span class="t-name">디시 대나무숲 갤</span><span class="count" data-count="dc"></span>
+    </button>
+  </nav>
+
+  <section class="composer card" aria-label="글쓰기">
+    <div class="composer-head">
+      <div class="who"><span class="anon-face" aria-hidden="true">🙂</span><span id="anonName">익명의 나그네</span></div>
+      <div class="board-hint" id="boardHint"></div>
+    </div>
+    <input class="title-input" id="titleInput" type="text" maxlength="60" placeholder="제목 (선택)" aria-label="제목 (선택)" autocomplete="off" />
+    <textarea class="body-input" id="bodyInput" rows="3" maxlength="2000" placeholder="" aria-label="본문"></textarea>
+    <div class="composer-foot">
+      <span class="counter" id="counter">0 / 2000</span>
+      <span class="ghost-note">익명으로 남겨집니다</span>
+      <button class="primary" id="postBtn" type="button">올리기</button>
+    </div>
+  </section>
+
+  <section class="feed" id="feed" aria-live="polite"></section>
+
+  <footer class="foot">
+    글과 댓글은 이 브라우저에만 저장됩니다 · 설정에서 백업할 수 있어요<br />
+    여기는 익명 공간이에요. 서로에게 조금만 다정하게.
+  </footer>
+</main>
+
+<div class="modal" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="sheet" role="document">
+    <div class="sheet-head">
+      <h2 id="settingsTitle">설정</h2>
+      <button class="x" id="closeSettings" type="button" aria-label="닫기">✕</button>
+    </div>
+
+    <section class="sec">
+      <h3>AI 댓글 (Gemini API)</h3>
+      <p>키를 넣으면 진짜 AI가 글을 읽고 매번 새로운 캐릭터 댓글을 달아 줍니다. 키는 이 브라우저에만 저장되고 서버로 보내지 않아요.</p>
+      <div class="field">
+        <input id="apiKeyInput" type="password" placeholder="Gemini API 키 붙여넣기" autocomplete="off" spellcheck="false" aria-label="Gemini API 키" />
+        <button class="peek" id="peekKey" type="button" aria-label="키 보기">👁</button>
+      </div>
+      <div class="row">
+        <button class="btn solid" id="saveKey" type="button">저장</button>
+        <button class="btn" id="testKey" type="button">연결 테스트</button>
+        <button class="btn danger" id="delKey" type="button">키 삭제</button>
+      </div>
+      <div class="status" id="keyStatus">지금은 내장 캐릭터 모드예요. 키 없이도 바로 쓸 수 있어요.</div>
+      <p class="fine">무료 키 발급: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a></p>
+    </section>
+
+    <section class="sec">
+      <h3>백업</h3>
+      <p>글과 댓글을 파일로 내보내거나 불러올 수 있어요.</p>
+      <div class="link-row">
+        <button class="btn" id="exportBtn" type="button">📤 내보내기 (.json)</button>
+        <button class="btn" id="importBtn" type="button">📥 불러오기</button>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h3>데이터</h3>
+      <p class="tight">이 브라우저에 저장된 글 <b id="statPosts">0</b>개 · 댓글 <b id="statComments">0</b>개</p>
+      <button class="btn danger" id="clearAll" type="button">모든 글 지우기</button>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden />
+
+<script>
+(function () {
+  "use strict";
+
+  /* ══════════════════════════════════════════════
+     저장소
+  ══════════════════════════════════════════════ */
+  const DATA_KEY = "anon-lounge.data.v1";
+  const SETTINGS_KEY = "anon-lounge.settings.v1";
+  const MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"];
+
+  const BOARDS = {
+    blind: {
+      id: "blind",
+      label: "블라인드 라운지",
+      emoji: "🏢",
+      hint: "현실적인데 결국 내 편인 조언",
+      placeholder: "회사에서 있었던 일, 요즘 힘든 것… 여기엔 이름 없이 털어놓아도 돼요.",
+      persona: "직장인 익명 커뮤니티. 현실적이고 솔직하며, 팩폭처럼 보여도 결국 글쓴이 편에 서서 조언하고 응원하는 톤. 반말과 해요체를 자연스럽게 섞음."
+    },
+    thread: {
+      id: "thread",
+      label: "스레드 감성 타래",
+      emoji: "🧵",
+      hint: "따뜻하고 부드러운 릴레이 응원",
+      placeholder: "오늘의 기분, 작은 일상, 누구에게도 못 한 마음… 편하게 적어 주세요.",
+      persona: "따뜻하고 감성적인 일상 커뮤니티. 부드러운 존댓말, 다정한 말투, 이모지 살짝. 서로의 하루를 안아 주는 릴레이 응원 톤."
+    },
+    dc: {
+      id: "dc",
+      label: "디시 대나무숲 갤",
+      emoji: "🎋",
+      hint: "유쾌한 드립, 묘하게 따뜻한 반말",
+      placeholder: "아무 말이나 편하게 던져 보세요. 여기선 다 반말이고 다 내 편임 ㅋㅋ",
+      persona: "유쾌한 익명 갤러리. 편한 반말, 가벼운 드립과 초성(ㅋㅋ, ㅇㅇ), 과한 비속어 없이 장난스럽지만 마지막엔 묘하게 따뜻하게 감싸 주는 톤."
+    }
+  };
+
+  const ANON_NAMES = ["익명의 나그네", "익명의 고양이", "익명의 산책자", "익명의 야간근무자", "익명의 구경꾼"];
+
+  /* ── 상태 ── */
+  let state = { posts: [] };
+  let settings = { apiKey: "" };
+  let activeBoard = "blind";
+  let busyPosts = {};        // postId -> true (댓글 생성 중)
+  let revealQueue = {};      // postId -> 타이핑 여부
+  let seenPosts = {};
+  let seenComments = {};
+  let toastTimer = null;
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem(DATA_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.posts)) state.posts = parsed.posts;
+      }
+      const sraw = localStorage.getItem(SETTINGS_KEY);
+      if (sraw) {
+        const s = JSON.parse(sraw);
+        if (s && typeof s.apiKey === "string") settings.apiKey = s.apiKey;
+      }
+    } catch (e) {
+      console.warn("저장된 데이터를 읽지 못했어요", e);
+    }
+  }
+  function save() {
+    try {
+      localStorage.setItem(DATA_KEY, JSON.stringify({ version: 1, posts: state.posts }));
+    } catch (e) {
+      console.warn("저장 실패", e);
+    }
+  }
+  function saveSettings() {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+  }
+
+  /* ══════════════════════════════════════════════
+     시간 · 유틸
+  ══════════════════════════════════════════════ */
+  function timeAgo(ts) {
+    const diff = Math.max(0, Date.now() - ts);
+    const m = Math.floor(diff / 60000);
+    if (m < 1) return "방금 전";
+    if (m < 60) return m + "분 전";
+    const h = Math.floor(m / 60);
+    if (h < 24) return h + "시간 전";
+    if (h === 24) return "하루 전";
+    const d = Math.floor(h / 24);
+    if (d < 7) return d + "일 전";
+    const dt = new Date(ts);
+    return (dt.getMonth() + 1) + "월 " + dt.getDate() + "일";
+  }
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function esc(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+  }
+  function postById(id) { return state.posts.find(function (p) { return p.id === id; }); }
+
+  /* ══════════════════════════════════════════════
+     내장 랜덤 캐릭터 엔진
+  ══════════════════════════════════════════════ */
+  const CHARS = [
+    { name: "야근중인 7년차", emoji: "🌙", voice: "dry" },
+    { name: "팩폭러인데 내 편", emoji: "🧊", voice: "dry" },
+    { name: "월급루팡 팀장", emoji: "💸", voice: "dry" },
+    { name: "경리과 김대리", emoji: "🧾", voice: "dry" },
+    { name: "퇴근 3분 전 대리", emoji: "🕒", voice: "dry" },
+    { name: "이직 준비 3년차", emoji: "📚", voice: "dry" },
+    { name: "연봉협상 대기중", emoji: "📈", voice: "dry" },
+    { name: "과몰입 F언니", emoji: "💐", voice: "warm" },
+    { name: "무한긍정 담당", emoji: "🌻", voice: "warm" },
+    { name: "지나가던 냥집사", emoji: "🐱", voice: "warm" },
+    { name: "눈물 많은 팀원", emoji: "💧", voice: "warm" },
+    { name: "새벽감성 대학생", emoji: "🌃", voice: "warm" },
+    { name: "카페 사장님", emoji: "☕", voice: "warm" },
+    { name: "엄마 친구 아들", emoji: "🧑‍🍳", voice: "warm" },
+    { name: "유쾌한 드립러", emoji: "🤡", voice: "fun" },
+    { name: "떡볶이 두 그릇", emoji: "🍜", voice: "fun" },
+    { name: "노래방 18번", emoji: "🎤", voice: "fun" },
+    { name: "김밥 한 줄", emoji: "🍙", voice: "fun" },
+    { name: "취미 부자", emoji: "🎨", voice: "fun" },
+    { name: "회의실 러버", emoji: "📎", voice: "fun" },
+    { name: "헬스장 3일차", emoji: "🏋️", voice: "fun" },
+    { name: "조용한 관찰자", emoji: "👀", voice: "calm" },
+    { name: "새벽 2시 라디오", emoji: "📻", voice: "calm" },
+    { name: "산책 1만 보", emoji: "🚶", voice: "calm" },
+    { name: "번아웃 직전 사원", emoji: "🫠", voice: "calm" },
+    { name: "다이어트 12년차", emoji: "🥗", voice: "calm" },
+    { name: "퇴근길 지하철러", emoji: "🚇", voice: "calm" },
+    { name: "고양이 3마리 집사", emoji: "🐈", voice: "warm" },
+    { name: "동네 헬스 트레이너", emoji: "🧢", voice: "fun" },
+    { name: "책상 정리 장인", emoji: "🗂️", voice: "calm" },
+    { name: "새벽 배달 라이더", emoji: "🛵", voice: "dry" },
+    { name: "어른이 3호", emoji: "🍼", voice: "fun" },
+    { name: "월요병 만성환자", emoji: "😵‍💫", voice: "dry" },
+    { name: "칼퇴 요정", emoji: "🧚", voice: "fun" },
+    { name: "무념무상 직장인", emoji: "🫥", voice: "calm" },
+    { name: "옆자리 사수", emoji: "🪑", voice: "warm" }
+  ];
+
+  const TOPICS = [
+    { key: "work", noun: "회사 일", words: ["회사", "야근", "상사", "팀장", "과장", "부장", "회의", "출근", "업무", "직장", "동료", "사수", "프로젝트", "보고서", "월급", "사무실", "결재", "인수인계", "당직"] },
+    { key: "tired", noun: "그 피곤함", words: ["피곤", "지침", "지쳤", "번아웃", "힘들", "잠", "수면", "졸려", "체력", "기진맥진", "녹초"] },
+    { key: "love", noun: "그 마음", words: ["연애", "썸", "이별", "짝사랑", "소개팅", "애인", "남자", "여자", "결혼", "연락", "고백", "헤어", "좋아하는", "데이트"] },
+    { key: "diet", noun: "다이어트", words: ["다이어트", "체중", "몸무게", "살쪘", "살이", "식단", "운동", "헬스", "칼로리", "감량"] },
+    { key: "worry", noun: "그 고민", words: ["고민", "걱정", "불안", "막막", "후회", "선택", "모르겠", "어떡", "두렵", "무서"] },
+    { key: "happy", noun: "좋은 일", words: ["기분좋", "기분이 좋", "행복", "기뻐", "칭찬", "성공", "잘됐", "좋았", "감사", "뿌듯", "축하", "합격", "당첨"] },
+    { key: "money", noun: "돈 걱정", words: ["돈", "월급", "적금", "주식", "카드값", "생활비", "가계부", "지출"] },
+    { key: "study", noun: "공부", words: ["공부", "시험", "자격증", "영어", "공시", "과제", "논문", "학점"] },
+    { key: "family", noun: "가족 일", words: ["엄마", "아빠", "가족", "부모", "동생", "언니", "오빠", "집안"] },
+    { key: "health", noun: "몸 상태", words: ["아프", "병원", "몸살", "두통", "생리", "감기", "검진", "수술", "통증"] },
+    { key: "alone", noun: "혼자인 시간", words: ["혼자", "외로", "고독", "쓸쓸"] },
+    { key: "weather", noun: "날씨", words: ["비가", "비 와", "눈이", "날씨", "추워", "더워", "바람"] }
+  ];
+
+  function detectTopic(post) {
+    const text = ((post.title || "") + " " + (post.body || "")).toLowerCase();
+    let best = null;
+    let bestScore = 0;
+    for (let i = 0; i < TOPICS.length; i++) {
+      const t = TOPICS[i];
+      let score = 0;
+      for (let j = 0; j < t.words.length; j++) {
+        if (text.indexOf(t.words[j]) !== -1) score++;
+      }
+      if (score > bestScore) { bestScore = score; best = t; }
+    }
+    let topic = best || { key: "general", noun: "그 일" };
+    // "축하 안 해줬다" 같은 반전된 기쁨 표현은 위로 쪽으로
+    if (topic.key === "happy") {
+      const negs = ["안 ", "못 ", "아무도", "없", "싫", "슬프", "우울", "힘들", "지쳤", "짜증", "속상", "서운", "외로", "걱정", "불안", "눈물"];
+      for (let i = 0; i < negs.length; i++) {
+        if (text.indexOf(negs[i]) !== -1) return { key: "worry", noun: "그 마음" };
+      }
+    }
+    return topic;
+  }
+
+  /* 보이스: dry(팩폭·현실) · warm(다정) · fun(드립) · calm(차분) */
+  const LINES = {
+    blind: [
+      ["dry", 0, "솔직히 말하면 {noun} 때문에 님이 이렇게 된 거 맞음. 근데 그걸 다 견디고 오늘 하루 버틴 것 자체가 대단한 거다."],
+      ["dry", 0, "이런 날엔 결론이 하나임. 퇴근하고 맛있는 거 먹고 일찍 자기. 나머지는 내일 생각해."],
+      ["dry", 0, "님이 잘못한 게 아니라 상황이 별로인 거임. 이 둘은 구분해야 사람이 안 망가짐."],
+      ["dry", 0, "월급에 감정 노동까지 포함된 거 아니잖아요. 오늘은 적당히 하고 나오세요."],
+      ["dry", 0, "팩폭하자면 그 사람 말은 그 사람 인격이지 님 실력이 아님. 기억해 둘 필요 없음."],
+      ["dry", 0, "완벽하게 하려고 하면 오래 못 감. 80%로 오래 가는 쪽이 이기는 거임."],
+      ["dry", 0, "생각이 많아지면 일단 손부터 움직이셈. 머리는 나중에 따라옴."],
+      ["dry", 0, "그 상황이면 누구라도 그랬음. 님만 예민한 거 아님."],
+      ["dry", 0, "남들이 다 그렇게 산다고 님도 그렇게 살 필요는 없음. 오늘은 님 기준으로 하셈."],
+      ["dry", "work", "야근엔 끝이 없는데 월급은 끝이 있음. 그래도 오늘 버틴 님은 오늘의 승자다."],
+      ["dry", "work", "팀장이 그런 말 하면 나도 웃으면서 속으로 불 밝혀 둠 ㅋㅋ 님만 그런 거 아님."],
+      ["dry", "work", "이직이라는 단어를 아껴 두는 중이죠? 저도요. 근데 그걸 생각하는 사람은 이미 준비된 사람임."],
+      ["dry", "tired", "피곤하면 피곤하다고 말해도 됨. 안 그래도 몸이 이미 말하고 있잖음."],
+      ["dry", "love", "연락 텀이 길면 불안한 게 당연함. 근데 님 매력은 연락 빈도로 정해지지 않음."],
+      ["dry", "diet", "살은 천천히 빠져도 의지는 빨리 꺾임 ㅋㅋ 그니까 너무 조이지 말고 꾸준히 감."],
+      ["dry", "worry", "생각 많이 해봤자 결론은 대부분 비슷함. 그럼 오늘은 일단 잠이나 자자."],
+      ["dry", "happy", "이거 진짜 잘한 거임. 인정. 다음에도 알려 주셈."],
+      ["dry", "money", "돈 걱정은 님이 게을러서 생긴 게 아님. 구조가 원래 이럼. 자책은 접으셈."],
+
+      ["warm", 0, "이 글 쓰는 동안 마음이 얼마나 복잡했을지 알 것 같아요. 오늘 하루 정말 수고 많았어요."],
+      ["warm", 0, "님이 느끼는 그 감정, 이상한 거 아니에요. 그런 상황이면 누구라도 그래요."],
+      ["warm", 0, "잘하고 있어요. 결과가 아직 안 보일 뿐이지, 님은 분명히 나아지고 있어요."],
+      ["warm", "work", "일에 마음 다 뺏기지 마세요. 님 인생에서 회사는 한 칸일 뿐이에요."],
+      ["warm", 0, "오늘은 님 편 한 번만 들어 드리고 싶네요. 그 정도는 해도 되는 날이에요."],
+      ["warm", 0, "힘들다고 말하는 게 약한 게 아니에요. 제일 용기 있는 일이에요."],
+      ["warm", 0, "저도 비슷한 시기를 지나왔어요. 지나고 보면 그때의 나에게 잘 버텼다고 말해 주고 싶어요."],
+      ["warm", 0, "님이 챙겨야 할 사람 중에 제일 중요한 사람이 님이에요. 오늘은 님부터 챙기세요."],
+      ["warm", 0, "이런 하루도 있었으니 나중에 더 편한 하루도 오는 거예요. 순서가 그런 거더라고요."],
+      ["warm", "health", "몸이 아프면 마음도 같이 가라앉아요. 진짜 아프면 하루 쉬어도 괜찮아요, 그게 제일 이득이에요."],
+      ["warm", "love", "마음이 흔들리는 건 좋아하고 있다는 뜻이잖아요. 조급해하지 않아도 돼요."],
+      ["warm", "family", "가족 일은 잘 풀리기도, 안 풀리기도 하죠. 적어도 여기서는 님 잘못 아니라고 말해 드릴게요."],
+      ["warm", "alone", "혼자인 저녁이 길게 느껴질 때, 제가 이 댓글로 옆에 앉아 있을게요."],
+      ["warm", "happy", "좋은 일은 크게 기뻐해야 다음에도 와요. 오늘 마음껏 자랑하세요!"],
+
+      ["fun", 0, "이 글 읽고 저도 모르게 '아 진짜' 소리 냈습니다 ㅋㅋ 저만 이런 거 아니죠?"],
+      ["fun", 0, "오늘 님 대신 제가 대신 화내 드릴게요. 대신 님은 저녁 맛있게 드세요 ㅋㅋ"],
+      ["fun", 0, "{noun} 이거 진짜 무한 반복 게임 같음. 그래도 클리어한 님은 오늘의 챔피언."],
+      ["fun", 0, "저는 그런 상황에서 속으로 '넌 나중에 후회한다'를 세 번 외웁니다. 효과는 없지만 기분은 좋아요 ㅋㅋ"],
+      ["fun", 0, "이 정도면 님은 충분히 열심히 산 사람임. 인정. 박수 👏"],
+      ["fun", 0, "저 오늘 님 글 덕분에 커피 마시면서 혼자 웃었어요. 고마워요 ㅋㅋ"],
+      ["fun", 0, "님 글 읽고 제가 다 열이 받아서 책상 두 번 팼습니다. 손은 제가 아프고 마음은 님이 나아지길."],
+      ["fun", "tired", "피곤할 땐 피곤한 게 정답임. 아무 생각 없이 눕는 것도 오늘의 중요한 업무 ㅋㅋ"],
+      ["fun", "diet", "저도 다이어트 중인데 님 글 보고 오늘 치킨 참았어요. 님이 저를 살렸습니다 ㅋㅋ"],
+      ["fun", "study", "시험 기간엔 원래 사람이 이렇게 되는 거임. 님 능력 문제 아님, 제발 ㅋㅋ"],
+
+      ["calm", 0, "지금은 답이 안 보여도 괜찮아요. 시간이 지나면 이상하게 정리되는 순간이 와요."],
+      ["calm", 0, "한 걸음만 생각해도 돼요. 오늘 저녁 한 끼, 잘 자기. 그 두 개면 충분해요."],
+      ["calm", 0, "그 마음 오래 들고 있으면 몸이 먼저 신호를 보내요. 님이 지금 그 신호를 받은 거예요."],
+      ["calm", 0, "돌아보면 다 지나갔던 일들이에요. 이번에도 그럴 거예요."],
+      ["calm", 0, "쉬는 것도 일의 일부예요. 아무것도 안 한 저녁을 허락해 주세요."],
+      ["calm", 0, "지금의 감정은 판단하지 말고 그냥 지나가게 두세요. 파도처럼 왔다 갑니다."],
+      ["calm", 0, "님이 이 글을 쓴 이유는 아마 정리가 필요해서일 거예요. 잘 꺼내 놓았어요."],
+      ["calm", 0, "오늘 하루를 평가하지 말고 그냥 기록해 두세요. 나중에 보면 다 의미가 있어요."],
+
+      ["dry", "love", "연애 문제는 둘만 아는 게 많아서 단정은 못 하겠는데, 님이 자존심 깎이면서 만나는 관계면 그건 좀 아닌 것 같음."],
+      ["dry", "diet", "다이어트는 결국 습관임. 3주에 안 빠진다고 실패 아님. 3개월짜리로 다시 잡으셈."],
+      ["dry", "money", "돈 아끼는 건 미래의 나한테 보내는 선물임. 오늘 한 번 덜 쓰면 그게 쌓임."],
+      ["warm", "happy", "좋은 일 생겼을 때 같이 기뻐해 주는 사람이 진짜 좋은 사람이에요. 저도 여기서 같이 기뻐할게요."],
+      ["warm", "health", "아프면 제일 먼저 '괜찮다'고 말하는 사람들이 병을 키워요. 오늘은 환자답게 좀 누워 계세요."],
+      ["warm", "alone", "혼자인 시간이 힘들 땐 누군가와 연결됐다는 감각이 필요해요. 오늘 저녁에 좋아하는 사람한테 짧게 안부라도 보내 보세요."],
+      ["fun", "love", "연애 이거 진짜 확률 게임이라서요 ㅋㅋ 근데 님은 상대를 아끼는 사람이라는 게 글로 보여서 좀 부럽습니다."],
+      ["fun", "happy", "합격? 축하합니다 이거! ㅋㅋ 오늘은 님한테 다들 한 잔 해야 됨."],
+      ["calm", "worry", "그 선택을 님이 오래 고민했다는 게 글에서 느껴져요. 그럼 이미 충분히 신중한 사람이에요."],
+      ["calm", "health", "몸이 보내는 신호는 무시하지 않는 게 좋아요. 작은 증상일 때 가는 게 제일 편해요."],
+
+      ["dry", "p", "이거는 진짜 축하할 일임. 오늘은 그 기분 그대로 계셈."],
+      ["warm", "p", "좋은 일은 나누면 더 커져요. 들어 주셔서 저도 기뻐요."],
+      ["fun", "p", "오늘 님 좀 멋짐 ㅋㅋ 인정."],
+      ["calm", "p", "이 기분을 어디 적어 두세요. 힘든 날 꺼내 보라고요."]
+    ],
+
+    thread: [
+      ["warm", 0, "이런 글 남겨 주셔서 고마워요. 읽는 저도 마음이 따뜻해졌어요 💛"],
+      ["warm", 0, "오늘 하루도 정말 수고 많으셨어요. 잘한 일 하나만 떠올려 봐도 충분해요 ✨"],
+      ["warm", 0, "님의 속도로 가도 괜찮아요. 남들보다 조금 느려도, 분명히 앞으로 가고 계세요 🌱"],
+      ["warm", 0, "그 마음 그대로 두지 말고 조금씩 꺼내 놓아요. 여기 있을게요 🤍"],
+      ["warm", 0, "{noun}은 언젠가 웃으며 이야기할 날이 올 거예요. 그때까지 옆에 있을게요 💐"],
+      ["warm", 0, "님은 생각보다 훨씬 단단한 사람이에요. 제가 이 글에서 그게 느껴져요 🌟"],
+      ["warm", 0, "따뜻한 차 한 잔 생각나네요. 오늘은 님을 위한 시간으로 채워 주세요 ☕"],
+      ["warm", 0, "잘하고 있다는 말, 오늘은 제가 해 드릴게요. 정말 잘하고 계세요 🌼"],
+      ["warm", 0, "이 마음이 하루 만에 정리되지 않아도 괜찮아요. 천천히, 님 속도로요 🕊️"],
+      ["warm", 0, "누군가에게 말 못 한 마음을 여기서라도 꺼내 주셔서 다행이에요. 저는 읽고 있어요 💌"],
+      ["warm", "love", "마음이 가는 건 막을 수 없지만, 님을 아끼는 마음은 꼭 먼저 챙겨 주세요 💗"],
+      ["warm", "diet", "체중계 숫자는 님의 하루를 다 알지 못해요. 오늘 잘 먹었으면 그걸로 충분해요 🥗"],
+      ["warm", "happy", "이런 소식 정말 기뻐요! 오늘은 마음껏 웃고, 마음껏 자랑하세요 🎉"],
+      ["warm", "health", "몸이 안 좋으면 마음도 같이 힘들어지잖아요. 오늘은 아무것도 안 해도 괜찮아요 🍵"],
+      ["warm", "family", "가족이라는 이름이 늘 편하지만은 않죠. 그래도 님 마음은 충분히 이해돼요 🤍"],
+
+      ["fun", 0, "이 글 읽고 제가 다 뿌듯해졌어요 😄 님 오늘 최고!"],
+      ["fun", 0, "저는 이런 날엔 노래를 크게 틀어요 🎶 님도 좋아하는 노래 한 곡 어떠세요?"],
+      ["fun", 0, "오늘 그 사이에 웃음 터진 순간 있었죠? 그거 하나만 기억해도 하루 성공이에요 😆"],
+      ["fun", 0, "오늘의 님을 위한 응원 세 글자: 잘했어요! 👏"],
+      ["fun", 0, "달려가서 옆에 앉아 있고 싶은 마음이에요. 대신 댓글로 마음을 보냅니다 🏃💨"],
+      ["fun", 0, "저 지금 간식 들고 님 글 읽는 중인데, 한 조각 나눠 드리고 싶네요 🍪"],
+      ["fun", 0, "님이 쓴 문장 중에 제일 마음에 드는 문장을 세 번 읽었어요. 그 정도로 좋았어요 😊"],
+      ["fun", 0, "잠깐! 님 오늘 물 마셨나요? 제가 챙기는 척이라도 해 볼게요 💧 ㅋㅋ"],
+
+      ["calm", 0, "천천히 해도 괜찮아요. 결과보다 님이 지금 어떤 마음인지가 더 중요해요 🤍"],
+      ["calm", 0, "지금 느끼는 감정은 잠깐 머무는 손님 같아요. 곧 지나갈 거예요 🌊"],
+      ["calm", 0, "혼자 감당하지 않아도 돼요. 이렇게 꺼내 놓는 것만으로도 절반은 가벼워진 거예요 ✨"],
+      ["calm", 0, "오늘의 님에게 필요한 건 조언보다 휴식일지도 몰라요. 푹 쉬세요 🌙"],
+      ["calm", 0, "잘 풀릴 거라고 말해도 지금은 안 와닿겠죠. 그래도 저는 그렇게 믿어요 🌤️"],
+      ["calm", 0, "이 글을 쓰기까지 망설였을 시간이 느껴져요. 용기 내 주셔서 고마워요 🫶"],
+      ["calm", 0, "답을 지금 정하지 않아도 괜찮아요. 며칠 두고 보면 마음이 먼저 알려 줄 거예요 🍃"],
+      ["calm", 0, "님의 하루엔 님만 아는 노력이 있죠. 저는 그걸 읽었어요. 충분히 대단해요 🌷"],
+
+      ["dry", 0, "솔직하게 말해도 괜찮아요. 여기선 아무도 님을 평가하지 않아요 🌿"],
+      ["dry", 0, "상황을 바꾸기 어렵다면, 그 상황에 대한 님의 해석부터 바꿔 보는 것도 방법이에요 🧭"],
+      ["dry", 0, "지금 필요한 건 거창한 결심이 아니라 오늘 밤 푹 자는 것일지도요 🌙"],
+      ["dry", 0, "님 탓이 아닌 일까지 님 탓으로 만들지 마세요. 그건 좀 unfair하잖아요 🙃"],
+      ["dry", "work", "일은 결국 수단이에요. 님의 삶이 목적이고요. 순서만 잊지 마세요 💼"],
+      ["dry", "money", "돈 문제는 감정이 아니라 숫자로 보면 조금 덜 무서워져요. 하나씩 적어 보세요 📝"],
+
+      ["warm", "happy", "합격 소식 정말 축하드려요! 노력한 시간이 빛을 발하는 순간이네요 ✨"],
+      ["warm", "health", "아프다는 말을 그냥 넘기지 마세요. 오늘은 푹 쉬는 게 제일 중요한 일이에요 🍵"],
+      ["warm", "alone", "마음이 다 정리되지 않아도 괜찮아요. 그 마음을 안고도 충분히 잘 살 수 있어요 🤍"],
+      ["fun", "diet", "다이어트 3주에 안 빠지면 그건 몸이 님을 아끼고 있는 거예요 ㅋㅋ 조금만 더 기다려 봐요 💪"],
+      ["fun", "alone", "혼자 있는 저녁엔 좋아하는 영상 하나 틀어 놓는 것만으로도 공기가 달라져요 📺"],
+      ["calm", "money", "돈 걱정은 밤에 하면 두 배로 커져요. 낮에 종이에 적어 보면 생각보다 작아질지도 몰라요 📝"],
+      ["calm", "love", "연락이 없다는 사실 하나로 님의 가치가 달라지지는 않아요. 그건 꼭 기억해 주세요 🌿"],
+      ["dry", "worry", "지금 결정을 미루는 것도 하나의 결정이에요. 다만 미루는 동안 마음이 더 상하지 않게 해 주세요."],
+
+      ["warm", "p", "이런 소식은 꼭 널리 알려야 해요! 진심으로 축하드려요 🎉"],
+      ["fun", "p", "와! 오늘 님 하루 최고네요 😆"],
+      ["calm", "p", "좋은 일을 알아보는 마음도 능력이에요. 축하해요 🌸"],
+      ["dry", "p", "잘 됐네요. 이런 날은 기록해 두면 나중에 힘이 됩니다."]
+    ],
+
+    dc: [
+      ["fun", 0, "ㅋㅋㅋㅋ 이거 완전 내 얘기네 이기"],
+      ["fun", 0, "님 오늘 진짜 고생했음. 이건 진심으로 인정함 ;;"],
+      ["fun", 0, "이거 뭐 게임도 아니고 ㅋㅋ 그래도 클리어한 님은 레전드"],
+      ["fun", 0, "아 진짜 열받네 ㅋㅋ 대신 화내줄 테니까 님은 밥 먹어"],
+      ["fun", 0, "이 글 보고 커피 뿜을 뻔 ㅋㅋ 근데 왜 마음은 따뜻해지지"],
+      ["fun", 0, "님 잘못 아님. 진짜임. 반박 시 댓글 창 봉인 ㅇㅇ"],
+      ["fun", 0, "오늘의 님: 1킬 0데스. 저장."],
+      ["fun", 0, "이거 읽고 나도 모르게 고개 끄덕였음 ㅋㅋ 우리 다 비슷하게 사는구나"],
+      ["fun", 0, "님 글 보고 내 하루가 갑자기 아주 평범해 보임. 고맙다 진짜 ㅋㅋ"],
+      ["fun", 0, "욕은 안 할게. 대신 진심으로 응원함. 이게 나름 성숙한 갤러의 자세임 ㅋㅋ"],
+      ["fun", 0, "님 오늘 뭐 먹었음? 밥은 먹었냐고 물어보는 게 나름 내 애정 표현임 ㅋㅋ"],
+      ["fun", "diet", "다이어트는 원래 내일부터 하는 거임. 근데 님은 오늘도 해서 대단한 거임 ㅋㅋ"],
+      ["fun", "happy", "이거 축하해야 되는 거지? ㅋㅋ 축하한다 진짜. 다음엔 더 큰 거 가자"],
+      ["fun", "love", "연애는 원래 다 이럼 ㅋㅋ 근데 님은 충분히 사랑받을 사람임. 이건 진심."],
+
+      ["dry", 0, "팩폭하자면 상황이 좀 별로인 거 맞음. 근데 님 잘못은 아님 ㅇㅇ"],
+      ["dry", 0, "어차피 세상은 님 생각만큼 님을 안 봄. 그니까 편하게 해도 됨."],
+      ["dry", 0, "힘든 거 숨기면 몸이 대신 티 냄. 오늘은 그냥 티 내셈."],
+      ["dry", 0, "결론: 밥 잘 먹고 잠 잘 자면 반은 해결됨. 나머지는 나중."],
+      ["dry", 0, "남 시선 신경 쓰면서 사는 거 은근히 비쌈. 그 돈 아껴서 님한테 쓰셈."],
+      ["dry", 0, "지금 힘든 게 님이 약해서가 아니라, 그동안 너무 버텼기 때문임."],
+      ["dry", 0, "그 사람이 님 인생 전체는 아님. 한 챕터일 뿐임."],
+      ["dry", "work", "회사는 님 없어도 돌아감. 근데 님 몸은 님 없으면 안 돌아감 ㅇㅇ"],
+
+      ["warm", 0, "이 말만은 진짜로 해줄게. 님 오늘 잘했어."],
+      ["warm", 0, "힘든 거 티 안 내는 사람일수록 댓글로라도 좀 꺼내 놓으셈. 여기선 다 내 편임."],
+      ["warm", 0, "님이 생각하는 것보다 님은 괜찮은 사람임. 진짜임."],
+      ["warm", 0, "오늘 하루 버틴 것만으로도 충분히 잘한 거임. 수고했어."],
+      ["warm", 0, "이런 데라도 있어서 다행임. 아무 데도 못 쓸 때 여기 와서 쏟아 놓으셈."],
+      ["warm", 0, "님 글 읽고 좀 마음이 쓰여서 이렇게라도 남김. 혼자 있지 마셈."],
+      ["warm", "health", "몸 아픈데 참는 거 제일 비효율적임. 병원 가고 약 먹어. 그게 님을 아끼는 길임."],
+      ["warm", "alone", "혼자인 거랑 외로운 건 다르다고들 하는데, 둘 다 힘든 건 사실임. 그래도 여기 님 편 있음."],
+
+      ["calm", 0, "울고 싶으면 울어도 됨. 여기 아무도 뭐라 안 함."],
+      ["calm", 0, "조급해하지 마셈. 인생은 60초 타이머 같은 거 아님."],
+      ["calm", 0, "지금 힘든 거 나중에 다 웃으면서 말하게 됨. 그렇게 됨."],
+      ["calm", 0, "오늘은 아무것도 안 해도 됨. 아무것도 안 한 날도 님 하루임."],
+      ["calm", 0, "잠깐 숨 고르고 다시 가면 됨. 뛰는 사람만 잘하는 거 아님."],
+      ["calm", 0, "그 마음 오래 안고 있지 마셈. 무겁다."],
+      ["calm", 0, "천천히 가도 됨. 어차피 다 각자 속도로 가는 거임."],
+
+      ["fun", "happy", "합격? ㅋㅋㅋ 축하한다 진짜!!! 오늘은 님 인생 최고의 하루임 인정"],
+      ["fun", "love", "연애는 원래 이러다가 갑자기 되는 거임 ㅋㅋ 너무 애쓰지 마셈"],
+      ["fun", "diet", "다이어트 안 빠지면 그건 근육이 늘어서임. 진심. (아닐 수도 있음 ㅋㅋ)"],
+      ["dry", "money", "돈은 안 모이는데 나이는 모임. 이게 인생임 ㅋㅋ 그래도 오늘 버틴 님 칭찬함."],
+      ["dry", "love", "연락 안 오는 사람 붙잡고 있으면 님 시간만 감. 그 시간에 잘 먹고 잘 자셈."],
+      ["warm", "health", "몸 아픈 거 참지 마셈. 진짜. 병원비가 밥값보다 비쌈 ㅋㅋ 얼른 가."],
+      ["warm", "alone", "혼자 있으면 이상하게 생각 많아짐. 오늘은 일찍 자셈. 내일은 좀 나을 거임."],
+      ["calm", "worry", "지금 답이 없어도 됨. 답은 나중에 와도 됨. 오늘은 푹 쉬셈."],
+
+      ["fun", "p", "오늘 님 레전드 찍었네 ㅋㅋ 축하한다 진짜"],
+      ["warm", "p", "이거 진짜 잘된 거임. 오늘은 마음껏 기뻐하셈."],
+      ["dry", "p", "잘했다 ㅇㅇ 다음에도 이 기세로 가자."],
+      ["calm", "p", "좋은 날엔 좋다고 말해 두는 게 좋음. 축하한다."]
+    ]
+  };
+
+  function buildOfflineComments(post, count, avoidNames) {
+    const board = post.board;
+    const pool = LINES[board] || LINES.blind;
+    const topic = detectTopic(post);
+    const mood = topic.key === "happy" ? "pos" : "neg";
+    const usedNames = {};
+    (avoidNames || []).forEach(function (n) { usedNames[n] = true; });
+    (post.comments || []).forEach(function (c) { usedNames[c.name] = true; });
+
+    const chars = shuffle(CHARS).filter(function (c) { return !usedNames[c.name]; });
+    const chosen = chars.slice(0, count);
+    // 캐릭터가 모자라면 이름만 새로 붙여 채운다
+    while (chosen.length < count) {
+      const c = pick(CHARS);
+      chosen.push({ name: c.name + " " + (chosen.length + 1), emoji: c.emoji, voice: c.voice });
+    }
+
+    const usedLines = {};
+    function matchesTopic(l) {
+      if (l[1] === 0) return false;
+      if (l[1] === topic.key) return true;
+      if (mood === "pos" && l[1] === "p") return true;
+      if (topic.key === "work" && l[1] === "tired") return true;
+      return false;
+    }
+    function take(voice, wantTopic) {
+      const cands = pool.filter(function (l) {
+        if (usedLines[l[2]] || l[0] !== voice) return false;
+        return wantTopic ? matchesTopic(l) : (l[1] === 0 || matchesTopic(l));
+      });
+      return cands.length ? pick(cands) : null;
+    }
+
+    const nTopic = Math.min(count, Math.max(2, Math.round(count * 0.4)));
+
+    return chosen.map(function (c, i) {
+      let line = i < nTopic ? take(c.voice, true) : null;
+      if (!line) line = take(c.voice, false);
+      if (!line) {
+        const left = pool.filter(function (l) { return !usedLines[l[2]]; });
+        line = left.length ? pick(left) : pick(pool);
+      }
+      usedLines[line[2]] = true;
+      return {
+        name: c.name,
+        emoji: c.emoji,
+        text: line[2].replace(/\{noun\}/g, topic.noun)
+      };
+    });
+  }
+
+  /* ══════════════════════════════════════════════
+     Gemini API
+  ══════════════════════════════════════════════ */
+  const RESPONSE_SCHEMA = {
+    type: "object",
+    properties: {
+      comments: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            name: { type: "string" },
+            emoji: { type: "string" },
+            text: { type: "string" }
+          },
+          required: ["name", "emoji", "text"]
+        }
+      }
+    },
+    required: ["comments"]
+  };
+
+  async function geminiRequest(prompt, model, apiKey, opts) {
+    opts = opts || {};
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/" +
+      encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+    const generationConfig = {
+      temperature: opts.temperature == null ? 1.15 : opts.temperature,
+      maxOutputTokens: opts.maxOutputTokens || 2048
+    };
+    if (opts.json !== false) {
+      generationConfig.responseMimeType = "application/json";
+      generationConfig.responseSchema = RESPONSE_SCHEMA;
+    }
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: generationConfig
+      })
+    });
+    if (!res.ok) {
+      let detail = "";
+      try { const j = await res.json(); detail = (j && j.error && j.error.message) || ""; } catch (e) {}
+      const err = new Error("HTTP " + res.status + (detail ? " · " + detail : ""));
+      err.status = res.status;
+      throw err;
+    }
+    const data = await res.json();
+    const cand = data && data.candidates && data.candidates[0];
+    const parts = cand && cand.content && cand.content.parts;
+    const text = parts ? parts.map(function (p) { return p.text || ""; }).join("") : "";
+    if (!text) throw new Error("빈 응답");
+    return text;
+  }
+
+  function buildPrompt(post, count, avoidNames) {
+    const b = BOARDS[post.board] || BOARDS.blind;
+    const avoid = (avoidNames && avoidNames.length)
+      ? "이미 달린 닉네임(" + avoidNames.slice(0, 20).join(", ") + ")과 겹치지 않게, 그리고 서로 완전히 다른 닉네임으로."
+      : "서로 완전히 다른 닉네임으로.";
+    return [
+      "너는 한국의 익명 커뮤니티 '" + b.label + "'에서 활동 중인 서로 다른 유저 " + count + "명이다.",
+      "아래 글을 읽고, 각자 성격과 말투가 확실히 다른 익명 댓글 " + count + "개를 만들어라.",
+      "",
+      "[게시판 분위기]",
+      b.persona,
+      "",
+      "[규칙]",
+      "- 닉네임은 한국 커뮤니티에서 흔한 익명 닉네임 스타일, 2~12자. " + avoid + " (예: 야근중인 7년차, 지나가던 냥집사, 팩폭러인데 내 편)",
+      "- emoji: 그 유저의 성격을 나타내는 이모지 1개.",
+      "- 성격을 뚜렷하게 갈라라: 어떤 이는 팩폭, 어떤 이는 다정, 어떤 이는 드립, 어떤 이는 조용한 위로.",
+      "- 글에 나온 구체적인 단어와 상황을 반영해서, 어디에나 붙일 수 있는 뻔한 말은 피한다.",
+      "- 과한 비속어, 인신공격, 악플, 혐오, 정치·종교 논쟁 금지.",
+      "- 결국 모두 글쓴이 편이 되어 따뜻하게 응원하고 힘을 주는 느낌으로 끝난다.",
+      "- 댓글마다 1~3문장, 120자 이내. 이모지는 0~2개만.",
+      "- 글쓴이의 개인정보를 추측하거나 물어보지 않는다.",
+      "",
+      '출력은 JSON만: {"comments":[{"name":"...","emoji":"...","text":"..."}]}',
+      "",
+      "[글]",
+      "제목: " + (post.title || "(없음)"),
+      "본문: " + post.body
+    ].join("\n");
+  }
+
+  function parseCommentsJSON(text) {
+    let t = String(text).trim();
+    const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/);
+    if (fence) t = fence[1].trim();
+    const start = t.indexOf("{");
+    const end = t.lastIndexOf("}");
+    if (start === -1 || end === -1) throw new Error("JSON 없음");
+    const obj = JSON.parse(t.slice(start, end + 1));
+    const list = obj && Array.isArray(obj.comments) ? obj.comments : [];
+    return list.filter(function (c) { return c && typeof c.text === "string" && c.text.trim(); })
+      .map(function (c) {
+        return {
+          name: String(c.name || "익명").trim().slice(0, 20),
+          emoji: String(c.emoji || "🙂").trim().slice(0, 8),
+          text: String(c.text).trim().slice(0, 400)
+        };
+      });
+  }
+
+  async function makeComments(post, count, avoidNames) {
+    if (settings.apiKey) {
+      const prompt = buildPrompt(post, count, avoidNames || []);
+      for (let i = 0; i < MODELS.length; i++) {
+        try {
+          const text = await geminiRequest(prompt, MODELS[i], settings.apiKey, { temperature: 1.2, maxOutputTokens: 2048 });
+          const list = parseCommentsJSON(text);
+          if (list.length) return { mode: "ai", list: list.slice(0, count) };
+        } catch (e) {
+          console.warn("[gemini] " + MODELS[i] + " 실패:", e);
+          if (e && (e.status === 400 || e.status === 403)) break; // 키 문제면 모델 바꿔도 소용없음
+        }
+      }
+      showToast("AI 연결이 안 돼서 내장 캐릭터가 대신 달았어요");
+    }
+    return { mode: "local", list: buildOfflineComments(post, count, avoidNames) };
+  }
+
+  /* ══════════════════════════════════════════════
+     글 / 댓글 흐름
+  ══════════════════════════════════════════════ */
+  function createPost(title, body) {
+    const post = {
+      id: uid(),
+      board: activeBoard,
+      author: pick(ANON_NAMES),
+      title: title.trim(),
+      body: body.trim(),
+      createdAt: Date.now(),
+      views: randInt(1, 3),
+      hearts: randInt(0, 4),
+      hearted: false,
+      comments: []
+    };
+    state.posts.unshift(post);
+    save();
+    return post;
+  }
+
+  async function runCommentFlow(postId, opts) {
+    opts = opts || {};
+    const post = postById(postId);
+    if (!post || busyPosts[postId]) return;
+    busyPosts[postId] = true;
+    const count = opts.count || (opts.extra ? randInt(4, 7) : randInt(5, 10));
+    renderFeed();
+
+    const avoid = (post.comments || []).map(function (c) { return c.name; });
+    let result;
+    try {
+      result = await makeComments(post, count, avoid);
+    } catch (e) {
+      console.warn(e);
+      result = { mode: "local", list: buildOfflineComments(post, count, avoid) };
+    }
+
+    const target = postById(postId);
+    if (!target) { busyPosts[postId] = false; return; }
+
+    for (let i = 0; i < result.list.length; i++) {
+      await sleep(randInt(700, 1500));
+      const p = postById(postId);
+      if (!p) break;
+      p.comments.push({
+        id: uid(),
+        name: result.list[i].name,
+        emoji: result.list[i].emoji,
+        text: result.list[i].text,
+        createdAt: Date.now()
+      });
+      save();
+      renderFeed();
+    }
+
+    busyPosts[postId] = false;
+    const final = postById(postId);
+    if (final && result.mode === "ai" && !opts.silent) {
+      // AI 모드 표시는 조용히
+    }
+    renderFeed();
+  }
+
+  /* ══════════════════════════════════════════════
+     렌더
+  ══════════════════════════════════════════════ */
+  function boardMeta(id) { return BOARDS[id] || BOARDS.blind; }
+
+  function commentHTML(c) {
+    const anim = seenComments[c.id] ? "" : " anim";
+    seenComments[c.id] = true;
+    return '<li class="comment' + anim + '">' +
+      '<div class="c-avatar" aria-hidden="true">' + esc(c.emoji || "🙂") + "</div>" +
+      '<div class="c-main">' +
+        '<div class="c-top"><span class="c-name">' + esc(c.name) + '</span><span class="c-time">' + timeAgo(c.createdAt) + "</span></div>" +
+        '<p class="c-text">' + esc(c.text) + "</p>" +
+      "</div></li>";
+  }
+
+  function postHTML(p) {
+    const b = boardMeta(p.board);
+    const typing = !!busyPosts[p.id];
+    let commentsHtml = "";
+    if (p.comments && p.comments.length) {
+      commentsHtml = '<ul class="comments">' + p.comments.map(commentHTML).join("") + "</ul>";
+    }
+    if (typing) {
+      commentsHtml += '<div class="typing"><span class="dots"><i></i><i></i><i></i></span><span>누군가 댓글을 쓰는 중…</span></div>';
+    }
+    return '<article class="post card' + (seenPosts[p.id] ? "" : " anim") + '" data-id="' + p.id + '">' +
+      '<div class="post-head">' +
+        '<span class="badge">' + b.emoji + " " + esc(b.label) + "</span>" +
+        '<span class="post-author">' + esc(p.author || "익명") + "</span>" +
+        '<span class="post-time">' + timeAgo(p.createdAt) + "</span>" +
+        '<button class="del" type="button" data-act="del" aria-label="글 삭제" title="글 삭제">🗑</button>' +
+      "</div>" +
+      (p.title ? '<h2 class="post-title">' + esc(p.title) + "</h2>" : "") +
+      '<p class="post-body">' + esc(p.body) + "</p>" +
+      '<div class="post-foot">' +
+        '<span class="meta" title="조회수">👁 ' + (p.views || 0) + "</span>" +
+        '<button class="heart-btn' + (p.hearted ? " on" : "") + '" type="button" data-act="heart" aria-pressed="' + (p.hearted ? "true" : "false") + '">' +
+          '<span class="h-ico">' + (p.hearted ? "❤️" : "🤍") + "</span>" + (p.hearts || 0) +
+        "</button>" +
+        '<span class="meta">💬 ' + (p.comments ? p.comments.length : 0) + "</span>" +
+        '<button class="more-btn" type="button" data-act="more"' + (typing ? " disabled" : "") + ">💬 새 댓글 더 달기 (다른 캐릭터들)</button>" +
+      "</div>" +
+      commentsHtml +
+    "</article>";
+  }
+
+  function renderFeed() {
+    const feed = document.getElementById("feed");
+    const posts = state.posts
+      .filter(function (p) { return p.board === activeBoard; })
+      .sort(function (a, b) { return b.createdAt - a.createdAt; });
+
+    if (!posts.length) {
+      feed.innerHTML = '<div class="empty"><div class="big">🌱</div><p>아직 아무 말도 없어요.</p>' +
+        "<p>오늘 있었던 일, 마음에 걸리는 것 하나만 적어 보세요.</p>" +
+        "<small>댓글이 하나씩 달리는 걸 볼 수 있어요.</small></div>";
+    } else {
+      feed.innerHTML = posts.map(postHTML).join("");
+      posts.forEach(function (p) { seenPosts[p.id] = true; });
+    }
+    updateCounts();
+  }
+
+  function updateCounts() {
+    Object.keys(BOARDS).forEach(function (k) {
+      const el = document.querySelector('[data-count="' + k + '"]');
+      if (el) {
+        const n = state.posts.filter(function (p) { return p.board === k; }).length;
+        el.textContent = n ? n : "";
+      }
+    });
+    const statPosts = document.getElementById("statPosts");
+    const statComments = document.getElementById("statComments");
+    if (statPosts) statPosts.textContent = state.posts.length;
+    if (statComments) {
+      statComments.textContent = state.posts.reduce(function (n, p) { return n + (p.comments ? p.comments.length : 0); }, 0);
+    }
+  }
+
+  function setBoard(id) {
+    activeBoard = id;
+    document.body.setAttribute("data-board", id);
+    document.querySelectorAll(".tab").forEach(function (t) {
+      t.setAttribute("aria-selected", t.getAttribute("data-board") === id ? "true" : "false");
+    });
+    document.getElementById("logo").textContent = boardMeta(id).emoji;
+    document.getElementById("boardHint").textContent = boardMeta(id).hint;
+    document.getElementById("bodyInput").placeholder = boardMeta(id).placeholder;
+    document.getElementById("anonName").textContent = pick(ANON_NAMES);
+    renderFeed();
+  }
+
+  /* ══════════════════════════════════════════════
+     설정 모달
+  ══════════════════════════════════════════════ */
+  function updateModeUI() {
+    const chip = document.getElementById("modeChip");
+    const status = document.getElementById("keyStatus");
+    if (settings.apiKey) {
+      chip.textContent = "AI 모드";
+      chip.style.background = "var(--accent)";
+      chip.style.color = "#fff";
+      if (status) {
+        status.className = "status ok";
+        status.innerHTML = "<b>AI 모드가 켜져 있어요.</b> Gemini가 글을 읽고 새로운 캐릭터 댓글을 만들어 줍니다.";
+      }
+      document.getElementById("apiKeyInput").value = settings.apiKey;
+    } else {
+      chip.textContent = "내장 캐릭터";
+      chip.style.background = "";
+      chip.style.color = "";
+      if (status) {
+        status.className = "status";
+        status.textContent = "지금은 내장 캐릭터 모드예요. 키 없이도 바로 쓸 수 있어요.";
+      }
+    }
+    updateCounts();
+  }
+
+  function openSettings() {
+    document.getElementById("settingsModal").hidden = false;
+    updateModeUI();
+  }
+  function closeSettings() {
+    document.getElementById("settingsModal").hidden = true;
+  }
+
+  async function testKey(key) {
+    const status = document.getElementById("keyStatus");
+    status.className = "status";
+    status.textContent = "연결 확인 중…";
+    const prompt = "이 문장을 그대로 따라 써: OK";
+    let lastErr = null;
+    for (let i = 0; i < MODELS.length; i++) {
+      try {
+        await geminiRequest(prompt, MODELS[i], key, { json: false, maxOutputTokens: 12, temperature: 0 });
+        status.className = "status ok";
+        status.innerHTML = "<b>연결 성공!</b> " + MODELS[i] + " 모델로 댓글을 만들 수 있어요.";
+        return true;
+      } catch (e) {
+        lastErr = e;
+        console.warn(e);
+        if (e && (e.status === 400 || e.status === 403)) break;
+      }
+    }
+    status.className = "status err";
+    status.textContent = "연결 실패: " + (lastErr && lastErr.message ? lastErr.message : "알 수 없는 오류") +
+      " — 키를 다시 확인해 주세요.";
+    return false;
+  }
+
+  /* ══════════════════════════════════════════════
+     백업
+  ══════════════════════════════════════════════ */
+  function exportData() {
+    const payload = { app: "anon-lounge", version: 1, exportedAt: new Date().toISOString(), posts: state.posts };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const d = new Date();
+    const pad = function (n) { return String(n).padStart(2, "0"); };
+    a.href = url;
+    a.download = "anon-lounge-backup-" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    showToast("백업 파일을 내보냈어요 (" + state.posts.length + "개 글)");
+  }
+
+  function importData(file) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const posts = Array.isArray(parsed) ? parsed : parsed.posts;
+        if (!Array.isArray(posts)) throw new Error("형식이 맞지 않아요");
+        const clean = posts.filter(function (p) { return p && p.id && p.board && typeof p.body === "string"; })
+          .map(function (p) {
+            return {
+              id: String(p.id),
+              board: BOARDS[p.board] ? p.board : "blind",
+              author: String(p.author || "익명"),
+              title: String(p.title || ""),
+              body: String(p.body || ""),
+              createdAt: Number(p.createdAt) || Date.now(),
+              views: Number(p.views) || 0,
+              hearts: Number(p.hearts) || 0,
+              hearted: !!p.hearted,
+              comments: Array.isArray(p.comments) ? p.comments.map(function (c) {
+                return {
+                  id: String(c.id || uid()),
+                  name: String(c.name || "익명"),
+                  emoji: String(c.emoji || "🙂"),
+                  text: String(c.text || ""),
+                  createdAt: Number(c.createdAt) || Date.now()
+                };
+              }) : []
+            };
+          });
+        if (!clean.length) throw new Error("불러올 글이 없어요");
+        if (!confirm("글 " + clean.length + "개를 불러올게요.\n지금 있는 글 " + state.posts.length + "개는 사라져요. 계속할까요?")) return;
+        state.posts = clean;
+        save();
+        renderFeed();
+        closeSettings();
+        showToast("글 " + clean.length + "개를 불러왔어요");
+      } catch (e) {
+        alert("불러오지 못했어요: " + e.message);
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ══════════════════════════════════════════════
+     첫 실행 예시 글
+  ══════════════════════════════════════════════ */
+  function seed() {
+    const now = Date.now();
+    const seeds = [
+      {
+        board: "blind",
+        title: "퇴근 30분 전에 또 회의가 잡혔다",
+        body: "하루 종일 보고서 쓰고 겨우 끝냈는데 퇴근 30분 전에 회의 잡혔어요. 웃으면서 들어갔다 나왔는데 집에 오는 길에 갑자기 눈물이 났네요. 별거 아닌데 왜 이러는지 모르겠어요.",
+        createdAt: now - 1000 * 60 * 118,
+        views: 42, hearts: 12, hearted: false
+      },
+      {
+        board: "thread",
+        title: "오늘 하루 중 제일 좋았던 순간",
+        body: "퇴근길에 편의점 앞에서 고양이가 저한테 인사해 줬어요. 그거 하나로 하루가 다 괜찮아졌어요. 여러분은 오늘 어떤 순간이 좋았나요?",
+        createdAt: now - 1000 * 60 * 47,
+        views: 28, hearts: 19, hearted: false
+      },
+      {
+        board: "dc",
+        title: "월요일인데 이미 지침 ㅋㅋ",
+        body: "아침에 눈 뜨자마자 '아 오늘도인가' 싶었음 ㅋㅋ 출근길에 커피 사 들고 갔는데 그거 하나로 버팀. 다들 오늘 어떻게 버텼음?",
+        createdAt: now - 1000 * 60 * 13,
+        views: 61, hearts: 7, hearted: false
+      }
+    ];
+    state.posts = seeds.map(function (s) {
+      const post = {
+        id: uid(),
+        author: pick(ANON_NAMES),
+        title: s.title,
+        body: s.body,
+        board: s.board,
+        createdAt: s.createdAt,
+        views: s.views,
+        hearts: s.hearts,
+        hearted: false,
+        comments: []
+      };
+      const list = buildOfflineComments(post, randInt(3, 5), []);
+      post.comments = list.map(function (c) {
+        return {
+          id: uid(), name: c.name, emoji: c.emoji, text: c.text,
+          createdAt: s.createdAt + randInt(60000, 600000)
+        };
+      });
+      return post;
+    });
+    save();
+  }
+
+  /* ══════════════════════════════════════════════
+     이벤트 연결
+  ══════════════════════════════════════════════ */
+  function init() {
+    load();
+    if (!state.posts.length) seed();
+
+    // 조회수는 이 기기에서 열 때마다 조금씩
+    state.posts.forEach(function (p) { p.views = (p.views || 0) + 1; });
+    save();
+
+    setBoard("blind");
+    updateModeUI();
+    renderFeed();
+
+    // 탭
+    document.querySelectorAll(".tab").forEach(function (tab) {
+      tab.addEventListener("click", function () { setBoard(tab.getAttribute("data-board")); });
+    });
+
+    // 글쓰기
+    const bodyInput = document.getElementById("bodyInput");
+    const titleInput = document.getElementById("titleInput");
+    const counter = document.getElementById("counter");
+    const postBtn = document.getElementById("postBtn");
+
+    function autoGrow() {
+      bodyInput.style.height = "auto";
+      bodyInput.style.height = Math.min(bodyInput.scrollHeight, 320) + "px";
+    }
+    bodyInput.addEventListener("input", function () {
+      counter.textContent = bodyInput.value.length + " / 2000";
+      autoGrow();
+    });
+    bodyInput.addEventListener("keydown", function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") submit();
+    });
+    postBtn.addEventListener("click", submit);
+
+    let submitting = false;
+    function submit() {
+      if (submitting) return;
+      const body = bodyInput.value.trim();
+      if (!body) {
+        bodyInput.focus();
+        showToast("본문을 먼저 적어 주세요");
+        return;
+      }
+      submitting = true;
+      postBtn.disabled = true;
+      const post = createPost(titleInput.value, body);
+      titleInput.value = "";
+      bodyInput.value = "";
+      counter.textContent = "0 / 2000";
+      autoGrow();
+      renderFeed();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      runCommentFlow(post.id, {});
+      setTimeout(function () { submitting = false; postBtn.disabled = false; }, 400);
+    }
+
+    // 피드 이벤트 위임
+    document.getElementById("feed").addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-act]");
+      if (!btn) return;
+      const card = e.target.closest(".post");
+      if (!card) return;
+      const id = card.getAttribute("data-id");
+      const post = postById(id);
+      if (!post) return;
+      const act = btn.getAttribute("data-act");
+
+      if (act === "heart") {
+        post.hearted = !post.hearted;
+        post.hearts = Math.max(0, (post.hearts || 0) + (post.hearted ? 1 : -1));
+        save();
+        renderFeed();
+        const again = document.querySelector('.post[data-id="' + id + '"] .heart-btn');
+        if (again && post.hearted) {
+          again.classList.add("pop");
+          setTimeout(function () { again.classList.remove("pop"); }, 400);
+        }
+        if (post.hearted) showToast("공감을 남겼어요 ❤️");
+      } else if (act === "del") {
+        if (confirm("이 글을 지울까요? 달린 댓글도 함께 사라져요.")) {
+          state.posts = state.posts.filter(function (p) { return p.id !== id; });
+          save();
+          renderFeed();
+          showToast("글을 지웠어요");
+        }
+      } else if (act === "more") {
+        runCommentFlow(id, { extra: true });
+      }
+    });
+
+    // 설정
+    document.getElementById("openSettings").addEventListener("click", openSettings);
+    document.getElementById("closeSettings").addEventListener("click", closeSettings);
+    document.getElementById("settingsModal").addEventListener("click", function (e) {
+      if (e.target.id === "settingsModal") closeSettings();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !document.getElementById("settingsModal").hidden) closeSettings();
+    });
+
+    const keyInput = document.getElementById("apiKeyInput");
+    document.getElementById("peekKey").addEventListener("click", function () {
+      keyInput.type = keyInput.type === "password" ? "text" : "password";
+    });
+    document.getElementById("saveKey").addEventListener("click", async function () {
+      const v = keyInput.value.trim();
+      if (!v) { showToast("키를 입력해 주세요"); return; }
+      settings.apiKey = v;
+      saveSettings();
+      updateModeUI();
+      showToast("키를 저장했어요. 이제 AI 모드로 달려요");
+      testKey(v);
+    });
+    document.getElementById("testKey").addEventListener("click", function () {
+      const v = keyInput.value.trim() || settings.apiKey;
+      if (!v) { showToast("키를 먼저 입력해 주세요"); return; }
+      testKey(v);
+    });
+    document.getElementById("delKey").addEventListener("click", function () {
+      if (!settings.apiKey) { showToast("저장된 키가 없어요"); return; }
+      if (!confirm("저장된 API 키를 지울까요? 내장 캐릭터 모드로 돌아갑니다.")) return;
+      settings.apiKey = "";
+      saveSettings();
+      keyInput.value = "";
+      updateModeUI();
+      showToast("키를 지웠어요. 내장 캐릭터 모드로 돌아왔어요");
+    });
+
+    // 백업
+    document.getElementById("exportBtn").addEventListener("click", exportData);
+    document.getElementById("importBtn").addEventListener("click", function () {
+      document.getElementById("importFile").click();
+    });
+    document.getElementById("importFile").addEventListener("change", function (e) {
+      const f = e.target.files && e.target.files[0];
+      if (f) importData(f);
+      e.target.value = "";
+    });
+    document.getElementById("clearAll").addEventListener("click", function () {
+      if (!state.posts.length) { showToast("지울 글이 없어요"); return; }
+      if (!confirm("모든 글과 댓글을 지울까요? 되돌릴 수 없어요.\n(먼저 백업을 권해요)")) return;
+      if (!confirm("정말로 전부 지울까요?")) return;
+      state.posts = [];
+      save();
+      renderFeed();
+      updateModeUI();
+      showToast("모든 글을 지웠어요");
+    });
+
+    // 시간 표시 주기적 갱신
+    setInterval(function () {
+      if (!document.hidden) renderFeed();
+    }, 60000);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
