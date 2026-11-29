@@ -394,6 +394,119 @@
   .ai-notice .btn { background: #fff; }
   .ai-notice .btn.solid { background: var(--accent); color: #fff; }
 
+  /* ── 피드 도구 (보기 전환 · 다른 사람 정보글) ── */
+  .feed-tools { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+  .view-switch {
+    display: inline-flex; gap: 2px; padding: 3px;
+    background: #ece4d8; border: 1px solid rgba(180, 160, 135, .25); border-radius: 999px;
+  }
+  .view-switch button {
+    appearance: none; border: 0; background: transparent; font: inherit;
+    font-size: 12.5px; font-weight: 800; letter-spacing: -.2px; color: var(--sub);
+    padding: 8px 15px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    transition: background .2s, color .2s, box-shadow .2s;
+  }
+  .view-switch button:hover { color: var(--ink-soft); }
+  .view-switch button.on {
+    background: var(--card); color: var(--accent);
+    box-shadow: 0 5px 12px -10px rgba(70, 52, 34, .8);
+  }
+  .dice-btn {
+    margin-left: auto; appearance: none; cursor: pointer; font: inherit;
+    font-size: 12.5px; font-weight: 800; letter-spacing: -.2px; color: var(--accent);
+    background: linear-gradient(180deg, #f2f6fb, var(--accent-soft));
+    border: 1px solid rgba(120, 110, 95, .18); padding: 9px 15px; border-radius: 999px;
+    transition: transform .15s ease, filter .2s ease;
+    box-shadow: 0 8px 16px -14px rgba(47, 74, 110, .9);
+  }
+  .dice-btn:hover { filter: brightness(1.02); }
+  .dice-btn:active { transform: scale(.97); }
+  .dice-btn:disabled { opacity: .62; cursor: progress; }
+  .dice-btn[hidden] { display: none; }
+  .topic-tag {
+    font-size: 10px; font-weight: 800; letter-spacing: -.1px;
+    padding: 2px 7px; border-radius: 999px; vertical-align: 1px;
+    color: #7a6b52; background: #f3ece1; border: 1px solid var(--line);
+  }
+  .post-author.me { color: var(--accent); }
+
+  /* ── 내 기록: 미니 달력 ── */
+  .cal { padding: 13px 13px 11px; }
+  .cal-head { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+  .cal-title { font-size: 14px; font-weight: 800; letter-spacing: -.3px; padding: 0 5px; font-variant-numeric: tabular-nums; }
+  .cal-nav-btn {
+    appearance: none; width: 28px; height: 28px; border-radius: 9px; cursor: pointer;
+    border: 1px solid var(--line); background: #fbf7f0; color: var(--ink-soft);
+    font-size: 14px; line-height: 1; padding: 0;
+  }
+  .cal-nav-btn:hover { background: #fff; }
+  .cal-today {
+    margin-left: auto; appearance: none; cursor: pointer; font: inherit;
+    font-size: 11.5px; font-weight: 800; color: var(--accent);
+    background: var(--accent-soft); border: 1px solid rgba(120, 110, 95, .16);
+    padding: 6px 11px; border-radius: 999px;
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .cal-dow { text-align: center; font-size: 10.5px; font-weight: 800; color: #ab9f90; padding: 2px 0 5px; }
+  .cal-dow.sun { color: #c08282; }
+  .cal-day {
+    position: relative; height: 42px; border: 0; background: transparent;
+    border-radius: 10px; font: inherit; font-size: 12.5px; color: var(--ink-soft);
+    display: grid; place-items: center; padding: 0 0 4px; cursor: pointer;
+    font-variant-numeric: tabular-nums; transition: background .15s, color .15s;
+  }
+  .cal-day:hover { background: #f4ede3; }
+  .cal-day.blank { pointer-events: none; }
+  .cal-day.has { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  .cal-day.today:not(.sel) { box-shadow: inset 0 0 0 1.5px rgba(47, 74, 110, .32); }
+  .cal-day.sel { background: var(--accent); color: #fff; font-weight: 800; }
+  .cal-dot {
+    position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px;
+    margin-left: -2px; border-radius: 50%; background: var(--accent); opacity: .8;
+  }
+  .cal-day.sel .cal-dot { background: #fff; opacity: .92; }
+  .cal-hint { margin: 7px 2px 0; font-size: 10.8px; color: #a3988a; line-height: 1.5; }
+
+  /* ── 내 기록: 날짜별 묶음 ── */
+  .records-summary {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    margin: 2px 2px 0; font-size: 12px; color: var(--sub);
+  }
+  .records-summary b { font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -.3px; }
+  .records-all {
+    margin-left: auto; appearance: none; cursor: pointer; font: inherit;
+    font-size: 11.5px; font-weight: 800; color: var(--accent);
+    background: transparent; border: 1px solid var(--line); padding: 6px 10px; border-radius: 999px;
+  }
+  .records-all:hover { background: #fff; }
+  .day-group { display: flex; flex-direction: column; gap: 14px; }
+  .day-head { display: flex; align-items: baseline; gap: 7px; margin: 2px 2px -4px; }
+  .day-head h3 { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: -.3px; color: var(--ink-soft); }
+  .day-head span { font-size: 11px; color: #a3988a; }
+  .day-head .line { flex: 1; height: 1px; background: var(--line); transform: translateY(-3px); }
+
+  /* ── 내 댓글 ── */
+  .my-comment { display: flex; gap: 6px; margin-top: 11px; }
+  .my-comment input {
+    flex: 1; min-width: 0; font: inherit; font-size: 12.8px; color: var(--ink);
+    padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line);
+    background: #fdfaf5; outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .my-comment input::placeholder { color: #b3a897; }
+  .my-comment input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .my-comment button {
+    appearance: none; font: inherit; font-size: 12px; font-weight: 800; color: var(--accent);
+    background: var(--accent-soft); border: 1px solid rgba(120, 110, 95, .16);
+    border-radius: 10px; padding: 0 13px; cursor: pointer;
+  }
+  .my-comment button:active { transform: scale(.98); }
+  .c-tag.mine { color: #45566b; background: #edf1f7; border-color: #dbe3ee; }
+  .c-del {
+    margin-left: auto; appearance: none; border: 0; background: transparent; cursor: pointer;
+    color: #c4b9aa; font-size: 11px; padding: 2px 4px; line-height: 1; border-radius: 6px;
+  }
+  .c-del:hover { color: var(--heart); background: #fdf0f0; }
+
   @media (max-width: 520px) {
     .wrap { padding: 12px 12px 52px; }
     .top-inner { padding: 10px 13px; }
@@ -406,6 +519,14 @@
     .c-text { font-size: 13.5px; }
     .more-btn { margin-left: 0; }
     .mode-chip { display: none; }
+    .feed-tools { gap: 7px; }
+    .view-switch { flex: 1; }
+    .view-switch button { flex: 1; padding: 8px 10px; font-size: 12px; }
+    .dice-btn { width: 100%; margin-left: 0; padding: 10px 12px; }
+    .cal { padding: 11px 10px 9px; }
+    .cal-day { height: 38px; font-size: 12px; }
+    .post-author.me, .post-author { font-size: 11.5px; }
+    .topic-tag { font-size: 9.5px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -429,7 +550,7 @@
 </header>
 
 <main class="wrap">
-  <p class="intro"><span class="dot" aria-hidden="true"></span>오늘의 순간을 사진·영상과 함께 남기는 곳. 회사 일, 연애, 다이어트, 그냥 푸념까지 — 여기 한 곳에 기록하고 털어놓으세요. 댓글엔 🫂 공감러, 😂 유머러, 📈 자기계발러가 섞여서 와요.</p>
+  <p class="intro"><span class="dot" aria-hidden="true"></span>오늘의 순간을 사진·영상과 함께 남기는 곳. 회사 일, 연애, 다이어트, 그냥 푸념까지 — 여기 한 곳에 기록하고 털어놓으세요. 댓글엔 🫂 공감러, 😂 유머러, 📈 자기계발러가 섞여서 와요. 🎲 버튼을 누르면 다른 사람이 올린 정보글도 한 편씩 구경할 수 있어요.</p>
 
   <div class="ai-notice" id="aiNotice" hidden role="alert">
     <b id="aiNoticeTitle">AI 댓글을 달지 못했어요</b>
@@ -460,11 +581,19 @@
     </div>
   </section>
 
+  <div class="feed-tools">
+    <div class="view-switch" role="tablist" aria-label="보기 전환">
+      <button type="button" data-view="all" class="on" role="tab" aria-selected="true">📝 전체 피드</button>
+      <button type="button" data-view="mine" role="tab" aria-selected="false">📅 내 기록</button>
+    </div>
+    <button class="dice-btn" id="diceBtn" type="button" title="8가지 주제 중 하나를 골라 정보글을 보여 줘요">🎲 다른 사람 글 하나 보기</button>
+  </div>
+
   <section class="feed" id="feed" aria-live="polite"></section>
 
   <footer class="foot">
     글·사진·영상은 이 브라우저에만 저장됩니다 · 설정에서 백업할 수 있어요<br />
-    🫂 공감 · 😂 유머 · 📈 자기계발 · 🌟 칭찬 · 💡 꿀팁 · 🔭 다른 시각이 섞여 답합니다. 여기는 익명 공간이에요.
+    🎲 다른 사람 정보글 · 📅 날짜별 내 기록 · 🫂 공감 · 😂 유머 · 📈 자기계발 · 🌟 칭찬 · 💡 꿀팁 · 🔭 다른 시각이 섞여 답합니다. 여기는 익명 공간이에요.
   </footer>
 </main>
 
@@ -565,8 +694,11 @@
   const ANON_NAMES = ["익명의 나그네", "익명의 고양이", "익명의 산책자", "익명의 야간근무자", "익명의 구경꾼"];
 
   /* ── 상태 ── */
-  let state = { posts: [] };
-  let settings = { apiKey: "" };
+  let state = { posts: [], shownInfo: [] };
+  let settings = { apiKey: "", view: "all" };
+  /* 화면 상태 — 보기 모드(전체/내 기록)와 달력에서 보고 있는 달·날짜 */
+  const ui = { view: "all", calYear: 0, calMonth: 0, calDay: "" };
+  let draftComments = {};     // postId -> 아직 보내지 않은 내 댓글 초안
   let busyPosts = {};        // postId -> { ai:boolean, startedAt:number } (댓글 생성 중)
   let typingTimers = {};     // postId -> 타이핑 문구 전환 타이머
   let revealQueue = {};      // postId -> 타이핑 여부
@@ -583,11 +715,13 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.posts)) state.posts = parsed.posts;
+        if (parsed && Array.isArray(parsed.shownInfo)) state.shownInfo = parsed.shownInfo;
       }
       const sraw = localStorage.getItem(SETTINGS_KEY);
       if (sraw) {
         const s = JSON.parse(sraw);
         if (s && typeof s.apiKey === "string") settings.apiKey = s.apiKey;
+        if (s && (s.view === "all" || s.view === "mine")) settings.view = s.view;
       }
     } catch (e) {
       console.warn("저장된 데이터를 읽지 못했어요", e);
@@ -595,7 +729,7 @@
   }
   function save() {
     try {
-      localStorage.setItem(DATA_KEY, JSON.stringify({ version: 1, posts: state.posts }));
+      localStorage.setItem(DATA_KEY, JSON.stringify({ version: 1, posts: state.posts, shownInfo: state.shownInfo }));
     } catch (e) {
       console.warn("저장 실패", e);
     }
@@ -1712,6 +1846,480 @@
   }
 
   /* ══════════════════════════════════════════════
+     다른 사람 정보글 — 8가지 주제
+     · AI 모드: 고른 주제로 정보글 한 편을 생성
+     · 내장 모드: 아래 글 풀에서 중복 없이 랜덤 게시
+  ══════════════════════════════════════════════ */
+  const INFO_TOPICS = [
+    { key: "quotes", label: "📜 오늘의 명언", noun: "오늘의 명언" },
+    { key: "books", label: "📖 책 글귀", noun: "책에서 좋은 글귀" },
+    { key: "bestseller", label: "📚 베스트셀러", noun: "요즘 베스트셀러 추천" },
+    { key: "items", label: "🛍️ 인기 아이템", noun: "요즘 인기 있는 아이템" },
+    { key: "money", label: "💰 재테크", noun: "요즘 트렌드 재테크" },
+    { key: "tech", label: "💡 AI·IT", noun: "IT·AI 정보와 활용 팁" },
+    { key: "style", label: "💄 뷰티·패션", noun: "패션·헤어·메이크업 정보" },
+    { key: "health", label: "🥗 다이어트·건강", noun: "다이어트·건강 관리 정보" }
+  ];
+
+  const INFO_POOL = {
+    quotes: [
+      {
+        title: "가장 중요한 건 눈에 보이지 않는다",
+        body: "요즘 성과를 숫자로만 확인하려고 했더니 마음이 자꾸 조급해지더라고요. 오늘 아침에 어린 왕자의 문장을 다시 읽었어요.\n\n“가장 중요한 것은 눈에 보이지 않아.” — 생텍쥐페리, 『어린 왕자』\n\n오늘 하루는 눈에 안 보이는 것 하나를 의식해 보려고요. 누군가에게 한 친절, 스스로 버틴 시간, 조금 나아진 마음 같은 것. 기록해 두면 나중에 다 보이더라고요.\n\n저는 퇴근하고 그런 것 하나만 한 줄 적는 걸로 시작해 봅니다. 잘한 일이 아니어도 괜찮아요. 오늘 나를 지나간 것으로 충분합니다.",
+        author: "새벽 책장 넘기는 사람",
+        reactions: [
+          { name: "지나가던 냥집사", emoji: "🐱", text: "이 문장은 몇 살에 읽어도 다르게 꽂히는 것 같아요" },
+          { name: "기록하는 직장인", emoji: "📓", text: "안 보이는 것 적어 두는 거 저도 오늘부터 해볼게요" },
+          { name: "월요병 만성환자", emoji: "😵‍💫", text: "숫자만 보다 지쳤는데 딱 필요한 말이네요" }
+        ]
+      },
+      {
+        title: "탁월함은 행동이 아니라 습관",
+        body: "“우리는 우리가 반복적으로 하는 것의 총합이다. 그러므로 탁월함은 행동이 아니라 습관이다.”\n\n윌 듀런트가 아리스토텔레스의 윤리학을 정리하면서 남긴 문장이에요.\n\n연말이라 새해 계획을 벌써 세우는 분들 많을 텐데, 저는 올해는 결심을 크게 잡지 않으려고요. 대신 매일 10분씩, 작은 하나만 30일 붙여 보려고 합니다. 결심은 3일이면 흐려지는데 습관은 몸에 남더라고요.",
+        author: "작심삼일 12년차",
+        reactions: [
+          { name: "습관 기록장", emoji: "📓", text: "10분짜리가 제일 오래 가더라고요" },
+          { name: "갓생 반쯤 온 사람", emoji: "🌱", text: "저도 새해 계획 줄이기로 했습니다 ㅋㅋ" }
+        ]
+      },
+      {
+        title: "인생은 짧고 예술은 길다",
+        body: "히포크라테스의 말로 알려진 “아르스 롱가, 비타 브레비스”. 인생은 짧은데 배우고 남길 것은 길다는 뜻이죠.\n\n이 말을 읽고 요즘 드는 생각은, 짧은 인생에서 제일 아까운 건 안 해본 일보다 ‘미뤄 둔 일’이라는 거예요. 잘하려고 미루는 사이에 시간이 먼저 가버리니까요.\n\n그래서 이번 주말엔 완성도 없이 하나만 시작해 보려고요. 사진 정리든, 글 한 줄이든, 요리 하나든.",
+        author: "새벽 2시 라디오",
+        reactions: [
+          { name: "꿀팁 수집가", emoji: "💡", text: "완성도 없이 시작하기, 이번 주 미션으로 채택합니다" },
+          { name: "퇴근 3분 전 대리", emoji: "🕒", text: "미뤄둔 것 리스트부터 적어야겠네요" }
+        ]
+      },
+      {
+        title: "천 리 길도 한 걸음부터",
+        body: "노자 『도덕경』에 나오는 말로 자주 인용되는 “천 리 길도 한 걸음부터”예요.\n\n올해 초에 세운 목표 중에 아직 첫발도 못 뗀 게 하나 있어요. 매번 ‘때가 되면 하지’ 하다가 12월이 되었네요 ㅋㅋ\n\n그래서 오늘은 딱 10분만 해보려고 합니다. 결과는 안 중요하고, 첫 걸음만 떼는 걸 목표로요. 10분을 하면 다음 날도 10분을 하게 되더라고요. 어제의 내가 오늘의 나한테 문을 열어 주는 셈이거든요.\n\n같은 마음인 분 있으면 댓글로 같이 인증해요.",
+        author: "12월에 시작하는 사람",
+        reactions: [
+          { name: "미라클모닝 재도전", emoji: "⏰", text: "저요 저요 ㅋㅋ 오늘 10분 인증하고 갑니다" },
+          { name: "러닝 1년차", emoji: "🏃", text: "10분이 진짜 제일 어렵죠. 응원합니다" }
+        ]
+      },
+      {
+        title: "아는 것과 하는 것 사이",
+        body: "“아는 것이 힘이다”는 프랜시스 베이컨의 말이죠. 그런데 요즘은 아는 것보다 ‘아는 걸 하는 것’이 훨씬 어렵다는 생각이 자꾸 들어요.\n\n운동해야 하는 걸 모르는 사람은 없고, 잠을 줄이면 안 좋은 걸 모르는 사람도 없잖아요. 문제는 아는 게 아니라 순서를 못 정하는 거더라고요.\n\n그래서 요즘은 아는 걸 하나씩만 ‘오늘 할 일’로 옮겨 적습니다. 세 개는 절대 안 적어요. 하나만요.",
+        author: "10년차 과장님",
+        reactions: [
+          { name: "자기계발 5년차", emoji: "📈", text: "세 개 적으면 하루에 다 못 하죠 ㅋㅋ 공감합니다" },
+          { name: "옆자리 사수", emoji: "🪑", text: "옮겨 적는 순간 절반은 된 거 같아요" }
+        ]
+      },
+      {
+        title: "너 자신을 알라",
+        body: "델포이 아폴론 신전에 새겨져 있던 격언이고, 소크라테스가 즐겨 인용한 말로 알려져 있어요.\n\n‘나를 안다’는 게 뭘까 생각해 봤는데, 저는 요즘 ‘내가 언제 지치고 언제 충전되는지’를 아는 것이라고 정리했어요. 이걸 모르면 남의 속도로 살다가 어느 순간 방전되더라고요.\n\n간단하게라도 기록해 보세요. 오늘 기분이 올라간 순간, 힘들었던 순간. 일주일만 모아도 내 사용 설명서가 한 장 나옵니다.",
+        author: "조용한 관찰자",
+        reactions: [
+          { name: "번아웃 직전 사원", emoji: "🫠", text: "사용 설명서 한 장, 이 표현 너무 좋네요" },
+          { name: "새벽 루틴러", emoji: "🌅", text: "저는 아침형인 걸 30년 만에 알았습니다 ㅋㅋ" }
+        ]
+      }
+    ],
+    books: [
+      {
+        title: "알을 깨는 일에 대하여",
+        body: "헤르만 헤세 『데미안』에 나오는 문장이에요.\n\n“새는 알에서 나오려고 투쟁한다. 알은 세계다. 태어나려는 자는 하나의 세계를 깨뜨려야 한다.”\n\n이직 고민하다가 이 문장을 몇 번이나 다시 읽었는지 모르겠어요. 지금의 알이 편한데, 편한 알은 이미 다 자란 새에게는 숨 막히는 껍데기일 수도 있더라고요.\n\n깨지 말아야 할 알과 깨야 할 알을 구분하는 기준은 결국 ‘여기서 더 자랄 수 있는가’인 것 같습니다.",
+        author: "이직 준비 3년차",
+        reactions: [
+          { name: "야근중인 7년차", emoji: "🌙", text: "더 자랄 수 있는가… 오늘 이 기준으로 한 번 생각해 봐야겠어요" },
+          { name: "새벽감성 대학생", emoji: "🌃", text: "데미안은 읽을 때마다 다른 문장이 걸리는 책이죠" },
+          { name: "10년 뒤의 나", emoji: "🔭", text: "껍데기를 깬 사람만 아는 게 있긴 합니다" }
+        ]
+      },
+      {
+        title: "인생이 짧은 게 아니라",
+        body: "세네카 『인생의 짧음에 관하여』를 읽다가 밑줄 그은 문장.\n\n“우리는 인생이 짧은 것이 아니라, 인생의 많은 부분을 낭비한다.”\n\n읽고 화면 사용 시간을 봤더니 하루 세 시간이 넘더라고요 ㅋㅋ 딱히 기억나는 것도 없이 사라진 시간.\n\n인생을 늘릴 수는 없으니, 대신 하루에 30분만 ‘나중에 기억할 일’에 쓰기로 했습니다. 책 한 챕터, 산책, 통화 같은 것. 다들 어떤 30분을 갖고 싶으세요?",
+        author: "가계부 5년차",
+        reactions: [
+          { name: "산책 1만 보", emoji: "🚶", text: "저는 저녁 산책 30분이요. 그거 하나로 하루가 정리돼요" },
+          { name: "무한긍정 담당", emoji: "🌻", text: "화면 시간 확인은 언제 해도 무섭습니다 ㅋㅋ" }
+        ]
+      },
+      {
+        title: "행복한 가정은 모두 비슷하다는 말",
+        body: "톨스토이 『안나 카레니나』의 첫 문장이에요.\n\n“행복한 가정은 모두 비슷하고, 불행한 가정은 저마다 다르다.”\n\n처음 읽었을 땐 무슨 말인가 했는데, 나이가 들수록 조금씩 다르게 읽혀요. 행복은 비슷한 것들의 반복이고, 불행은 각자의 사정이 다르게 얽히는 거라는 생각이 들어요.\n\n그래서 요즘은 ‘특별한 행복’보다 ‘비슷하게 반복되는 좋은 것’을 챙깁니다. 같이 밥 먹기, 안부 문자, 주말 산책 같은 것들.",
+        author: "엄마 친구 아들",
+        reactions: [
+          { name: "과몰입 F언니", emoji: "💐", text: "반복되는 좋은 것 챙기기, 진짜 오래 가더라고요" },
+          { name: "공감러 진심", emoji: "🫂", text: "불행은 각자의 사정이라는 말이 오래 남네요" }
+        ]
+      },
+      {
+        title: "삶이 나에게 묻는 것",
+        body: "빅터 프랭클 『죽음의 수용소에서』의 중심 생각을 제 식으로 정리한 문장이에요. (원문 인용이 아니라 제가 읽고 남긴 요약입니다.)\n\n‘우리가 삶의 의미를 물을 게 아니라, 삶이 우리에게 무엇을 기대하는지 물어야 한다.’\n\n그동안 ‘내 인생의 의미가 뭐지’만 붙들고 있었는데, 질문의 방향을 바꾸니 마음이 조금 가벼워졌어요. 의미를 찾아 헤매는 대신, 오늘 나에게 맡겨진 일 하나를 제대로 하는 쪽으로요.",
+        author: "인생 2회차",
+        reactions: [
+          { name: "책상 정리 장인", emoji: "🗂️", text: "질문 방향을 바꾼다는 게 핵심 같아요" },
+          { name: "비유의 달인", emoji: "🎭", text: "의미를 찾는 대신 오늘 할 일을 하는 것. 좋은 정리네요" }
+        ]
+      },
+      {
+        title: "질서를 믿는 마음에 대하여",
+        body: "룰루 밀러 『물고기는 존재하지 않는다』는 책, 제목만 보면 어류학 책 같지만 사실은 질서와 혼돈에 대한 이야기예요.\n\n저자는 물고기를 분류하려던 사람의 집착을 따라가면서, 우리가 세상을 정리하려는 마음이 얼마나 애쓰는 일인지 보여 줍니다.\n\n읽고 나서 제 계획표를 봤어요. 빈틈없이 짜 두고 하나 어긋나면 전부 무너지는 계획. 요즘은 여백을 일부러 남겨 둡니다. 안 지켜져도 무너지지 않게요.",
+        author: "하루 한 줄 쓰는 사람",
+        reactions: [
+          { name: "미라클모닝 재도전", emoji: "⏰", text: "여백 남기기, 이번 주 계획표에 적용해 봅니다" },
+          { name: "조용한 관찰자", emoji: "👀", text: "이 책 제목 낚시가 진짜 심하죠 ㅋㅋ 내용은 전혀 다른 깊이" }
+        ]
+      },
+      {
+        title: "남과 비교하는 마음의 정체",
+        body: "알랭 드 보통 『불안』은 사회적 지위에 대한 불안을 다루는 책이에요.\n\n핵심은, 우리가 불안한 이유가 가난해서가 아니라 ‘남들과 비교하는 습관’ 때문이라는 것. 특히 비슷한 사람과 비교할 때 가장 아프다고 하죠.\n\n읽고 나서 SNS를 조금 줄였어요. 잘 사는 사람의 하이라이트만 보다 보면 내 하루가 초라해지는데, 그건 사실 비교 대상이 아니라 편집본이잖아요.",
+        author: "퇴근길 지하철러",
+        reactions: [
+          { name: "섭섭한데 웃긴 사람", emoji: "🙃", text: "남의 편집본이랑 내 생방송을 비교하고 있었네요" },
+          { name: "눈물 많은 팀원", emoji: "💧", text: "비슷한 사람이랑 비교할 때 아프다는 말 정확해요" }
+        ]
+      }
+    ],
+    bestseller: [
+      {
+        title: "연말에 다시 많이 찾는 책 세 권",
+        body: "서점 알바할 때 연말마다 다시 쌓이는 책들이 있어요. 유행보다 오래 읽히는 책들입니다.\n\n1) 『세이노의 가르침』 — 돈과 일, 삶의 태도에 대한 직설적인 조언. 처음엔 투자서인 줄 알았는데 읽다 보면 ‘어떻게 살 것인가’에 가까워요.\n2) 『최소한의 한국사』(최태성) — 한국사 흐름을 한 번에 잡고 싶을 때. 두껍지 않고 술술 읽혀요.\n3) 『아몬드』(손원평) — 감정을 잘 느끼지 못하는 소년의 성장담. 청소년부터 어른까지 두루 읽습니다.\n\n선물용으로도 무난해요.",
+        author: "서점 알바 3년차",
+        reactions: [
+          { name: "월급루팡 팀장", emoji: "💸", text: "세이노는 자기계발서라기보다 인생 조언에 가깝죠" },
+          { name: "책상 정리 장인", emoji: "🗂️", text: "최소한의 한국사는 선물용으로 많이 나갑니다 ㅋㅋ" },
+          { name: "퇴근 3분 전 대리", emoji: "🕒", text: "아몬드 오랜만에 다시 읽고 싶네요" }
+        ]
+      },
+      {
+        title: "요즘 편의점 소설이 다시 읽히는 이유",
+        body: "『불편한 편의점』(김호연)이 시리즈로 계속 읽히고 있어요. 청파동 골목 편의점에 사는 사람들의 이야기인데, 특별한 사건보다 평범한 사람들의 사정이 촘촘하게 얽혀요.\n\n저는 퇴근길에 한 챕터씩 읽었는데, 하루에 한 번은 웃고 한 번은 코끝이 찡해지는 구성이 참 좋았습니다. 2편까지 나와 있어서 연달아 읽기 좋아요.\n\n읽기 부담 없는 소설 찾는 분들께 권합니다.",
+        author: "김밥 한 줄",
+        reactions: [
+          { name: "같이 울어주는 사람", emoji: "🌧️", text: "독고 씨 이야기에서 진짜 많이 울었어요" },
+          { name: "칼퇴 요정", emoji: "🧚", text: "한 챕터씩 읽으면 딱 좋은 분량이죠" }
+        ]
+      },
+      {
+        title: "꿈을 파는 백화점 이야기",
+        body: "『달러구트 꿈 백화점』(이미예). 잠든 사람들이 찾아가는 꿈 백화점에서 벌어지는 이야기예요.\n\n상상력이 좋아서 읽는 재미가 있고, 챕터마다 짧은 에피소드라 이동할 때 한 편씩 읽기 좋습니다. 시리즈도 이어져 있어요.\n\n주인공이 꿈을 골라 주는 장면을 보면, 내가 요즘 어떤 꿈을 필요로 하는지 생각하게 됩니다. 잠들기 전에 읽으면 왠지 좋은 꿈을 꿀 것 같은 기분이 들어서, 저는 침대 옆에 두고 조금씩 읽고 있어요.",
+        author: "수면 연구원",
+        reactions: [
+          { name: "카페 사장님", emoji: "☕", text: "잠들기 전 책으로 딱이네요" },
+          { name: "새벽감성 대학생", emoji: "🌃", text: "시리즈 다 읽었는데 1권이 제일 좋았어요" }
+        ]
+      },
+      {
+        title: "돈 공부 첫 책으로 뭐가 좋을까",
+        body: "‘돈 공부를 시작하고 싶은데 첫 책을 뭘 읽어야 하나’ 묻는 분들이 많아서 정리해 봤어요.\n\n- 개념부터: 『돈의 속성』(김승호) — 사업가의 관점에서 돈을 대하는 태도를 다룹니다. 호불호는 있지만 입문용으로 많이 읽혀요.\n- 습관부터: 『부자 아빠 가난한 아빠』(로버트 기요사키) — 자산과 부채의 구분부터. 오래된 책이라 사례는 옛날 같지만 개념은 여전히 유효해요.\n- 실전부터: 『존리의 금융 모르는 문맹 탈출기』(존리) — 용어가 어려운 분께.\n\n한 권만 끝까지 읽는 게 세 권 사는 것보다 낫습니다.",
+        author: "가계부 5년차",
+        reactions: [
+          { name: "경리과 김대리", emoji: "🧾", text: "한 권 끝까지가 진짜 어렵죠 ㅋㅋ" },
+          { name: "연봉협상 대기중", emoji: "📈", text: "돈의 속성은 호불호 갈리는데 저는 도움 됐어요" }
+        ]
+      },
+      {
+        title: "SF가 처음이라면 이 단편집",
+        body: "김초엽 『우리가 빛의 속도로 갈 수 없다면』. SF를 안 읽어 본 분들께 첫 책으로 권하는 단편집이에요.\n\n우주보다 사람 사이의 거리가 더 어렵게 느껴지는 이야기들이라, 장르를 잘 모르더라도 감정선으로 읽힙니다. 단편이라 한 편씩 끊어 읽기도 좋고요.\n\n저는 ‘관내분실’을 읽고 한참 멈춰 있었어요. 잊히고 싶은 마음과 붙잡고 싶은 마음이 같이 드는 밤에 잘 어울리는 책입니다. 표지가 예뻐서 선물용으로도 많이 나가요.",
+        author: "취미 부자",
+        reactions: [
+          { name: "10년 뒤의 나", emoji: "🔭", text: "‘관내분실’ 편이 제일 좋았어요" },
+          { name: "하루 한 줄 쓰는 사람", emoji: "✍️", text: "SF 입문으로 부담 없이 좋습니다" }
+        ]
+      },
+      {
+        title: "두껍지만 끝까지 읽히는 책",
+        body: "『사피엔스』(유발 하라리)는 두껍기로 유명한데, 의외로 끝까지 읽는 분들이 많아요. 인류가 어떻게 지금의 사회를 만들었는지 큰 흐름으로 훑을 수 있습니다.\n\n저는 잠들기 전에 10쪽씩 읽었는데, 한 달 반쯤 걸렸어요. 읽는 동안 뉴스를 보는 눈이 조금 달라졌습니다. ‘이건 왜 이렇게 됐나’를 역사 쪽에서 다시 생각하게 되더라고요.\n\n두꺼운 책이 부담되면 오디오북으로 들어도 좋아요.",
+        author: "먼 데서 온 사람",
+        reactions: [
+          { name: "이직 준비 3년차", emoji: "📚", text: "10쪽씩이면 한 달 반, 저도 도전해 봅니다" },
+          { name: "동네 헬스 트레이너", emoji: "🧢", text: "오디오북으로 출퇴근길에 들었는데 좋았어요" }
+        ]
+      }
+    ],
+    items: [
+      {
+        title: "겨울 여행 전 보조배터리 체크",
+        body: "연말에 여행 가는 분들 많죠. 보조배터리는 공항에서 자주 걸리는 물건이라 미리 확인해 두면 좋아요.\n\n- 리튬이온 보조배터리는 기내 반입만 가능하고 위탁 수하물에는 넣을 수 없습니다.\n- 100Wh 이하(대략 27,000mAh 정도)는 기내 반입이 가능하고, 100~160Wh는 항공사 승인이 필요해요. 160Wh를 넘으면 반입이 안 됩니다.\n- 제품에 Wh·mAh 표시가 있어야 하고, 없는 제품은 검색대에서 걸릴 수 있어요.\n\n항공사마다 기준이 조금씩 다르니 출발 전에 확인하세요.",
+        author: "새벽 배달 라이더",
+        reactions: [
+          { name: "먼 데서 온 사람", emoji: "🧳", text: "Wh 표시 없는 제품이 진짜 문제더라고요" },
+          { name: "칼퇴 요정", emoji: "🧚", text: "여행 전에 캐리어에서 꺼내야겠네요 ㅋㅋ" }
+        ]
+      },
+      {
+        title: "충전식 손난로 살 때 보는 것",
+        body: "요즘 길거리에서 충전식 손난로 많이 보이죠. 저는 작년에 하나 사서 잘 쓰고 있는데, 고를 때 본 기준은 이거였어요.\n\n1) 배터리 용량 — 5,000mAh면 하루 출퇴근 정도는 충분했어요.\n2) 발열 온도 조절 — 단계별로 조절되는 제품.\n3) 무게 — 주머니에 넣을 거면 150g 이하가 편합니다.\n\n주의할 점은 저온화상이에요. 같은 부위에 오래 대고 있으면 낮은 온도에도 화상을 입을 수 있어서, 얇은 천을 한 겹 대거나 위치를 자주 바꿔 주세요. 잠들 때는 특히 조심하시고요.",
+        author: "동네 헬스 트레이너",
+        reactions: [
+          { name: "월요병 만성환자", emoji: "😵‍💫", text: "저온화상 진짜 조심해야 해요. 저 한 번 데었습니다" },
+          { name: "퇴근길 지하철러", emoji: "🚇", text: "무게 기준 꿀팁이네요" }
+        ]
+      },
+      {
+        title: "텀블러 오래 쓰는 사람의 기준",
+        body: "텀블러를 5년째 쓰고 있는데, 결국 오래 쓰는 텀블러는 따로 있더라고요.\n\n- 입구가 넓은 것: 세척이 쉬워야 냄새가 안 배요.\n- 뚜껑이 분해되는 것: 고무 패킹까지 빼서 씻을 수 있어야 합니다.\n- 보온력보다 무게: 매일 들고 다니면 500ml 300g대가 딱 좋아요.\n\n그리고 하루에 한 번은 입구를 열어 말려 주세요. 밀폐한 채로 두면 냄새가 배는 속도가 확 빨라집니다.",
+        author: "책상 정리 장인",
+        reactions: [
+          { name: "카페 사장님", emoji: "☕", text: "패킹 빼서 씻는 게 핵심이죠" },
+          { name: "새벽 루틴러", emoji: "🌅", text: "말려 두기, 오늘부터 합니다" }
+        ]
+      },
+      {
+        title: "오래 끼는 사람의 이어폰 기준",
+        body: "하루에 이어폰을 6시간 이상 끼는 사람으로서, 요즘 무선 이어폰 고르는 기준을 정리해 봅니다.\n\n- 오픈형 vs 커널형: 귀가 예민하거나 오래 끼면 오픈형이 편합니다. 노이즈캔슬링이 필요하면 커널형이지만, 1시간마다 빼서 귀를 쉬게 해 주세요.\n- 배터리: 이어폰 단독 6시간 이상이면 하루는 버팁니다.\n- 멀티페어링: 폰·노트북을 같이 쓰면 이 기능 있는 제품이 편해요.\n\n비싼 것보다 내 귀에 맞는 게 오래 씁니다. 가능하면 매장에서 착용해 보세요.",
+        author: "야근중인 7년차",
+        reactions: [
+          { name: "이직 준비 3년차", emoji: "📚", text: "멀티페어링 진짜 편하죠. 강의 들으면서 노트북 연결합니다" },
+          { name: "번아웃 직전 사원", emoji: "🫠", text: "귀 쉬게 하기… 저는 하루 종일 끼고 있었네요" }
+        ]
+      },
+      {
+        title: "겨울 가습기, 물만 채우면 되는 게 아니었어요",
+        body: "12월 되면 가습기 다시 꺼내는 분들 많을 텐데, 작년에 알게 된 것들 적어 둡니다.\n\n- 초음파식은 물때가 잘 생겨서 매일 물을 갈고 주 1회 세척이 필요해요. 가열식은 세척이 덜하지만 전기를 더 씁니다.\n- 수돗물을 그냥 넣으면 흰 가루가 날릴 수 있어요. 초음파식은 끓인 물이나 정수한 물을 권합니다.\n- 실내 습도는 40~50%가 적당해요. 너무 높이면 곰팡이·결로가 생깁니다.\n\n필터 있는 제품은 필터 교체 시기도 챙겨 주세요.",
+        author: "수면 연구원",
+        reactions: [
+          { name: "갓생 반쯤 온 사람", emoji: "🌱", text: "저 작년에 물 안 갈아서 곰팡이 봤습니다 ㅋㅋ" },
+          { name: "엄마 친구 아들", emoji: "🧑‍🍳", text: "40~50%가 적당하다는 게 제일 중요해요" }
+        ]
+      },
+      {
+        title: "전기요와 온수매트, 뭐가 나을까",
+        body: "겨울마다 고민하는데, 둘 다 써 보고 정리했습니다.\n\n- 전기요: 예열이 빠르고 전기세가 적게 듭니다. 대신 건조함이 있고, 접어서 보관할 때 열선이 꺾이지 않게 해야 해요.\n- 온수매트: 건조함이 덜하고 온도가 부드럽습니다. 대신 보일러 소음이 있고 물 관리가 필요해요.\n\n잠자리에서 땀이 많은 분은 온수매트, 빨리 따뜻해지는 게 중요한 분은 전기요가 맞더라고요. 다들 어떤 걸 쓰시나요?",
+        author: "새벽 루틴러",
+        reactions: [
+          { name: "월급루팡 팀장", emoji: "💸", text: "전기요 전기세가 확실히 덜 나옵니다" },
+          { name: "같이 울어주는 사람", emoji: "🌧️", text: "건조함 때문에 온수매트로 갔어요" }
+        ]
+      }
+    ],
+    money: [
+      {
+        title: "비상금은 얼마가 적당할까",
+        body: "재테크 이야기할 때 제일 먼저 정하라고 하는 게 비상금이에요. 저는 월 고정지출의 3~6개월치를 목표로 잡았습니다.\n\n- 직장이 안정적이면 3개월치, 소득이 들쭉날쭉하면 6개월치부터.\n- 넣어 둘 곳은 바로 찾을 수 있으면서 원금이 흔들리지 않는 곳이 좋아요. 파킹통장이나 CMA처럼요.\n- 비상금은 ‘쓸 돈’이 아니라 ‘안 쓸 돈’이라서, 생활비 통장과 분리해 두는 게 핵심입니다.\n\n금리는 수시로 바뀌니 가입 전에 조건(우대금리, 한도)을 꼭 확인하세요.",
+        author: "가계부 5년차",
+        reactions: [
+          { name: "경리과 김대리", emoji: "🧾", text: "생활비 통장이랑 분리하는 게 진짜 중요해요" },
+          { name: "연봉협상 대기중", emoji: "📈", text: "6개월치는 생각보다 큰 금액이더라고요" }
+        ]
+      },
+      {
+        title: "ISA 계좌, 올해 안에 쓸까",
+        body: "연말에 ‘ISA라도 만들어 둘까’ 고민하는 분들이 많아서 정리해 봅니다. (제도는 바뀔 수 있으니 가입 전에 꼭 확인하세요.)\n\n- ISA는 한 계좌에 예금·펀드·ETF 등을 담고, 발생한 수익을 비과세 또는 저율로 과세하는 계좌예요.\n- 납입 한도는 연 2,000만 원, 총 1억 원까지로 알려져 있습니다(2025년 기준).\n- 의무 가입 기간이 있고 중도 해지하면 세제 혜택이 사라질 수 있어요.\n- 3년 이상 유지하면 비과세 한도가 늘어나는 구조예요.\n\n당장 쓸 돈이면 넣지 말고, 3년은 묻어 둘 수 있는 돈으로 시작하세요.",
+        author: "10년차 과장님",
+        reactions: [
+          { name: "퇴근 3분 전 대리", emoji: "🕒", text: "3년 묻어둘 수 있는 돈인지가 핵심이네요" },
+          { name: "무념무상 직장인", emoji: "🫥", text: "한도가 매년 바뀐다니 확인하고 가입해야겠어요" }
+        ]
+      },
+      {
+        title: "연말정산 전에 연금저축 확인",
+        body: "12월이면 연말정산 준비한다고 연금저축·IRP 이야기가 많이 나오죠. 제가 이해한 범위에서 정리합니다. (세법은 바뀔 수 있어요.)\n\n- 연금저축은 연 600만 원까지, IRP까지 합치면 연 900만 원까지 세액공제 대상이에요.\n- 공제율은 소득에 따라 13.2% 또는 16.5%로 알려져 있습니다.\n- 중도 인출이 제한되고, 중간에 해지하면 세액공제 받은 금액을 돌려내야 해요.\n\n‘올해 놓친 공제’는 소급이 안 되니, 여유가 있다면 12월 안에 한 번 점검해 보세요. 무리해서 넣지는 마시고요.",
+        author: "경리과 김대리",
+        reactions: [
+          { name: "새벽 배달 라이더", emoji: "🛵", text: "12월에 몰아서 넣는 게 매년 반복됩니다 ㅋㅋ" },
+          { name: "자기계발 5년차", emoji: "📈", text: "해지하면 돌려내는 조건은 꼭 알아야 해요" }
+        ]
+      },
+      {
+        title: "적립식 ETF 시작할 때 정한 것",
+        body: "재테크 입문하면 ETF부터 보게 되는데, 저는 시작 전에 세 가지만 정했습니다.\n\n1) 월 적립 금액 — 생활비에서 빠져도 안 아픈 금액. 저는 월 20만 원으로 시작했어요.\n2) 매수일 — 매달 같은 날 자동이체. 시장을 보지 않으려고요.\n3) 팔지 않을 기간 — 최소 3년.\n\n종목은 시장 전체를 따라가는 지수형 위주로 담았습니다. ETF도 원금 손실이 날 수 있고, 환율에 따라 수익률이 달라진다는 점은 감안해야 합니다.",
+        author: "연봉협상 대기중",
+        reactions: [
+          { name: "이직 준비 3년차", emoji: "📚", text: "매수일 고정이 제일 실천하기 쉬운 것 같아요" },
+          { name: "야근중인 7년차", emoji: "🌙", text: "안 보려고 자동이체, 저도 그렇게 합니다" }
+        ]
+      },
+      {
+        title: "연말에 구독 정리하고 나서",
+        body: "12월에 카드값 보면서 구독 서비스를 다 정리했어요. 결과부터 말하면 월 3만 원 정도 줄었습니다.\n\n방법은 간단했어요.\n- 카드 명세서에서 매달 같은 금액이 빠져나간 항목만 표시\n- 지난 한 달 동안 실제로 쓴 것만 남기기\n- 연간 결제인데 안 쓰는 건 해지\n\n놀랐던 건, 해지하려고 보니 ‘무료 체험’으로 시작한 게 유료로 넘어간 게 두 개나 있었어요. 다들 한 번씩 확인해 보세요. 3만 원이면 커피 열 잔입니다.",
+        author: "월급루팡 팀장",
+        reactions: [
+          { name: "취미 부자", emoji: "🎨", text: "무료체험 함정 진짜 무섭습니다" },
+          { name: "퇴근 3분 전 대리", emoji: "🕒", text: "저도 오늘 카드 명세서 열어봐야겠네요" }
+        ]
+      },
+      {
+        title: "청약통장, 그냥 두면 되나",
+        body: "청약통장을 10년째 갖고 있는데, 요즘 제도가 자주 바뀌어서 정리해 두려고요. (세부 기준은 꼭 확인하세요.)\n\n- 공공분양과 민간분양은 납입 인정 방식이 달라요. 공공은 매달 인정되는 금액에 한도가 있어서 많이 넣는다고 유리하지 않습니다.\n- 당첨되면 통장을 다시 만들어야 하는 경우가 많아요.\n- 특별공급(신혼부부·생애최초 등)은 별도 요건이 있으니 내가 해당되는지 먼저 확인하는 게 좋아요.\n\n‘일단 갖고 있으면 좋다’는 말은 맞지만, 내 상황에 맞는지 확인하는 게 먼저입니다.",
+        author: "새벽 루틴러",
+        reactions: [
+          { name: "미라클모닝 재도전", emoji: "⏰", text: "공공분양은 한도가 있다는 걸 이제 알았어요" },
+          { name: "인생 2회차", emoji: "🎞️", text: "특별공급 요건부터 확인해야겠네요" }
+        ]
+      }
+    ],
+    tech: [
+      {
+        title: "AI한테 일 잘 시키는 4가지",
+        body: "요즘 업무에 AI를 쓰는데, 결과가 확 달라진 프롬프트 습관 네 가지입니다.\n\n1) 역할 주기 — ‘너는 10년차 편집자야’처럼 관점을 정해 주기.\n2) 맥락 주기 — 누구에게 쓸 글인지, 상황이 뭔지 먼저 말하기.\n3) 형식 정하기 — 표·목록·3문단처럼 결과 모양을 지정.\n4) 예시 하나 — ‘이런 느낌으로’ 샘플 한 줄 붙이기.\n\n이 네 개만 넣어도 ‘다시 해 줘’ 횟수가 확 줄었습니다. 그냥 ‘잘 써 줘’가 제일 안 통하는 말이에요.",
+        author: "꿀팁 수집가",
+        reactions: [
+          { name: "10년차 과장님", emoji: "📊", text: "형식 지정이 진짜 효과 큽니다" },
+          { name: "퇴근 3분 전 대리", emoji: "🕒", text: "예시 하나 붙이는 걸 자꾸 까먹어요 ㅋㅋ" }
+        ]
+      },
+      {
+        title: "폰 사진, 이렇게 정리하면 5분",
+        body: "사진이 1만 장 넘어서 폰이 버벅이길래 정리했어요. 5분이면 되는 방법입니다.\n\n1) 중복·흔들린 사진 먼저 지우기 — 갤러리 앱의 ‘유사 사진’ 기능.\n2) 스크린샷 폴더 비우기 — 대부분 저장할 필요가 없어요.\n3) 클라우드 백업 켜기 — 백업이 켜져 있으면 기기에서 지워도 남습니다.\n4) 월별로 폴더 묶기 — 나중에 찾기 쉬워져요.\n\n백업은 유료 저장공간이 필요할 수 있으니 요금제를 먼저 확인하세요. 한 번 정리하면 폰 속도 체감이 꽤 다릅니다.",
+        author: "책상 정리 장인",
+        reactions: [
+          { name: "카페 사장님", emoji: "☕", text: "스크린샷 폴더가 제일 문제입니다 ㅋㅋ" },
+          { name: "새벽감성 대학생", emoji: "🌃", text: "유사 사진 기능 오늘 써봐야겠어요" }
+        ]
+      },
+      {
+        title: "비밀번호 대신 ‘패스키’ 쓰는 법",
+        body: "요즘 사이트에 로그인할 때 ‘패스키(passkey)’로 하라는 안내가 자주 보이죠. 비밀번호를 입력하는 대신 얼굴·지문으로 인증하는 방식이에요.\n\n- 지원하는 곳: 구글, 애플, 마이크로소프트 계정 등에서 이미 쓸 수 있어요.\n- 설정: 계정 보안 설정에서 ‘패스키 추가’를 누르고 기기 인증을 한 번 하면 됩니다.\n- 기기를 잃어버려도 계정 복구 수단이 있으면 다시 등록할 수 있어요.\n\n비밀번호를 외울 필요가 없고 피싱에 강하다는 게 장점이에요. 다만 모든 사이트가 지원하는 건 아니니, 안 되는 곳은 비밀번호 관리 앱을 쓰세요.",
+        author: "야근중인 7년차",
+        reactions: [
+          { name: "경리과 김대리", emoji: "🧾", text: "회사 계정도 되나 찾아봐야겠네요" },
+          { name: "번아웃 직전 사원", emoji: "🫠", text: "비밀번호 외우는 거 이제 그만하고 싶습니다" }
+        ]
+      },
+      {
+        title: "2단계 인증, 문자보다 앱이 나은 이유",
+        body: "계정 보안 이야기할 때 꼭 나오는 2단계 인증. 문자(SMS)보다 인증 앱이 안전하다고 하는데 이유가 있어요.\n\n- SMS는 번호를 넘겨받는 ‘번호 이동’ 공격에 노출될 수 있어요.\n- 인증 앱(OTP)은 기기 안에서 코드가 생성돼서 상대가 가로채기 어렵습니다.\n- 백업 코드는 꼭 따로 보관하세요. 폰을 잃어버리면 이게 유일한 열쇠일 수 있어요.\n\n바꾸는 방법은 각 계정 보안 설정에서 ‘2단계 인증 → 인증 앱’을 선택하면 됩니다. 10분이면 됩니다.",
+        author: "조용한 관찰자",
+        reactions: [
+          { name: "퇴근길 지하철러", emoji: "🚇", text: "백업 코드 안 챙겨서 한 번 잠겼습니다 ㅠㅠ" },
+          { name: "무한긍정 담당", emoji: "🌻", text: "10분 투자할 만한 일이네요" }
+        ]
+      },
+      {
+        title: "AI로 문서 요약할 때 조심할 것",
+        body: "회의록·계약서를 AI로 요약하는 분들 많은데, 개인정보·기밀 관련해서 두 가지만 기억하면 좋아요.\n\n1) 붙여넣기 전에 확인 — 회사 내부 문서나 고객 이름·연락처가 들어 있으면, 그 서비스가 학습에 쓰는지 설정을 먼저 보세요. 대부분 설정에서 ‘학습에 사용 안 함’을 켤 수 있습니다.\n2) 요약은 ‘확인용’으로 — 숫자·날짜·조항은 원문과 대조하세요. AI가 그럴듯하게 틀리는 경우가 있어요.\n\n저는 이름·연락처는 지우고, 숫자는 꼭 원문과 대조하는 식으로 씁니다.",
+        author: "10년차 과장님",
+        reactions: [
+          { name: "이직 준비 3년차", emoji: "📚", text: "숫자 대조는 진짜 필수예요" },
+          { name: "경리과 김대리", emoji: "🧾", text: "학습 설정 끄는 걸 몰랐습니다" }
+        ]
+      },
+      {
+        title: "폰 배터리 오래 쓰는 습관",
+        body: "폰을 3년 넘게 쓰고 있는데 배터리 성능이 아직 괜찮습니다. 크게 한 것 없이 이것들만 지켰어요.\n\n- 0%까지 쓰지 않기: 20~80% 사이에서 쓰는 게 좋아요.\n- 뜨거운 곳 피하기: 여름 차 안, 충전하면서 게임하기가 제일 안 좋아요.\n- 고속충전은 필요할 때만: 급할 때만 쓰고 평소엔 일반 충전.\n- 밤새 충전은 ‘충전 제한’ 기능으로 80%에서 멈추게.\n\n배터리는 소모품이라 완벽할 수는 없지만, 습관만으로 수명이 꽤 달라집니다.",
+        author: "무념무상 직장인",
+        reactions: [
+          { name: "새벽 배달 라이더", emoji: "🛵", text: "차 안에 두는 게 제일 안 좋다니 조심해야겠어요" },
+          { name: "칼퇴 요정", emoji: "🧚", text: "80% 제한 설정 켜 두니까 확실히 덜 닳아요" }
+        ]
+      }
+    ],
+    style: [
+      {
+        title: "겨울에 안 추운 옷차림 순서",
+        body: "두꺼운 옷 하나보다 얇은 옷 여러 겹이 따뜻하다는 건 다들 아는데, 순서가 중요해요.\n\n1) 안쪽: 땀을 흡수하는 얇은 소재.\n2) 중간: 공기를 가두는 니트·플리스.\n3) 바깥: 바람을 막는 아우터.\n\n저는 이 순서로 입고 나면 실내에서 하나씩 벗기 좋아서 겨울 출근이 편해졌어요. 특히 발목·목·손목을 막으면 체감 온도가 확 올라갑니다. 양말은 두겹이 의외로 효과가 커요. 다들 제일 추운 부위가 어디세요?",
+        author: "과몰입 F언니",
+        reactions: [
+          { name: "퇴근길 지하철러", emoji: "🚇", text: "실내에서 벗기 좋다는 게 진짜 포인트죠" },
+          { name: "새벽 루틴러", emoji: "🌅", text: "발목 막는 것만으로 다르더라고요" }
+        ]
+      },
+      {
+        title: "요즘 거리에서 자주 보이는 색",
+        body: "요즘 출퇴근길에 눈에 들어오는 색이 있어요. 버건디랑 초콜릿 브라운이에요.\n\n검정만 입으면 조금 심심해 보일 때, 같은 코트를 버건디로 바꾸면 얼굴이 화사해 보이더라고요. 브라운은 피부톤에 따라 호불호가 있어서, 얼굴 가까이보다 가방·신발·벨트에 먼저 써 보는 걸 권합니다.\n\n무난하게는 크림·아이보리 니트에 버건디 립만 더해도 겨울 느낌이 확 납니다. 오히려 색을 하나만 넣는 게 세련돼 보이더라고요.",
+        author: "카페 사장님",
+        reactions: [
+          { name: "엄마 친구 아들", emoji: "🧑‍🍳", text: "버건디 립 하나로 확 달라지더라고요" },
+          { name: "과몰입 F언니", emoji: "💐", text: "브라운은 얼굴에 안 붙이는 게 안전하죠 ㅋㅋ" }
+        ]
+      },
+      {
+        title: "겨울 두피, 각질은 건조 때문",
+        body: "겨울에 어깨에 하얀 각질이 보여서 ‘비듬인가’ 했는데, 병원에서 건조성 각질이라는 말을 들었어요. (사람마다 다르니 심하면 진료를 받아 보세요.)\n\n집에서 바꾼 것들:\n- 샴푸는 미지근한 물로, 너무 뜨겁지 않게\n- 두피에 샴푸 거품을 내고 손끝으로 1분만\n- 드라이할 때 두피까지 완전히 말리기\n- 실내 습도 40~50% 유지\n\n3주 정도 지나니 확실히 줄었습니다. 각질을 손으로 뜯는 건 금물이에요.",
+        author: "다이어트 12년차",
+        reactions: [
+          { name: "새벽감성 대학생", emoji: "🌃", text: "두피 완전히 말리는 게 중요하군요" },
+          { name: "동네 헬스 트레이너", emoji: "🧢", text: "습도까지 챙기면 확실히 덜해요" }
+        ]
+      },
+      {
+        title: "10분 데일리 메이크업 순서",
+        body: "아침에 10분 안에 끝내는 순서를 정리해 봤어요.\n\n1) 선크림 (겨울에도 창가·야외 이동 때 필요해요)\n2) 얇은 파운데이션 또는 톤업 — 두껍게보다 얇게, 필요한 곳만\n3) 눈썹 — 여기만 정리해도 인상이 달라져요\n4) 립 — 겨울엔 립밤 위에 컬러 한 번\n\n블러셔는 시간이 남으면. 순서를 정해 두면 아침에 고민하는 시간이 줄어서 좋아요. 다들 몇 분 걸리세요?",
+        author: "무한긍정 담당",
+        reactions: [
+          { name: "월요병 만성환자", emoji: "😵‍💫", text: "눈썹만 해도 다르다는 말 인정합니다" },
+          { name: "카페 사장님", emoji: "☕", text: "저는 립밤까지가 한계입니다 ㅋㅋ" }
+        ]
+      },
+      {
+        title: "겨울에 머리 볼륨 살리는 법",
+        body: "겨울엔 정전기랑 건조 때문에 머리가 붙어서 볼륨이 안 살죠. 제가 쓰는 방법입니다.\n\n- 드라이 순서: 뿌리부터 반대로 말리기. 머리를 숙이고 말리면 뿌리가 서요.\n- 너무 뜨거운 바람은 금물: 중온으로 80% 말리고 찬바람으로 마무리.\n- 정전기: 헤어 오일 한 방울을 손에 펴서 겉면만 살짝.\n- 빗: 정전기 방지 소재 빗이 확실히 덜 붙어요.\n\n모자 쓰고 다니면 뿌리가 눌려서, 벗은 뒤 손으로 뿌리만 들어 올려 주세요.",
+        author: "지나가던 냥집사",
+        reactions: [
+          { name: "과몰입 F언니", emoji: "💐", text: "찬바람 마무리, 미용실 원장님이 늘 하시던 그거네요" },
+          { name: "눈물 많은 팀원", emoji: "💧", text: "정전기 때문에 매일 고생 중인데 오일 써봐야겠어요" }
+        ]
+      },
+      {
+        title: "겨울 향수는 뿌리는 위치가 절반",
+        body: "같은 향수인데 겨울에 냄새가 덜 나는 것 같다면 위치 문제일 수 있어요.\n\n- 겨울엔 따뜻한 계열(우디·앰버·바닐라)이 잘 어울립니다.\n- 뿌릴 곳: 손목보다 목 뒤·귀 뒤처럼 체온이 은근한 곳. 문지르면 향이 뭉개지니 그냥 두세요.\n- 옷에는 안감 쪽에 살짝. 겉면에 뿌리면 얼룩이 남을 수 있어요.\n\n저는 출근할 때 목 뒤 한 번, 저녁 약속 있으면 손목에 한 번 더 뿌립니다. 향은 가까이서 은근히 나는 게 좋더라고요.",
+        author: "새벽 2시 라디오",
+        reactions: [
+          { name: "엄마 친구 아들", emoji: "🧑‍🍳", text: "문지르지 말라는 말, 진짜 중요해요" },
+          { name: "산책 1만 보", emoji: "🚶", text: "겨울에 향이 덜 나는 이유가 있었네요" }
+        ]
+      }
+    ],
+    health: [
+      {
+        title: "식사 순서만 바꿔도 덜 먹게 됩니다",
+        body: "다이어트 한다고 양을 줄이면 밤에 무조건 무너지더라고요. 그래서 순서를 바꿨습니다.\n\n- 채소 먼저 → 단백질(계란·두부·닭가슴살) → 탄수화물 마지막\n\n같은 양을 먹어도 후반에 폭식하는 느낌이 확 줄었어요. 단백질이 포만감을 오래 잡아 준다고 해서요. 물 한 잔을 식사 전에 마시는 것도 같이 했습니다.\n\n결과는 3주에 1.5kg 정도. 숫자보다 저녁에 덜 흔들리는 게 제일 좋았어요.",
+        author: "다이어트 12년차",
+        reactions: [
+          { name: "동네 헬스 트레이너", emoji: "🧢", text: "순서 바꾸는 게 제일 실천하기 쉬워요" },
+          { name: "미라클모닝 재도전", emoji: "⏰", text: "밤에 무너지는 거 진짜 공감합니다 ㅋㅋ" }
+        ]
+      },
+      {
+        title: "점심 10분 산책의 효과",
+        body: "점심시간에 10분만 걷기 시작했어요. 처음엔 소화시키려고 나갔는데, 2주쯤 지나니 오후 졸음이 확 줄었습니다.\n\n- 식후 10~15분 걷기가 혈당 관리에 도움이 된다고 알려져 있어요.\n- 햇빛을 함께 쬐면 기분 전환에도 좋습니다.\n- 겨울엔 목도리와 장갑만 챙기면 10분은 충분히 걸을 만해요.\n\n목표를 1만 보로 잡으면 못 지킬 때 포기하게 되더라고요. 10분이면 ‘오늘도 했다’가 남습니다.",
+        author: "산책 1만 보",
+        reactions: [
+          { name: "새벽 루틴러", emoji: "🌅", text: "10분이 진짜 오래 갑니다" },
+          { name: "퇴근길 지하철러", emoji: "🚇", text: "오후 졸음에 효과 있다니 내일부터 해봐야겠어요" }
+        ]
+      },
+      {
+        title: "주 2회 근력운동을 권하는 이유",
+        body: "체중 감량만 신경 쓰다 보면 근육이 같이 빠지는데, 나이가 들수록 이게 더 문제가 됩니다.\n\n- 30대 이후에는 근육량이 조금씩 줄어서, 같은 체중이어도 체형이 달라져요.\n- 주 2회, 20~30분이면 충분하다고 알려져 있습니다. 무게보다 자세가 먼저예요.\n- 집에서 한다면 스쿼트·런지·벽 푸시업·플랭크 정도로 시작해 보세요.\n\n저는 헬스장 대신 집에서 20분씩 주 3회 하고 있는데, 계단 오를 때 확실히 다릅니다.",
+        author: "동네 헬스 트레이너",
+        reactions: [
+          { name: "러닝 1년차", emoji: "🏃", text: "러닝만 하다가 근력 추가했는데 확실히 다르더라고요" },
+          { name: "갓생 반쯤 온 사람", emoji: "🌱", text: "벽 푸시업부터 시작해 봅니다" }
+        ]
+      },
+      {
+        title: "잠드는 시간보다 중요한 것",
+        body: "수면 이야기 보면 ‘몇 시간 자야 한다’가 많은데, 저는 기상 시간을 먼저 고정했어요.\n\n- 주말에도 같은 시간에 일어나기 (1시간 이내로)\n- 아침에 창문 열고 햇빛 10분 쬐기\n- 자기 1시간 전부터 조명 어둡게, 폰은 침대 밖에\n\n이 세 개만 2주 했더니 잠드는 시간이 저절로 당겨졌습니다. 시간을 억지로 채우는 것보다 리듬을 맞추는 게 먼저더라고요. 수면에 문제가 오래 지속되면 진료를 받아 보세요.",
+        author: "수면 연구원",
+        reactions: [
+          { name: "야근중인 7년차", emoji: "🌙", text: "기상 시간 고정이 제일 어렵습니다 ㅋㅋ" },
+          { name: "번아웃 직전 사원", emoji: "🫠", text: "조명 어둡게 하는 것부터 해볼게요" }
+        ]
+      },
+      {
+        title: "물 마시기, 알람 대신 이렇게",
+        body: "하루 1.5~2L 물을 마시라는 말, 알람 맞춰 마시면 금방 지치더라고요. 그래서 자리를 만들었어요.\n\n- 일어나서 물 한 컵 (식탁 위에 컵을 두고 자기)\n- 출근하면 책상에 텀블러 채워 두기\n- 점심 먹기 전 한 컵\n- 오후 커피 마시기 전에 물 먼저\n\n이렇게 하면 의식하지 않아도 1L는 넘습니다. 겨울엔 갈증을 덜 느껴서 더 안 마시게 되니, 텀블러를 눈에 보이는 곳에 두는 게 핵심이에요.",
+        author: "새벽 루틴러",
+        reactions: [
+          { name: "카페 사장님", emoji: "☕", text: "커피 전에 물, 좋은 습관이네요" },
+          { name: "퇴근 3분 전 대리", emoji: "🕒", text: "텀블러를 서랍에 넣어 두면 안 마시게 되더라고요 ㅋㅋ" }
+        ]
+      },
+      {
+        title: "12월 전에 건강검진 챙기세요",
+        body: "국가건강검진은 보통 2년마다 돌아오는데, 올해 대상인데 아직 안 받았다면 12월 31일 전에 받는 게 좋아요. (검진기간이 연장되는 경우도 있지만 기본은 연말까지입니다.)\n\n- 예약이 몰리는 시기라 지금이라도 전화해 보세요.\n- 전날 저녁 9시 이후 금식이 기본이에요. 물은 조금 마셔도 된다고 안내받았습니다.\n- 생리 중이면 소변검사가 어려울 수 있어 일정을 조정하는 게 좋아요.\n\n작년에 미뤘다가 12월 말에 겨우 받았는데, 대기 때문에 꽤 힘들었어요. 미리 챙기세요.",
+        author: "경리과 김대리",
+        reactions: [
+          { name: "엄마 친구 아들", emoji: "🧑‍🍳", text: "12월은 진짜 예약이 꽉 차더라고요" },
+          { name: "월요병 만성환자", emoji: "😵‍💫", text: "저 아직 안 받았습니다… 내일 전화해야겠네요" }
+        ]
+      }
+    ]
+  };
+  /* 풀 항목마다 고유 id를 붙여 한 바퀴 돌기 전에 같은 글이 다시 나오지 않게 한다 */
+  Object.keys(INFO_POOL).forEach(function (k) {
+    INFO_POOL[k].forEach(function (it, i) { it.id = k + "-" + i; });
+  });
+
+  /* ══════════════════════════════════════════════
      Gemini API
   ══════════════════════════════════════════════ */
   const RESPONSE_SCHEMA = {
@@ -1734,6 +2342,29 @@
     required: ["comments"]
   };
 
+  /* 정보글 한 편 — 제목·본문·작성자·짧은 반응 댓글 */
+  const INFO_SCHEMA = {
+    type: "object",
+    properties: {
+      title: { type: "string" },
+      body: { type: "string" },
+      author: { type: "string" },
+      reactions: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            name: { type: "string" },
+            emoji: { type: "string" },
+            text: { type: "string" }
+          },
+          required: ["name", "emoji", "text"]
+        }
+      }
+    },
+    required: ["title", "body", "author", "reactions"]
+  };
+
   function timeoutError(model, ms) {
     const wait = ms || CALL_TIMEOUT_MS;
     const err = new Error("응답 시간이 너무 오래 걸려요 (" + Math.round(wait / 1000) + "초)");
@@ -1753,7 +2384,7 @@
     };
     if (opts.json !== false) {
       generationConfig.responseMimeType = "application/json";
-      generationConfig.responseSchema = RESPONSE_SCHEMA;
+      generationConfig.responseSchema = opts.schema || RESPONSE_SCHEMA;
     }
     // 응답이 오지 않아도 영원히 기다리지 않는다 — 시간이 지나면 요청을 끊고 빨간불을 켜 안내로 넘긴다
     const timeoutMs = opts.timeoutMs || CALL_TIMEOUT_MS;
@@ -1828,6 +2459,7 @@
           temperature: opts.temperature,
           maxOutputTokens: opts.maxOutputTokens,
           json: false,
+          schema: opts.schema,
           parts: opts.parts
         });
       }
@@ -2148,12 +2780,188 @@
   }
 
   /* ══════════════════════════════════════════════
+     다른 사람 정보글 — 생성·삽입
+  ══════════════════════════════════════════════ */
+  function buildInfoPrompt(topic, usedTitles) {
+    const now = new Date();
+    const dateText = now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일";
+    const used = (usedTitles || []).filter(Boolean).slice(0, 12);
+    return [
+      "너는 한국의 익명 커뮤니티 '익명 라운지'에 정보글을 한 편 올리는 익명 유저다.",
+      "오늘은 " + dateText + "이다. 계절과 시기를 자연스럽게 반영해도 좋다.",
+      "",
+      "[이번 글의 주제 — 이 주제 하나만 다뤄라]",
+      "- " + topic.label + " (" + topic.noun + ")",
+      "",
+      "[글의 목적]",
+      "- 읽는 사람이 오늘 바로 써먹을 수 있는 알찬 정보·팁·추천 한 편을 쓴다.",
+      "- 광고나 강의가 아니라 '내가 해보니 이랬다'는 경험담에 가깝게, 익명 유저의 자연스러운 말투로.",
+      "- 읽고 나서 댓글로 이야기를 이어가고 싶어지는 여지를 남긴다.",
+      "",
+      "[정확성 — 가장 중요한 규칙]",
+      "- 실존하지 않는 책 제목·저자·출판사·제품명을 절대 지어내지 마라.",
+      "- 확인되지 않은 수치·통계·판매순위·가격·할인율을 지어내지 마라. 숫자는 확실한 것만, 아니면 숫자 없이 서술해라.",
+      "- 명언·책 구절을 인용할 때는 실제로 존재하고 널리 알려진 것만, 출처(저자·책)를 정확히 밝혀라. 확신이 없으면 인용하지 말고 자신의 생각으로 써라.",
+      "- 제도·한도·세법·건강 수치는 '바뀔 수 있으니 확인'이라는 태도를 붙여라.",
+      "- 투자 종목 추천·수익 보장, 의학적 진단·처방처럼 읽히는 단정은 하지 마라.",
+      "- 특정 제품의 성능·판매량을 단정하지 마라. 널리 알려진 제품이라도 '요즘 자주 보인다' 정도로만.",
+      "",
+      "[형식]",
+      "- 제목: 25자 이내, 구체적이고 읽고 싶은 제목.",
+      "- 본문: 500~900자, 2~4문단. 필요하면 줄바꿈과 짧은 목록을 쓴다.",
+      "- author: 한국 커뮤니티식 익명 닉네임 2~12자 (예: 꿀팁 수집가, 10년차 과장님).",
+      "- reactions: 짧은 커뮤니티 반응 2~4개. 각각 다른 닉네임, 40자 이내 한 문장, 이모지 1개.",
+      "- 이모지는 본문에 0~2개만.",
+      "- 개인정보·실명·연락처·회사명은 쓰지 마라.",
+      used.length ? "- 이미 올라온 글 제목과 겹치지 않게: " + used.join(" / ") : "",
+      "",
+      '출력은 JSON만: {"title":"...","body":"...","author":"...","reactions":[{"name":"...","emoji":"...","text":"..."}]}'
+    ].join("\n");
+  }
+
+  function parseInfoJSON(text) {
+    let t = String(text).trim();
+    const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/);
+    if (fence) t = fence[1].trim();
+    const start = t.indexOf("{");
+    const end = t.lastIndexOf("}");
+    if (start === -1 || end === -1) throw new Error("JSON 없음");
+    const obj = JSON.parse(t.slice(start, end + 1));
+    if (!obj || typeof obj.title !== "string" || typeof obj.body !== "string") throw new Error("정보글 형식이 아니에요");
+    const reactions = (Array.isArray(obj.reactions) ? obj.reactions : []).slice(0, 4).map(function (r) {
+      return {
+        name: String((r && r.name) || "익명").trim().slice(0, 20),
+        emoji: String((r && r.emoji) || "🙂").trim().slice(0, 8),
+        text: String((r && r.text) || "").trim().slice(0, 80)
+      };
+    }).filter(function (r) { return !!r.text; });
+    return {
+      title: obj.title.trim().slice(0, 80),
+      body: obj.body.trim().slice(0, 2000),
+      author: String(obj.author || "익명의 정보러").trim().slice(0, 20),
+      reactions: reactions
+    };
+  }
+
+  // 후보 모델을 차례로 시도하고, 모두 404일 때만 모델 목록을 새로 받아 본다
+  async function callModelChain(task) {
+    const tried = [];
+    let lastErr = null;
+    const known = preferredModels();
+    for (let i = 0; i < known.length; i++) {
+      const model = known[i];
+      if (tried.indexOf(model) !== -1) continue;
+      tried.push(model);
+      try {
+        return { ok: true, result: await task(model) };
+      } catch (e) {
+        console.warn("[gemini] " + model + " 실패:", e);
+        lastErr = e;
+        if (!isModelMissing(e) || isKeyError(e)) return { ok: false, error: e, tried: tried.slice() };
+      }
+    }
+    try {
+      const found = await discoverModels(settings.apiKey, true);
+      const queue = found.filter(function (m) { return tried.indexOf(m) === -1; }).slice(0, 3);
+      for (let i = 0; i < queue.length; i++) {
+        const model = queue[i];
+        tried.push(model);
+        try {
+          return { ok: true, result: await task(model) };
+        } catch (e) {
+          console.warn("[gemini] " + model + " 실패:", e);
+          lastErr = e;
+          if (!isModelMissing(e) || isKeyError(e)) return { ok: false, error: e, tried: tried.slice() };
+        }
+      }
+    } catch (e) {
+      if (!lastErr || e.timeout) lastErr = e;
+    }
+    return { ok: false, error: lastErr, tried: tried.slice() };
+  }
+
+  async function makeInfoPostAI(topic) {
+    const used = state.posts.filter(function (p) { return p.info; }).slice(0, 12)
+      .map(function (p) { return p.title; });
+    const prompt = buildInfoPrompt(topic, used);
+    return await callModelChain(async function (model) {
+      const text = await geminiRequest(prompt, model, settings.apiKey, {
+        temperature: 1.05, maxOutputTokens: 2048, schema: INFO_SCHEMA
+      });
+      const data = parseInfoJSON(text);
+      workingModel = model;
+      return data;
+    });
+  }
+
+  function infoPostFromData(data, topic, source) {
+    const reactions = (data.reactions || []).slice(0, 4).map(function (r, i) {
+      return {
+        id: uid() + i, name: r.name, emoji: r.emoji, text: r.text, kind: "",
+        createdAt: Date.now() + i * 1000
+      };
+    });
+    return {
+      id: uid(), board: "lounge", authorType: "other",
+      author: data.author || "익명의 정보러",
+      title: data.title || "", body: data.body || "",
+      topicKey: topic.key, topicLabel: topic.label, info: true, source: source || "local",
+      createdAt: Date.now(), views: randInt(1, 4), hearts: randInt(0, 3), hearted: false,
+      comments: reactions, media: []
+    };
+  }
+
+  // 내장 모드: 풀 전체를 한 바퀴 다 쓰기 전에는 같은 글이 다시 나오지 않는다
+  function nextLocalInfoPost() {
+    const all = [];
+    INFO_TOPICS.forEach(function (t) {
+      (INFO_POOL[t.key] || []).forEach(function (it) { all.push({ topic: t, item: it }); });
+    });
+    let unseen = all.filter(function (x) { return state.shownInfo.indexOf(x.item.id) === -1; });
+    if (!unseen.length) { state.shownInfo = []; unseen = all; }
+    const x = pick(unseen);
+    state.shownInfo.push(x.item.id);
+    return infoPostFromData(x.item, x.topic, "local");
+  }
+
+  async function addInfoPost() {
+    const btn = document.getElementById("diceBtn");
+    if (!btn || btn.disabled) return;
+    const original = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "🎲 정보글 찾는 중…";
+    try {
+      let post = null;
+      if (settings.apiKey) {
+        const topic = pick(INFO_TOPICS);
+        const res = await makeInfoPostAI(topic);
+        if (res.ok) post = infoPostFromData(res.result, topic, "ai");
+        else showToast("AI 정보글을 만들지 못했어요 · " + describeApiError(res.error, res.tried));
+      } else {
+        post = nextLocalInfoPost();
+      }
+      if (!post) return;
+      state.posts.unshift(post);
+      save();
+      renderFeed();
+      showToast("새 정보글을 가져왔어요 · " + post.topicLabel);
+    } catch (e) {
+      console.warn(e);
+      showToast("정보글을 만들지 못했어요 · " + ((e && e.message) || "다시 시도해 주세요"));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = original;
+    }
+  }
+
+  /* ══════════════════════════════════════════════
      글 / 댓글 흐름
   ══════════════════════════════════════════════ */
   async function createPost(title, body, mediaItems) {
     const post = {
       id: uid(),
       board: "lounge",
+      authorType: "me",
       author: pick(ANON_NAMES),
       title: title.trim(),
       body: body.trim(),
@@ -2376,17 +3184,21 @@
     const anim = seenComments[c.id] ? "" : " anim";
     seenComments[c.id] = true;
     let tag = "";
-    if (c.kind === "꿀팁") tag = '<span class="c-tag tip">💡 꿀팁</span>';
+    if (c.mine) tag = '<span class="c-tag mine">✍️ 내 댓글</span>';
+    else if (c.kind === "꿀팁") tag = '<span class="c-tag tip">💡 꿀팁</span>';
     else if (c.kind === "관점") tag = '<span class="c-tag lens">🔭 다른 시각</span>';
     else if (c.kind === "칭찬") tag = '<span class="c-tag praise">🌟 칭찬</span>';
     else if (c.kind === "유머") tag = '<span class="c-tag humor">😂 유머</span>';
     else if (c.kind === "자기계발") tag = '<span class="c-tag growth">📈 자기계발</span>';
-    else tag = '<span class="c-tag empathy">🫂 공감</span>';
+    else if (c.kind === "공감") tag = '<span class="c-tag empathy">🫂 공감</span>';
+    const del = c.mine
+      ? '<button class="c-del" type="button" data-act="delc" data-cid="' + esc(c.id || "") + '" aria-label="내 댓글 삭제" title="내 댓글 삭제">✕</button>'
+      : "";
     return '<li class="comment' + anim + '">' +
       '<div class="c-avatar" aria-hidden="true">' + esc(c.emoji || "🙂") + "</div>" +
       '<div class="c-main">' +
         '<div class="c-top"><span class="c-name">' + esc(c.name) + "</span>" + tag +
-          '<span class="c-time">' + timeAgo(c.createdAt) + "</span></div>" +
+          '<span class="c-time">' + timeAgo(c.createdAt) + "</span>" + del + "</div>" +
         '<p class="c-text">' + esc(c.text) + "</p>" +
       "</div></li>";
   }
@@ -2411,6 +3223,7 @@
 
   function postHTML(p) {
     const typing = !!busyPosts[p.id];
+    const isMine = p.authorType === "me";
     let commentsHtml = "";
     if (p.comments && p.comments.length) {
       commentsHtml = '<ul class="comments">' + p.comments.map(commentHTML).join("") + "</ul>";
@@ -2418,11 +3231,16 @@
     if (typing) {
       commentsHtml += '<div class="typing"><span class="dots"><i></i><i></i><i></i></span><span class="t-label">' + esc(typingLabel(busyPosts[p.id])) + "</span></div>";
     }
+    const authorHtml = isMine
+      ? '<span class="post-author me">✍️ 나의 기록</span>'
+      : '<span class="post-author">' + esc(p.author || "익명") + "</span>";
+    const topicHtml = p.topicLabel ? '<span class="topic-tag">' + esc(p.topicLabel) + "</span>" : "";
     return '<article class="post card' + (seenPosts[p.id] ? "" : " anim") + '" data-id="' + p.id + '">' +
       '<div class="post-head">' +
-        '<span class="post-author">' + esc(p.author || "익명") + "</span>" +
+        authorHtml +
         '<span class="sep" aria-hidden="true">·</span>' +
         '<span class="post-time">' + timeAgo(p.createdAt) + "</span>" +
+        topicHtml +
         '<button class="del" type="button" data-act="del" aria-label="글 삭제" title="글 삭제">🗑</button>' +
       "</div>" +
       (p.title ? '<h2 class="post-title">' + esc(p.title) + "</h2>" : "") +
@@ -2437,21 +3255,33 @@
         '<button class="more-btn" type="button" data-act="more"' + (typing ? " disabled" : "") + ">💬 새 댓글 더 달기 (다른 캐릭터들)</button>" +
       "</div>" +
       commentsHtml +
+      '<form class="my-comment" data-pid="' + p.id + '">' +
+        '<input type="text" maxlength="200" value="' + esc(draftComments[p.id] || "") + '" placeholder="' +
+          (isMine ? "이 기록에 한 줄 덧붙이기…" : "짧은 댓글 남기기…") + '" aria-label="내 댓글" autocomplete="off" />' +
+        '<button type="submit">등록</button>' +
+      "</form>" +
     "</article>";
   }
 
   function renderFeed() {
     const feed = document.getElementById("feed");
-    const posts = state.posts.slice()
-      .sort(function (a, b) { return b.createdAt - a.createdAt; });
-
-    if (!posts.length) {
-      feed.innerHTML = '<div class="empty"><div class="big">🌱</div><p>아직 아무 말도 없어요.</p>' +
-        "<p>오늘 있었던 일, 마음에 걸리는 것 하나만 적어 보세요.</p>" +
-        "<small>댓글이 하나씩 달리는 걸 볼 수 있어요.</small></div>";
+    if (!feed) return;
+    syncViewSwitch();
+    if (ui.view === "mine") {
+      const list = myPosts();
+      feed.innerHTML = myRecordsHTML(list);
+      list.forEach(function (p) { seenPosts[p.id] = true; });
     } else {
-      feed.innerHTML = posts.map(postHTML).join("");
-      posts.forEach(function (p) { seenPosts[p.id] = true; });
+      const posts = state.posts.slice()
+        .sort(function (a, b) { return b.createdAt - a.createdAt; });
+      if (!posts.length) {
+        feed.innerHTML = '<div class="empty"><div class="big">🌱</div><p>아직 아무 말도 없어요.</p>' +
+          "<p>오늘 있었던 일, 마음에 걸리는 것 하나만 적어 보세요.</p>" +
+          "<small>댓글이 하나씩 달리는 걸 볼 수 있어요.</small></div>";
+      } else {
+        feed.innerHTML = posts.map(postHTML).join("");
+        posts.forEach(function (p) { seenPosts[p.id] = true; });
+      }
     }
     updateCounts();
   }
@@ -2463,6 +3293,170 @@
     if (statComments) {
       statComments.textContent = state.posts.reduce(function (n, p) { return n + (p.comments ? p.comments.length : 0); }, 0);
     }
+  }
+
+  /* ══════════════════════════════════════════════
+     내 기록 — 달력 · 날짜별 보기
+  ══════════════════════════════════════════════ */
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function dateKeyOf(ts) {
+    const d = new Date(ts);
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function myPosts() {
+    return state.posts.filter(function (p) { return p.authorType === "me"; });
+  }
+  function fmtDateHead(d) {
+    return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WEEKDAYS[d.getDay()] + ")";
+  }
+
+  function calendarHTML(list) {
+    const y = ui.calYear, m = ui.calMonth;
+    const counts = {};
+    list.forEach(function (p) {
+      const d = new Date(p.createdAt);
+      if (d.getFullYear() === y && d.getMonth() === m) counts[d.getDate()] = (counts[d.getDate()] || 0) + 1;
+    });
+    const startDow = new Date(y, m, 1).getDay();
+    const lastDay = new Date(y, m + 1, 0).getDate();
+    const todayKey = dateKeyOf(Date.now());
+    let cells = "";
+    WEEKDAYS.forEach(function (w, i) {
+      cells += '<span class="cal-dow' + (i === 0 ? " sun" : "") + '">' + w + "</span>";
+    });
+    for (let i = 0; i < startDow; i++) cells += '<span class="cal-day blank" aria-hidden="true"></span>';
+    for (let d = 1; d <= lastDay; d++) {
+      const key = y + "-" + pad2(m + 1) + "-" + pad2(d);
+      const cls = ["cal-day"];
+      if (counts[d]) cls.push("has");
+      if (ui.calDay === key) cls.push("sel");
+      if (key === todayKey) cls.push("today");
+      cells += '<button type="button" class="' + cls.join(" ") + '" data-cal="day" data-day="' + key + '"' +
+        ' aria-label="' + (m + 1) + "월 " + d + "일" + (counts[d] ? " · 기록 " + counts[d] + "개" : "") + '"' +
+        (ui.calDay === key ? ' aria-pressed="true"' : "") + ">" + d +
+        (counts[d] ? '<i class="cal-dot" aria-hidden="true"></i>' : "") + "</button>";
+    }
+    return '<div class="cal card">' +
+      '<div class="cal-head">' +
+        '<button type="button" class="cal-nav-btn" data-cal="prev" aria-label="이전 달">‹</button>' +
+        '<span class="cal-title">' + y + "년 " + (m + 1) + "월</span>" +
+        '<button type="button" class="cal-nav-btn" data-cal="next" aria-label="다음 달">›</button>' +
+        '<button type="button" class="cal-today" data-cal="today">오늘</button>' +
+      "</div>" +
+      '<div class="cal-grid">' + cells + "</div>" +
+      '<p class="cal-hint">' + (ui.calDay
+        ? "선택한 날짜의 기록만 보고 있어요 · 날짜를 다시 누르면 전체"
+        : "날짜를 누르면 그날 남긴 기록만 모아 볼 수 있어요") + "</p>" +
+      "</div>";
+  }
+
+  function myRecordsHTML(list) {
+    let html = calendarHTML(list);
+    if (!list.length) {
+      return html + '<div class="empty"><div class="big">🗓</div><p>아직 내가 남긴 기록이 없어요.</p>' +
+        "<small>위에 오늘의 순간을 적으면 날짜별로 차곡차곡 모여요.</small></div>";
+    }
+    const sorted = list.slice().sort(function (a, b) { return b.createdAt - a.createdAt; });
+    if (ui.calDay) {
+      const items = sorted.filter(function (p) { return dateKeyOf(p.createdAt) === ui.calDay; });
+      const d = new Date(ui.calDay + "T00:00:00");
+      if (!items.length) {
+        return html + '<div class="empty"><div class="big">🌙</div><p>' +
+          (d.getMonth() + 1) + "월 " + d.getDate() + "일에는 남긴 기록이 없어요.</p>" +
+          "<small>다른 날짜를 눌러 보세요.</small></div>";
+      }
+      html += '<div class="records-summary"><b>' + fmtDateHead(d) + "</b><span>기록 " + items.length + "개</span>" +
+        '<button type="button" class="records-all" data-cal="all">전체 날짜로 보기</button></div>';
+      html += '<section class="day-group">' + items.map(postHTML).join("") + "</section>";
+      return html;
+    }
+    const groups = [];
+    const map = {};
+    sorted.forEach(function (p) {
+      const k = dateKeyOf(p.createdAt);
+      if (!map[k]) { map[k] = { key: k, date: new Date(p.createdAt), items: [] }; groups.push(map[k]); }
+      map[k].items.push(p);
+    });
+    html += groups.map(function (g) {
+      return '<section class="day-group">' +
+        '<div class="day-head"><h3>' + fmtDateHead(g.date) + "</h3><span>" + g.items.length + "개</span>" +
+        '<span class="line" aria-hidden="true"></span></div>' +
+        g.items.map(postHTML).join("") +
+        "</section>";
+    }).join("");
+    return html;
+  }
+
+  function syncViewSwitch() {
+    const btns = document.querySelectorAll(".view-switch [data-view]");
+    for (let i = 0; i < btns.length; i++) {
+      const on = btns[i].getAttribute("data-view") === ui.view;
+      btns[i].classList.toggle("on", on);
+      btns[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    const dice = document.getElementById("diceBtn");
+    if (dice) dice.hidden = ui.view !== "all";
+  }
+
+  function setView(v) {
+    if (v !== "all" && v !== "mine") return;
+    ui.view = v;
+    if (v === "mine") {
+      if (!ui.calYear) { const n = new Date(); ui.calYear = n.getFullYear(); ui.calMonth = n.getMonth(); }
+      ui.calDay = "";
+    }
+    settings.view = v;
+    saveSettings();
+    renderFeed();
+  }
+
+  function onCalAction(action, day) {
+    if (action === "prev") {
+      ui.calMonth--; if (ui.calMonth < 0) { ui.calMonth = 11; ui.calYear--; }
+      ui.calDay = "";
+    } else if (action === "next") {
+      ui.calMonth++; if (ui.calMonth > 11) { ui.calMonth = 0; ui.calYear++; }
+      ui.calDay = "";
+    } else if (action === "today") {
+      const n = new Date();
+      ui.calYear = n.getFullYear(); ui.calMonth = n.getMonth(); ui.calDay = "";
+    } else if (action === "day") {
+      ui.calDay = (ui.calDay === day) ? "" : (day || "");
+    } else if (action === "all") {
+      ui.calDay = "";
+    } else {
+      return;
+    }
+    renderFeed();
+  }
+
+  function addMyComment(postId, text) {
+    const post = postById(postId);
+    if (!post) return;
+    const t = String(text || "").replace(/\s+/g, " ").trim().slice(0, 200);
+    if (!t) { showToast("댓글을 먼저 적어 주세요"); return; }
+    if (!Array.isArray(post.comments)) post.comments = [];
+    post.comments.push({
+      id: uid(), name: "나", emoji: "🙂", text: t, kind: "", mine: true, createdAt: Date.now()
+    });
+    draftComments[postId] = "";
+    save();
+    renderFeed();
+    showToast("댓글을 남겼어요 ✍️");
+  }
+
+  function deleteMyComment(postId, commentId) {
+    const post = postById(postId);
+    if (!post || !Array.isArray(post.comments)) return;
+    const found = post.comments.find(function (x) { return x.id === commentId && x.mine; });
+    if (!found) return;
+    if (!confirm("내 댓글을 지울까요?")) return;
+    post.comments = post.comments.filter(function (x) { return x.id !== commentId; });
+    save();
+    renderFeed();
+    showToast("댓글을 지웠어요");
   }
 
   function setComposerDefaults() {
@@ -2572,7 +3566,10 @@
         const p = state.posts[i];
         const copy = {
           id: p.id, board: p.board || "lounge", author: p.author || "익명",
+          authorType: p.authorType === "other" ? "other" : "me",
           title: p.title || "", body: p.body || "", createdAt: p.createdAt,
+          topicKey: p.topicKey || "", topicLabel: p.topicLabel || "",
+          info: !!p.info, source: p.source || "",
           views: p.views || 0, hearts: p.hearts || 0, hearted: !!p.hearted,
           comments: p.comments || [], media: []
         };
@@ -2688,13 +3685,20 @@
               }
             }
           }
+          const authorType = p.authorType === "other" ? "other"
+            : (p.authorType === "me" ? "me" : (isSeedPost(p) ? "other" : "me"));
           clean.push({
             id: String(p.id),
             board: "lounge",
+            authorType: authorType,
             author: String(p.author || "익명"),
             title: String(p.title || ""),
             body: String(p.body || ""),
             createdAt: Number(p.createdAt) || Date.now(),
+            topicKey: String(p.topicKey || ""),
+            topicLabel: String(p.topicLabel || ""),
+            info: !!p.info,
+            source: String(p.source || ""),
             views: Number(p.views) || 0,
             hearts: Number(p.hearts) || 0,
             hearted: !!p.hearted,
@@ -2706,8 +3710,9 @@
                 name: String(c.name || "익명"),
                 emoji: String(c.emoji || "🙂"),
                 text: String(c.text || ""),
-                kind: (ALL_KINDS.indexOf(k) !== -1) ? k : "공감",
+                kind: (ALL_KINDS.indexOf(k) !== -1) ? k : "",
                 style: String(c.style || ""),
+                mine: !!c.mine,
                 createdAt: Number(c.createdAt) || Date.now()
               };
             }) : []
@@ -2729,37 +3734,56 @@
 
   /* ══════════════════════════════════════════════
      첫 실행 예시 글
+     — 예시 3개는 '다른 사람' 글로, 내가 쓴 글과 구분한다
   ══════════════════════════════════════════════ */
+  const SEED_POSTS = [
+    {
+      title: "퇴근 30분 전에 또 회의가 잡혔다",
+      body: "하루 종일 보고서 쓰고 겨우 끝냈는데 퇴근 30분 전에 회의 잡혔어요. 웃으면서 들어갔다 나왔는데 집에 오는 길에 갑자기 눈물이 났네요. 별거 아닌데 왜 이러는지 모르겠어요.",
+      ago: 1000 * 60 * 118,
+      views: 42, hearts: 12
+    },
+    {
+      title: "오늘 하루 중 제일 좋았던 순간",
+      body: "퇴근길에 편의점 앞에서 고양이가 저한테 인사해 줬어요. 그거 하나로 하루가 다 괜찮아졌어요. 여러분은 오늘 어떤 순간이 좋았나요?",
+      ago: 1000 * 60 * 47,
+      views: 28, hearts: 19
+    },
+    {
+      title: "월요일인데 이미 지침 ㅋㅋ",
+      body: "아침에 눈 뜨자마자 '아 오늘도인가' 싶었음 ㅋㅋ 출근길에 커피 사 들고 갔는데 그거 하나로 버팀. 다들 오늘 어떻게 버텼음?",
+      ago: 1000 * 60 * 13,
+      views: 61, hearts: 7
+    }
+  ];
+
+  function isSeedPost(p) {
+    if (!p) return false;
+    return SEED_POSTS.some(function (s) { return s.title === p.title && s.body === p.body; });
+  }
+
+  // 예전에 저장된 글에는 작성자 구분이 없다 — 예시 3개만 '다른 사람', 나머지는 '내 기록'으로 옮긴다
+  function migratePosts() {
+    let changed = false;
+    state.posts.forEach(function (p) {
+      if (p.authorType === "me" || p.authorType === "other") return;
+      p.authorType = isSeedPost(p) ? "other" : "me";
+      changed = true;
+    });
+    if (changed) save();
+  }
+
   function seed() {
     const now = Date.now();
-    const seeds = [
-      {
-        title: "퇴근 30분 전에 또 회의가 잡혔다",
-        body: "하루 종일 보고서 쓰고 겨우 끝냈는데 퇴근 30분 전에 회의 잡혔어요. 웃으면서 들어갔다 나왔는데 집에 오는 길에 갑자기 눈물이 났네요. 별거 아닌데 왜 이러는지 모르겠어요.",
-        createdAt: now - 1000 * 60 * 118,
-        views: 42, hearts: 12, hearted: false
-      },
-      {
-        title: "오늘 하루 중 제일 좋았던 순간",
-        body: "퇴근길에 편의점 앞에서 고양이가 저한테 인사해 줬어요. 그거 하나로 하루가 다 괜찮아졌어요. 여러분은 오늘 어떤 순간이 좋았나요?",
-        createdAt: now - 1000 * 60 * 47,
-        views: 28, hearts: 19, hearted: false
-      },
-      {
-        title: "월요일인데 이미 지침 ㅋㅋ",
-        body: "아침에 눈 뜨자마자 '아 오늘도인가' 싶었음 ㅋㅋ 출근길에 커피 사 들고 갔는데 그거 하나로 버팀. 다들 오늘 어떻게 버텼음?",
-        createdAt: now - 1000 * 60 * 13,
-        views: 61, hearts: 7, hearted: false
-      }
-    ];
-    state.posts = seeds.map(function (s) {
+    state.posts = SEED_POSTS.map(function (s) {
       const post = {
         id: uid(),
+        authorType: "other",
         author: pick(ANON_NAMES),
         title: s.title,
         body: s.body,
         board: "lounge",
-        createdAt: s.createdAt,
+        createdAt: now - s.ago,
         views: s.views,
         hearts: s.hearts,
         hearted: false,
@@ -2769,7 +3793,7 @@
       post.comments = list.map(function (c) {
         return {
           id: uid(), name: c.name, emoji: c.emoji, text: c.text, kind: c.kind, style: c.style || "",
-          createdAt: s.createdAt + randInt(60000, 600000)
+          createdAt: post.createdAt + randInt(60000, 600000)
         };
       });
       return post;
@@ -2783,6 +3807,13 @@
   async function init() {
     load();
     if (!state.posts.length) seed();
+    migratePosts();
+
+    // 보기 모드와 달력 기준 달을 맞춘다
+    ui.view = settings.view === "mine" ? "mine" : "all";
+    const today = new Date();
+    ui.calYear = today.getFullYear();
+    ui.calMonth = today.getMonth();
 
     // 조회수는 이 기기에서 열 때마다 조금씩
     state.posts.forEach(function (p) { p.views = (p.views || 0) + 1; });
@@ -2860,6 +3891,7 @@
       bodyInput.value = "";
       counter.textContent = "0 / 2000";
       autoGrow();
+      if (ui.view === "mine") ui.calDay = "";
       renderFeed();
       window.scrollTo({ top: 0, behavior: "smooth" });
       runCommentFlow(post.id, {});
@@ -2867,8 +3899,14 @@
       postBtn.disabled = false;
     }
 
-    // 피드 이벤트 위임
-    document.getElementById("feed").addEventListener("click", function (e) {
+    // 피드 이벤트 위임 — 달력 이동·내 댓글도 여기서 처리한다
+    const feedEl = document.getElementById("feed");
+    feedEl.addEventListener("click", function (e) {
+      const calBtn = e.target.closest("[data-cal]");
+      if (calBtn) {
+        onCalAction(calBtn.getAttribute("data-cal"), calBtn.getAttribute("data-day"));
+        return;
+      }
       const btn = e.target.closest("[data-act]");
       if (!btn) return;
       const card = e.target.closest(".post");
@@ -2897,10 +3935,38 @@
           renderFeed();
           showToast("글을 지웠어요");
         }
+      } else if (act === "delc") {
+        deleteMyComment(id, btn.getAttribute("data-cid"));
       } else if (act === "more") {
         runCommentFlow(id, { extra: true });
       }
     });
+
+    // 내 댓글 입력 — 쓰다 만 글은 다시 그려도 남겨 둔다
+    feedEl.addEventListener("submit", function (e) {
+      const form = e.target.closest ? e.target.closest(".my-comment") : null;
+      if (!form) return;
+      e.preventDefault();
+      const input = form.querySelector("input");
+      addMyComment(form.getAttribute("data-pid"), input ? input.value : "");
+    });
+    feedEl.addEventListener("input", function (e) {
+      const input = e.target.closest ? e.target.closest(".my-comment input") : null;
+      if (!input) return;
+      const form = input.closest(".my-comment");
+      if (!form) return;
+      draftComments[form.getAttribute("data-pid")] = input.value;
+    });
+
+    // 보기 전환 · 🎲 다른 사람 글
+    const viewBtns = document.querySelectorAll(".view-switch [data-view]");
+    for (let i = 0; i < viewBtns.length; i++) {
+      viewBtns[i].addEventListener("click", function () {
+        setView(this.getAttribute("data-view"));
+      });
+    }
+    const diceBtn = document.getElementById("diceBtn");
+    if (diceBtn) diceBtn.addEventListener("click", addInfoPost);
 
     // 설정
     document.getElementById("openSettings").addEventListener("click", openSettings);
@@ -2981,15 +4047,19 @@
       });
       idbClear();
       state.posts = [];
+      state.shownInfo = [];
       save();
       renderFeed();
       updateModeUI();
       showToast("모든 글을 지웠어요");
     });
 
-    // 시간 표시 주기적 갱신
+    // 시간 표시 주기적 갱신 — 댓글을 쓰는 중이면 다시 그리지 않는다
     setInterval(function () {
-      if (!document.hidden) renderFeed();
+      if (document.hidden) return;
+      const ae = document.activeElement;
+      if (ae && ae.closest && ae.closest(".my-comment")) return;
+      renderFeed();
     }, 60000);
   }
 
