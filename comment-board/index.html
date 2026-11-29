@@ -237,6 +237,43 @@
   .c-tag.tip { color: #8a6a12; background: #fdf4d7; border-color: #f2e3ae; }
   .c-tag.lens { color: #3c5a86; background: #e9f0fa; border-color: #d3e0f2; }
   .c-tag.praise { color: #a8445f; background: #fdeef2; border-color: #f7d7e0; }
+  .c-tag.empathy { color: #4a6b57; background: #edf5ef; border-color: #d5e7da; }
+  .c-tag.humor { color: #8a5a12; background: #fff4dc; border-color: #f6e2b4; }
+  .c-tag.growth { color: #2f6076; background: #eaf4f8; border-color: #d2e6ee; }
+
+  /* ── 미디어 첨부 ── */
+  .attach-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .attach-btn {
+    appearance: none; font: inherit; font-size: 12px; font-weight: 700; color: var(--ink-soft);
+    background: #fbf7f0; border: 1px dashed var(--line); padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  }
+  .attach-btn:active { transform: scale(.98); }
+  .attach-hint { font-size: 11px; color: #a3988a; margin-left: 2px; }
+  .pending { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; margin-top: 9px; }
+  .pending[hidden] { display: none; }
+  .tile { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #efe8dd; border: 1px solid var(--line-soft); }
+  .tile img, .tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile .x {
+    position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; border: 0;
+    background: rgba(30, 24, 18, .62); color: #fff; font-size: 12px; line-height: 1; cursor: pointer;
+  }
+  .tile .badge {
+    position: absolute; left: 4px; bottom: 4px; font-size: 9.5px; font-weight: 800; color: #fff;
+    background: rgba(30, 24, 18, .6); padding: 2px 6px; border-radius: 999px;
+  }
+  .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+  .media-grid.one { grid-template-columns: 1fr; }
+  .media-item { position: relative; border-radius: 12px; overflow: hidden; background: #efe8dd; border: 1px solid var(--line-soft); }
+  .media-item img { width: 100%; display: block; max-height: 460px; object-fit: cover; }
+  .media-item video { width: 100%; display: block; max-height: 460px; background: #000; }
+  .media-item .vid-tag {
+    position: absolute; left: 8px; top: 8px; font-size: 10px; font-weight: 800; color: #fff;
+    background: rgba(0, 0, 0, .55); padding: 2px 7px; border-radius: 999px;
+  }
+  .media-missing { font-size: 12px; color: var(--sub); padding: 16px 10px; text-align: center; }
+  .check { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-soft); margin: 2px 0 6px; cursor: pointer; }
+  .check input { width: 15px; height: 15px; accent-color: var(--accent); }
+  .check span { font-size: 11px; color: #a3988a; }
   .c-time { font-size: 10.5px; color: #aaa092; font-variant-numeric: tabular-nums; }
   .c-text { margin: 3px 0 0; font-size: 13.8px; line-height: 1.6; color: #3b352f; white-space: pre-wrap; }
   .typing { display: flex; align-items: center; gap: 8px; padding: 2px 0 2px 2px; animation: fadeIn .3s ease both; }
@@ -382,7 +419,7 @@
     <div class="logo" id="logo" aria-hidden="true">🌿</div>
     <div class="brand">
       <h1>익명 라운지</h1>
-      <p>털어놓으면, 누군가 답장합니다</p>
+      <p>남겨 두면, 누군가 답장합니다</p>
     </div>
     <div class="top-actions">
       <span class="mode-chip" id="modeChip">내장 캐릭터</span>
@@ -392,7 +429,7 @@
 </header>
 
 <main class="wrap">
-  <p class="intro"><span class="dot" aria-hidden="true"></span>회사 일, 연애, 다이어트, 그냥 푸념까지 — 다 여기 한 곳에 털어놓으세요. 댓글엔 현실 조언, 다정한 응원, 유쾌한 드립이 섞여서 와요.</p>
+  <p class="intro"><span class="dot" aria-hidden="true"></span>오늘의 순간을 사진·영상과 함께 남기는 곳. 회사 일, 연애, 다이어트, 그냥 푸념까지 — 여기 한 곳에 기록하고 털어놓으세요. 댓글엔 🫂 공감러, 😂 유머러, 📈 자기계발러가 섞여서 와요.</p>
 
   <div class="ai-notice" id="aiNotice" hidden role="alert">
     <b id="aiNoticeTitle">AI 댓글을 달지 못했어요</b>
@@ -409,7 +446,13 @@
       <div class="who"><span class="anon-face" aria-hidden="true">🙂</span><span id="anonName">익명의 나그네</span></div>
     </div>
     <input class="title-input" id="titleInput" type="text" maxlength="60" placeholder="제목 (선택)" aria-label="제목 (선택)" autocomplete="off" />
-    <textarea class="body-input" id="bodyInput" rows="3" maxlength="2000" placeholder="회사에서 있었던 일, 요즘 마음에 걸리는 것… 이름 없이 털어놓아 보세요." aria-label="본문"></textarea>
+    <textarea class="body-input" id="bodyInput" rows="3" maxlength="2000" placeholder="오늘 있었던 일, 사진과 함께 남기고 싶은 장면…" aria-label="본문"></textarea>
+    <div class="attach-row">
+      <button class="attach-btn" id="photoBtn" type="button">📷 사진</button>
+      <button class="attach-btn" id="videoBtn" type="button">🎥 동영상</button>
+      <span class="attach-hint" id="attachHint">사진·영상도 함께 기록돼요</span>
+    </div>
+    <div class="pending" id="pendingMedia" hidden></div>
     <div class="composer-foot">
       <span class="counter" id="counter">0 / 2000</span>
       <span class="ghost-note">익명으로 남겨집니다</span>
@@ -420,8 +463,8 @@
   <section class="feed" id="feed" aria-live="polite"></section>
 
   <footer class="foot">
-    글과 댓글은 이 브라우저에만 저장됩니다 · 설정에서 백업할 수 있어요<br />
-    공감·칭찬·꿀팁·다른 시각이 섞여 답합니다. 여기는 익명 공간이에요.
+    글·사진·영상은 이 브라우저에만 저장됩니다 · 설정에서 백업할 수 있어요<br />
+    🫂 공감 · 😂 유머 · 📈 자기계발 · 🌟 칭찬 · 💡 꿀팁 · 🔭 다른 시각이 섞여 답합니다. 여기는 익명 공간이에요.
   </footer>
 </main>
 
@@ -434,7 +477,7 @@
 
     <section class="sec">
       <h3>AI 댓글 (Gemini API)</h3>
-      <p>키를 넣으면 진짜 AI가 글을 읽고 공감·칭찬·꿀팁·다른 시각이 섞인 댓글을 달아 줍니다. 키는 이 브라우저에만 저장되고 서버로 보내지 않아요.</p>
+      <p>키를 넣으면 진짜 AI가 글과 첨부한 사진·영상을 실제로 보고 공감·유머·자기계발·칭찬·꿀팁·다른 시각이 섞인 댓글을 달아 줍니다. 키는 이 브라우저에만 저장되고 서버로 보내지 않아요.</p>
       <div class="field">
         <input id="apiKeyInput" type="password" placeholder="Gemini API 키 붙여넣기" autocomplete="off" spellcheck="false" aria-label="Gemini API 키" />
         <button class="peek" id="peekKey" type="button" aria-label="키 보기">👁</button>
@@ -451,11 +494,13 @@
 
     <section class="sec">
       <h3>백업</h3>
-      <p>글과 댓글을 파일로 내보내거나 불러올 수 있어요.</p>
+      <p>글·댓글을 파일로 내보내거나 불러올 수 있어요. 예전 백업 파일도 그대로 불러옵니다.</p>
+      <label class="check"><input type="checkbox" id="includeMedia" /> 사진·동영상도 함께 내보내기 <span>(용량이 큼)</span></label>
       <div class="link-row">
         <button class="btn" id="exportBtn" type="button">📤 내보내기 (.json)</button>
         <button class="btn" id="importBtn" type="button">📥 불러오기</button>
       </div>
+      <p class="fine">사진·영상은 브라우저 저장소(IndexedDB)에 따로 담겨요. 기본 백업은 글·댓글만 담아 가벼우며, 사진·영상은 이 기기에 그대로 남아 있습니다.</p>
     </section>
 
     <section class="sec">
@@ -468,6 +513,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="importFile" accept=".json,application/json" hidden />
+<input type="file" id="photoInput" accept="image/*" multiple hidden />
+<input type="file" id="videoInput" accept="video/*" multiple hidden />
 
 <script>
 (function () {
@@ -550,6 +597,299 @@
   }
   function saveSettings() {
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+  }
+
+  /* ══════════════════════════════════════════════
+     사진·동영상 저장소 (IndexedDB) — 값이 큰 파일은 localStorage에 못 넣는다
+  ══════════════════════════════════════════════ */
+  const MEDIA_DB = "anon-lounge.media.v1";
+  const MEDIA_STORE = "media";
+  const MAX_MEDIA_PER_POST = 10;
+  const MAX_IMAGE_SIDE = 1280;
+  const IMAGE_QUALITY = 0.82;
+  const MAX_VIDEO_BYTES = 40 * 1024 * 1024;
+  const AI_IMAGE_SIDE = 768;
+  const mediaURLs = {};
+  let mediaDbPromise = null;
+
+  function hasIDB() { return typeof indexedDB !== "undefined"; }
+
+  function mediaDB() {
+    if (!hasIDB()) return Promise.reject(new Error("이 브라우저는 사진·영상 저장을 지원하지 않아요"));
+    if (!mediaDbPromise) {
+      mediaDbPromise = new Promise(function (resolve, reject) {
+        const req = indexedDB.open(MEDIA_DB, 1);
+        req.onupgradeneeded = function () {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(MEDIA_STORE)) db.createObjectStore(MEDIA_STORE);
+        };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error || new Error("저장소를 열지 못했어요")); };
+      });
+    }
+    return mediaDbPromise;
+  }
+  function idbPut(key, value) {
+    return mediaDB().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        const tx = db.transaction(MEDIA_STORE, "readwrite");
+        tx.objectStore(MEDIA_STORE).put(value, key);
+        tx.oncomplete = function () { resolve(); };
+        tx.onerror = function () { reject(tx.error); };
+        tx.onabort = function () { reject(tx.error || new Error("저장이 중단됐어요")); };
+      });
+    });
+  }
+  function idbGet(key) {
+    return mediaDB().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        const tx = db.transaction(MEDIA_STORE, "readonly");
+        const rq = tx.objectStore(MEDIA_STORE).get(key);
+        rq.onsuccess = function () { resolve(rq.result || null); };
+        rq.onerror = function () { reject(rq.error); };
+      });
+    });
+  }
+  function idbDelete(keys) {
+    if (!keys || !keys.length || !hasIDB()) return Promise.resolve();
+    return mediaDB().then(function (db) {
+      return new Promise(function (resolve) {
+        const tx = db.transaction(MEDIA_STORE, "readwrite");
+        keys.forEach(function (k) { tx.objectStore(MEDIA_STORE).delete(k); });
+        tx.oncomplete = function () { resolve(); };
+        tx.onerror = function () { resolve(); };
+      });
+    });
+  }
+  function idbKeys() {
+    return mediaDB().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        const tx = db.transaction(MEDIA_STORE, "readonly");
+        const rq = tx.objectStore(MEDIA_STORE).getAllKeys();
+        rq.onsuccess = function () { resolve(rq.result || []); };
+        rq.onerror = function () { reject(rq.error); };
+      });
+    });
+  }
+  function idbClear() {
+    if (!hasIDB()) return Promise.resolve();
+    return mediaDB().then(function (db) {
+      return new Promise(function (resolve) {
+        const tx = db.transaction(MEDIA_STORE, "readwrite");
+        tx.objectStore(MEDIA_STORE).clear();
+        tx.oncomplete = function () { resolve(); };
+        tx.onerror = function () { resolve(); };
+      });
+    });
+  }
+  // 새로고침 뒤에도 사진·영상이 보이도록 저장된 파일을 objectURL로 되살린다
+  function hydrateMedia() {
+    if (!hasIDB()) return Promise.resolve();
+    return idbKeys().then(function (keys) {
+      const wanted = keys.filter(function (k) { return String(k).indexOf("f:") !== 0; });
+      return Promise.all(wanted.map(function (k) {
+        return idbGet(k).then(function (blob) {
+          if (blob && !mediaURLs[k]) mediaURLs[k] = URL.createObjectURL(blob);
+        }).catch(function () {});
+      }));
+    }).catch(function (e) { console.warn("미디어를 불러오지 못했어요", e); });
+  }
+  function mediaURL(id) { return (id && mediaURLs[id]) || ""; }
+  function fmtBytes(n) {
+    if (!n) return "0B";
+    if (n < 1024) return n + "B";
+    if (n < 1024 * 1024) return Math.round(n / 1024) + "KB";
+    return (n / 1024 / 1024).toFixed(1) + "MB";
+  }
+  function loadImageEl(file) {
+    return new Promise(function (resolve, reject) {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("사진을 읽지 못했어요")); };
+      img.src = url;
+    });
+  }
+  function loadBitmap(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file).catch(function () { return loadImageEl(file); });
+    }
+    return loadImageEl(file);
+  }
+  // 사진은 긴 변 1280px · JPEG 0.82로 줄여서 저장한다
+  async function compressImageFile(file) {
+    const bmp = await loadBitmap(file);
+    const ow = bmp.width || bmp.naturalWidth || 1;
+    const oh = bmp.height || bmp.naturalHeight || 1;
+    const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(ow, oh));
+    const w = Math.max(1, Math.round(ow * scale));
+    const h = Math.max(1, Math.round(oh * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(bmp, 0, 0, w, h);
+    if (bmp.close) bmp.close();
+    const blob = await new Promise(function (resolve) {
+      canvas.toBlob(function (b) { resolve(b); }, "image/jpeg", IMAGE_QUALITY);
+    });
+    return { blob: blob || file, width: w, height: h };
+  }
+  function onceEvent(el, name, ms) {
+    return new Promise(function (resolve, reject) {
+      let done = false;
+      let timer = null;
+      function ok() { if (done) return; done = true; cleanup(); resolve(); }
+      function fail() { if (done) return; done = true; cleanup(); reject(new Error("영상을 읽지 못했어요")); }
+      function cleanup() {
+        if (timer) clearTimeout(timer);
+        el.removeEventListener(name, ok);
+        el.removeEventListener("error", fail);
+      }
+      timer = setTimeout(ok, ms || 8000);
+      el.addEventListener(name, ok);
+      el.addEventListener("error", fail);
+    });
+  }
+  function seekVideo(video, time) {
+    return new Promise(function (resolve) {
+      let done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        video.removeEventListener("seeked", finish);
+        // iOS는 seeked 뒤 한 프레임 그려지는 데 시간이 걸린다
+        setTimeout(resolve, 140);
+      }
+      video.addEventListener("seeked", finish);
+      try { video.currentTime = time; } catch (e) { finish(); }
+      setTimeout(finish, 2500);
+    });
+  }
+  async function grabFrame(video, time, maxSide, quality) {
+    const vw = video.videoWidth, vh = video.videoHeight;
+    if (!vw || !vh) return null;
+    await seekVideo(video, time);
+    const scale = Math.min(1, maxSide / Math.max(vw, vh));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(vw * scale));
+    canvas.height = Math.max(1, Math.round(vh * scale));
+    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+    return await new Promise(function (resolve) {
+      canvas.toBlob(function (b) { resolve(b); }, "image/jpeg", quality || 0.72);
+    });
+  }
+  // 동영상을 읽어 길이·대표 장면(포스터)·AI가 볼 장면 4장을 뽑아 둔다
+  async function prepareVideo(file) {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement("video");
+    video.preload = "auto";
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.src = url;
+    try {
+      await onceEvent(video, "loadedmetadata", 8000);
+      // iOS에서 첫 프레임이 준비되도록 조용히 한 번 재생했다 멈춘다
+      try { await video.play(); video.pause(); } catch (e) {}
+      const duration = isFinite(video.duration) ? video.duration : 0;
+      const dur = duration || 1;
+      const poster = await grabFrame(video, Math.min(0.1, dur / 2), 720, 0.72).catch(function () { return null; });
+      const frames = [];
+      const marks = [0.05, 0.35, 0.65, 0.92];
+      for (let i = 0; i < marks.length; i++) {
+        const t = Math.min(Math.max(dur * marks[i], 0.05), Math.max(dur - 0.1, 0.05));
+        const f = await grabFrame(video, t, AI_IMAGE_SIDE, 0.7).catch(function () { return null; });
+        if (f) frames.push(f);
+      }
+      return { duration: duration, poster: poster, frames: frames, width: video.videoWidth, height: video.videoHeight };
+    } finally {
+      URL.revokeObjectURL(url);
+      video.removeAttribute("src");
+    }
+  }
+  function blobToDataURL(blob) {
+    return new Promise(function (resolve, reject) {
+      const reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result || "")); };
+      reader.onerror = function () { reject(reader.error || new Error("파일을 읽지 못했어요")); };
+      reader.readAsDataURL(blob);
+    });
+  }
+  function dataURLToBlob(dataURL) {
+    const parts = String(dataURL).split(",");
+    const mime = (parts[0].match(/data:([^;]+)/) || [])[1] || "application/octet-stream";
+    const bin = atob(parts[1] || "");
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+  // AI에 보낼 사진은 768px JPEG로 줄여 base64로 만든다
+  async function blobToBase64Image(blob, maxSide) {
+    try {
+      const bmp = await loadBitmap(blob);
+      const ow = bmp.width || 1, oh = bmp.height || 1;
+      const scale = Math.min(1, (maxSide || AI_IMAGE_SIDE) / Math.max(ow, oh));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(ow * scale));
+      canvas.height = Math.max(1, Math.round(oh * scale));
+      canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      if (bmp.close) bmp.close();
+      const dataURL = canvas.toDataURL("image/jpeg", 0.75);
+      return dataURL.split(",")[1] || "";
+    } catch (e) {
+      return "";
+    }
+  }
+  function mediaTextOf(post) {
+    const list = (post && post.media) || [];
+    let img = 0, vid = 0;
+    list.forEach(function (m) { if (m.kind === "video") vid++; else img++; });
+    if (img && vid) return "사진 " + img + "장과 영상 " + vid + "개";
+    if (img) return "사진 " + img + "장";
+    if (vid) return "영상 " + vid + "개";
+    return "";
+  }
+  function deletePostMedia(post) {
+    const keys = [];
+    ((post && post.media) || []).forEach(function (m) {
+      if (m.id) keys.push(m.id);
+      if (m.poster) keys.push(m.poster);
+      (m.frames || []).forEach(function (f) { keys.push(f); });
+    });
+    keys.forEach(function (k) {
+      if (mediaURLs[k]) { try { URL.revokeObjectURL(mediaURLs[k]); } catch (e) {} delete mediaURLs[k]; }
+    });
+    return idbDelete(keys);
+  }
+  // 첨부 파일을 IndexedDB에 넣고 글에는 가벼운 정보만 남긴다
+  async function persistMedia(post, items) {
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const id = "m:" + uid();
+      await idbPut(id, it.blob);
+      const meta = {
+        id: id, kind: it.kind, type: it.type || "", name: it.name || "",
+        size: it.size || 0, width: it.width || 0, height: it.height || 0, duration: it.duration || 0
+      };
+      if (!mediaURLs[id] && it.url) mediaURLs[id] = it.url;
+      if (it.poster) {
+        const pid = "p:" + id;
+        await idbPut(pid, it.poster);
+        meta.poster = pid;
+        mediaURLs[pid] = URL.createObjectURL(it.poster);
+      }
+      if (it.frames && it.frames.length) {
+        meta.frames = [];
+        for (let k = 0; k < it.frames.length; k++) {
+          const fid = "f:" + id + ":" + k;
+          await idbPut(fid, it.frames[k]);
+          meta.frames.push(fid);
+        }
+      }
+      post.media.push(meta);
+    }
   }
 
   /* ══════════════════════════════════════════════
@@ -644,8 +984,70 @@
     { name: "꿀팁 수집가", emoji: "💡", voice: "tip" },
     { name: "10년차 과장님", emoji: "📊", voice: "tip" },
     { name: "가계부 5년차", emoji: "🧮", voice: "tip" },
-    { name: "수면 연구원", emoji: "😴", voice: "tip" }
+    { name: "수면 연구원", emoji: "😴", voice: "tip" },
+    { name: "공감러 진심", emoji: "🫂", voice: "warm" },
+    { name: "나도 그랬어 담당", emoji: "🙋", voice: "warm" },
+    { name: "같이 울어주는 사람", emoji: "🌧️", voice: "warm" },
+    { name: "아재개그 연구소", emoji: "😆", voice: "fun" },
+    { name: "비유의 달인", emoji: "🎭", voice: "fun" },
+    { name: "웃음 참는 중", emoji: "🤭", voice: "fun" },
+    { name: "드립 배달부", emoji: "🛵", voice: "fun" },
+    { name: "섭섭한데 웃긴 사람", emoji: "🙃", voice: "fun" },
+    { name: "팩트로 웃기는 사람", emoji: "🎬", voice: "fun" },
+    { name: "새벽 루틴러", emoji: "🌅", voice: "growth" },
+    { name: "자기계발 5년차", emoji: "📈", voice: "growth" },
+    { name: "습관 기록장", emoji: "📓", voice: "growth" },
+    { name: "작심삼일 극복자", emoji: "🔥", voice: "growth" },
+    { name: "미라클모닝 재도전", emoji: "⏰", voice: "growth" },
+    { name: "갓생 반쯤 온 사람", emoji: "🌱", voice: "growth" },
+    { name: "하루 한 줄 쓰는 사람", emoji: "✍️", voice: "growth" },
+    { name: "러닝 1년차", emoji: "🏃", voice: "growth" }
   ];
+
+  /* 보이스 → 배지(댓글 유형), 유형별로 쓸 수 있는 보이스 */
+  const KIND_OF_VOICE = {
+    dry: "공감", warm: "공감", calm: "공감",
+    fun: "유머", growth: "자기계발",
+    praise: "칭찬", tip: "꿀팁", lens: "관점"
+  };
+  const VOICES_OF_KIND = {
+    "공감": ["warm", "calm", "dry"],
+    "유머": ["fun"],
+    "자기계발": ["growth"],
+    "칭찬": ["praise"],
+    "꿀팁": ["tip"],
+    "관점": ["lens"]
+  };
+  const ALL_KINDS = ["공감", "유머", "자기계발", "칭찬", "꿀팁", "관점"];
+  // 이 보이스들은 유형이 또렷해서 글 주제에 맞는 문장을 먼저 찾는다
+  const ADVICE_VOICES = { tip: 1, lens: 1, praise: 1, fun: 1, growth: 1 };
+
+  // 한 글에 여섯 유형이 고루 섞이도록 댓글 수에 맞춰 개수를 미리 짜 둔다
+  function quotaPlan(count) {
+    const q = { "공감": 0, "유머": 0, "자기계발": 0, "칭찬": 0, "꿀팁": 0, "관점": 0 };
+    const core = ["공감", "유머", "자기계발"];
+    const rest = ["칭찬", "꿀팁", "관점"];
+    const base = core.slice(0, Math.max(0, Math.min(count, core.length)));
+    const restNeed = Math.max(0, Math.min(rest.length, count - base.length));
+    shuffle(rest).slice(0, restNeed).forEach(function (k) { base.push(k); });
+    base.forEach(function (k) { q[k] = 1; });
+    let left = count - base.length;
+    let i = 0;
+    // 남는 자리는 한 유형이 3개를 넘지 않게 돌아가며
+    while (left > 0 && i < 80) {
+      const k = ALL_KINDS[i % ALL_KINDS.length];
+      if (q[k] > 0 && q[k] < 3) { q[k]++; left--; }
+      i++;
+    }
+    return q;
+  }
+  function planKinds(count) {
+    const q = quotaPlan(count);
+    const bag = [];
+    ALL_KINDS.forEach(function (k) { for (let i = 0; i < q[k]; i++) bag.push(k); });
+    while (bag.length < count) bag.push(pick(["공감", "유머", "자기계발"]));
+    return shuffle(bag.slice(0, count));
+  }
 
   const TOPICS = [
     { key: "work", noun: "회사 일", words: ["회사", "야근", "상사", "팀장", "과장", "부장", "회의", "출근", "업무", "직장", "동료", "사수", "프로젝트", "보고서", "월급", "사무실", "결재", "인수인계", "당직"] },
@@ -765,7 +1167,7 @@
       ["warm", "health", "아프면 제일 먼저 '괜찮다'고 말하는 사람들이 병을 키워요. 오늘은 환자답게 좀 누워 계세요."],
       ["warm", "alone", "혼자인 시간이 힘들 땐 누군가와 연결됐다는 감각이 필요해요. 오늘 저녁에 좋아하는 사람한테 짧게 안부라도 보내 보세요."],
       ["fun", "love", "연애 이거 진짜 확률 게임이라서요 ㅋㅋ 근데 님은 상대를 아끼는 사람이라는 게 글로 보여서 좀 부럽습니다."],
-      ["fun", "happy", "합격? 축하합니다 이거! ㅋㅋ 오늘은 님한테 다들 한 잔 해야 됨."],
+      ["fun", "happy", "이런 날은 축하해야지 ㅋㅋ 오늘은 님한테 다들 한 잔 해야 됨."],
       ["calm", "worry", "그 선택을 님이 오래 고민했다는 게 글에서 느껴져요. 그럼 이미 충분히 신중한 사람이에요."],
       ["calm", "health", "몸이 보내는 신호는 무시하지 않는 게 좋아요. 작은 증상일 때 가는 게 제일 편해요."],
 
@@ -791,7 +1193,7 @@
 
       ["lens", "work", "회사에서의 나는 역할이고, 퇴근한 뒤의 내가 본체임. 오늘 평가받은 건 역할이지 사람이 아님."],
       ["lens", 0, "그 사람의 말은 그 사람의 조급함이지 님에 대한 평가가 아님. 대부분 자기 사정에서 나온 말임."],
-      ["lens", 0, "지금 이 일이 10년 뒤에도 중요할까 생각해 보면, 대부분의 오늘은 생각보다 작은 하루임."],
+      ["lens", "neg", "지금 이 일이 10년 뒤에도 중요할까 생각해 보면, 대부분의 오늘은 생각보다 작은 하루임."],
       ["lens", "worry", "선택이 어려운 건 못 골라서가 아니라 둘 다 아까워서일 수 있음. 그럼 덜 아픈 쪽을 고르면 됨."],
       ["lens", "tired", "쉬고 싶은 마음은 게으름이 아니라 몸이 보내는 계산임. 오늘은 그 계산을 믿어도 됨."],
       ["lens", "love", "상대의 답장 속도는 님의 가치와 무관함. 사람마다 속도가 다를 뿐임."],
@@ -811,7 +1213,45 @@
       ["praise", "worry", "고민을 이렇게 구체적으로 적는 사람은 진짜 해결할 사람임. 대충 사는 사람은 이렇게 못 씀."],
       ["praise", "health", "아픈데도 하루 챙긴 것만으로 충분히 잘한 거임. 스스로 좀 칭찬해 주셈."],
       ["praise", 0, "님 글 읽으면 사람이 참 성실하다는 느낌이 듦. 이런 사람이 결국 이김."],
-      ["praise", 0, "말투에서 이미 배려가 느껴짐. 그런 사람이 오래 감."]
+      ["praise", 0, "말투에서 이미 배려가 느껴짐. 그런 사람이 오래 감."],
+
+      ["growth", "work", "야근한 날일수록 '오늘 견딘 것 한 줄'만 적어 두셈. 한 달만 모아도 내가 어디서 지치는지 보임."],
+      ["growth", "work", "회의가 잡힌 날엔 퇴근 후 10분 산책 하나만 지켜 보셈. 일이 아니라 내 시간을 지키는 연습임."],
+      ["growth", "tired", "지금은 큰 목표 말고 '11시 전에 눕기' 하나만 잡으셈. 작게 이기는 감각이 먼저임."],
+      ["growth", "worry", "걱정이 돌면 종이에 다 쏟고 '내일 할 수 있는 것 하나'만 남기셈. 나머지는 접어 둬도 됨."],
+      ["growth", "diet", "3주 버틴 기록이면 이미 습관 초입임. 체중계 대신 '오늘 지킨 것 한 줄'을 적어 보셈."],
+      ["growth", "money", "이번 주 고정 지출 세 개만 적어 보셈. 파악하는 것만으로 다음 달 선택이 달라짐."],
+      ["growth", "study", "매일 20분 한 페이지로 묶어 두셈. 의지보다 시간표가 오래 감."],
+      ["growth", "love", "불안한 마음 그대로 적어 두셈. 며칠만 모아도 내가 언제 흔들리는지 패턴이 보임."],
+      ["growth", "health", "아픈 날은 회복도 일정에 넣으셈. 쉬는 시간을 정해 두면 마음이 덜 조급해짐."],
+      ["growth", "alone", "혼자인 날엔 '오늘 나를 위해 한 것' 하나씩 적어 보셈. 그게 쌓이면 외로울 자리가 줄어듦."],
+      ["growth", "happy", "좋은 일은 그날 한 줄만 남겨 두셈. 힘든 날 꺼내 보면 그게 제일 큰 근거가 됨."],
+      ["growth", "neg", "이렇게 글로 꺼낸 것만으로 이미 반은 정리됐음. 내일 아침 할 일 하나만 붙여 보셈."],
+
+      ["fun", 0, "회의라는 이름의 시간 여행: 들어갈 땐 3시, 나올 땐 6시 ㅋㅋ 오늘도 수고했음."],
+      ["fun", "tired", "몸에서 오는 알림: '배터리 3%'. 충전은 집에서 하시고 지금은 그냥 버티셈 ㅋㅋ"],
+      ["fun", "worry", "머리로 걱정 300번 하는 것보다 손으로 한 번 정리하는 게 남음. 걱정은 무한 리필이라서요 ㅋㅋ"],
+      ["fun", "diet", "다이어트는 마라톤이라는데 내 체중계는 왜 단거리 선수처럼 튀는지 모르겠음 ㅋㅋ"],
+      ["fun", "work", "월급은 25일에 오고 고생은 매일 오는데 이거 순서가 좀 잘못된 거 아님? ㅋㅋ 오늘 버틴 님 인정."],
+      ["fun", 0, "{title} — 이 제목만 봐도 오늘 하루가 만화 한 편임 ㅋㅋ 끝까지 살아 돌아온 님 대단함."],
+      ["fun", 0, "{title} 이거 영화 제목 같음. 장르는 '휴먼 코미디'고 주인공은 님임 ㅋㅋ"],
+      ["dry", 0, "{title} — 이 제목만 봐도 오늘 얼마나 지쳤는지 보임. 별거 아닌 게 아니라 그냥 다 쌓인 거임."],
+
+      ["lens", "happy", "좋은 일이 생겼을 때 '다음엔 더 큰 거로' 하면 지금이 안 남음. 오늘 거 하나만 제대로 누리셈."],
+      ["lens", "p", "이런 날은 그냥 지나가기 쉬움. 님이 말로 남겨 둔 것만으로 이미 남긴 거임."],
+      ["tip", "happy", "좋은 일은 사진 한 장 남겨 두셈. 나중에 앨범에서 우연히 보이면 그날 기분이 다시 옴."],
+      ["tip", "p", "기분이 좋을 때 하고 싶던 일을 메모해 두셈. 다음에 여유 생기면 그게 제일 먼저 하고 싶어짐."],
+      ["praise", "happy", "기쁜 일을 이렇게 담담하게 말하는 것도 성숙한 거임. 오늘 님 멋짐."],
+      ["growth", "happy", "기분 좋은 날엔 그 기분을 정리해 두셈. 오늘 잘된 것 세 개만 적으면 다음 선택에도 도움이 됨."],
+
+      ["fun", "media", "{media}까지 올리면 이건 기록이 아니라 전시회임 ㅋㅋ 오늘 하루 잘 남겼다."],
+      ["fun", "media", "사진 찍어 올리는 사람이 결국 하루를 두 번 사는 거임 ㅋㅋ {media} 잘 봤음."],
+      ["warm", "media", "{media} 보니 오늘 하루가 그냥 지나가지 않았겠다는 게 느껴져요. 남겨 두길 잘했어요 🤍"],
+      ["dry", "media", "{media} 있는 글은 읽는 맛이 다름. 그날을 확인하고 싶었다는 거니까."],
+      ["growth", "media", "{media} 남긴 김에 한 줄만 더 적어 두셈. 사진은 장면, 한 줄은 그때 마음임."],
+      ["praise", "media", "{media}까지 챙겨 남기는 사람은 하루를 대충 안 보내는 사람임."],
+      ["tip", "media", "{media}는 이 브라우저에만 저장돼요. 기기를 바꾸기 전에 설정에서 백업해 두세요."],
+      ["lens", "media", "사진은 그날의 결론이 아니라 시작임. 나중에 보면 다른 게 보임."]
     ],
 
     thread: [
@@ -856,7 +1296,7 @@
       ["dry", "work", "일은 결국 수단이에요. 님의 삶이 목적이고요. 순서만 잊지 마세요 💼"],
       ["dry", "money", "돈 문제는 감정이 아니라 숫자로 보면 조금 덜 무서워져요. 하나씩 적어 보세요 📝"],
 
-      ["warm", "happy", "합격 소식 정말 축하드려요! 노력한 시간이 빛을 발하는 순간이네요 ✨"],
+      ["warm", "happy", "좋은 소식 정말 축하드려요! 노력한 시간이 빛을 발하는 순간이네요 ✨"],
       ["warm", "health", "아프다는 말을 그냥 넘기지 마세요. 오늘은 푹 쉬는 게 제일 중요한 일이에요 🍵"],
       ["warm", "alone", "마음이 다 정리되지 않아도 괜찮아요. 그 마음을 안고도 충분히 잘 살 수 있어요 🤍"],
       ["fun", "diet", "다이어트 3주에 안 빠지면 그건 몸이 님을 아끼고 있는 거예요 ㅋㅋ 조금만 더 기다려 봐요 💪"],
@@ -901,7 +1341,40 @@
       ["praise", "worry", "고민을 이렇게 구체적으로 적을 수 있는 사람은 해결도 잘해요. 대충 사는 사람은 이렇게 못 써요 ✍️"],
       ["praise", "health", "아픈 와중에도 하루를 챙기셨네요. 그거 진짜 대단한 거예요 🍵"],
       ["praise", 0, "님 글엔 사람을 대하는 진심이 느껴져요. 그게 제일 큰 장점이에요 🌼"],
-      ["praise", 0, "이런 마음을 가지고 사는 사람이 결국 좋은 사람을 만나요. 저는 믿어요 💫"]
+      ["praise", 0, "이런 마음을 가지고 사는 사람이 결국 좋은 사람을 만나요. 저는 믿어요 💫"],
+
+      ["growth", "work", "이런 날일수록 퇴근 후 10분만 나에게 주는 시간을 가져 보세요. 그 10분이 다음 날을 버티게 해요 🌿"],
+      ["growth", "tired", "오늘은 큰 계획 말고 하나만 정해 보세요. 11시 전에 눕기. 작은 성공이 회복을 만들어요 🌙"],
+      ["growth", "worry", "머릿속을 종이에 다 쏟아 보고 '내가 할 수 있는 것' 하나에 동그라미를 쳐 보세요 ✍️ 나머지는 내려놓아도 괜찮아요."],
+      ["growth", "diet", "3주를 지켜 오셨다면 이미 습관이 자리 잡는 중이에요. 숫자 대신 오늘 지킨 것을 한 줄 적어 보세요 🌱"],
+      ["growth", "money", "이번 주 고정 지출 세 가지만 적어 보세요. 파악만 해도 마음이 한결 가벼워집니다 🧾"],
+      ["growth", "study", "매일 20분, 한 페이지라도 꾸준히가 오래 갑니다. 오늘 분량부터 작게 정해 두세요 📖"],
+      ["growth", "love", "불안한 마음은 기록으로 남겨 보세요. 며칠만 모아도 내가 언제 흔들리는지 보여요 💭"],
+      ["growth", "health", "오늘은 회복도 일정으로 잡아 주세요. 쉬는 시간을 정해 두면 마음이 덜 조급해져요 🍵"],
+      ["growth", "happy", "좋은 일은 그날 한 줄 적어 두세요. 쌓이면 힘든 날 꺼내 볼 수 있는 힘이 됩니다 📔"],
+      ["growth", "alone", "혼자인 시간에 '오늘 나를 위해 한 것' 하나씩 적어 보세요. 그게 나를 채우는 기록이 돼요 🕯️"],
+      ["growth", "neg", "이렇게 글로 꺼내 놓은 것만으로 이미 반은 정리됐어요. 내일 아침 할 일 하나만 붙여 보세요 ☀️"],
+
+      ["fun", "tired", "피곤할 때는 원래 '예약을 취소하는 용기'가 필요해요 ㅋㅋ 오늘 저녁 약속은 다음으로 미루고 푸시어요 🛋️"],
+      ["fun", "worry", "걱정이 많다는 건 준비성이 많다는 뜻이래요. 근데 오늘은 그 준비성 좀 내려놓고 쉬어요 ㅋㅋ 🛋️"],
+      ["fun", "work", "일이 산더미인데 님이 산을 옮기고 있는 중이에요 ㅋㅋ 오늘은 그거 인정받아야 함 🏔️"],
+      ["fun", "happy", "좋은 일은 자랑해야 다음 것도 온대요 ㅋㅋ 저는 지금 님 글에 박수 치는 중이에요 👏✨"],
+      ["fun", 0, "{title}… 제목부터 이미 한 편의 이야기네요 😆 오늘 하루 잘 버티셨어요."],
+      ["warm", 0, "{title}… 제목만 봐도 오늘 마음이 어떠셨을지 느껴져요. 그 하루를 혼자 다 견디셨네요 🤍"],
+
+      ["lens", "happy", "좋은 일은 크게 기뻐해도 탈 없어요. 오늘 기분을 온전히 누리는 게 제일 남는 일이에요 ✨"],
+      ["lens", "p", "이런 순간이 있어서 나머지 평범한 날들도 버텨지는 거예요. 오늘 걸 잘 챙기셨어요 🌼"],
+      ["tip", "happy", "오늘 기분을 좋아하는 노래 하나에 담아 두세요. 나중에 그 노래를 들으면 이 날이 떠올라요 🎵"],
+      ["tip", "p", "좋은 일은 가까운 사람에게 한 번 말해 보세요. 말하는 순간 기억이 더 오래갑니다 💌"],
+      ["praise", "p", "좋은 날을 스스로 알아차리는 사람이 결국 좋은 날을 많이 만나요 🌷"],
+      ["growth", "p", "잘된 일을 적어 두는 습관은 자신감의 재료가 돼요. 오늘 하나만 적어 보세요 📝"],
+
+      ["fun", "media", "{media} 올린 것만 봐도 오늘 하루가 꽤 꽉 찼네요 ㅋㅋ 저도 구경 잘했어요 📸"],
+      ["warm", "media", "{media}에 담긴 그 순간을 남기고 싶었다는 게 참 좋아요. 마음이 움직인 날이네요 🤍"],
+      ["growth", "media", "사진·영상은 나중에 님을 지켜 주는 기록이 돼요. 오늘처럼 한 장씩 쌓아 보세요 📔"],
+      ["praise", "media", "{media}까지 정리해서 남기는 분이라니, 하루를 진짜로 사는 사람이에요 🌟"],
+      ["tip", "media", "{media}는 이 브라우저 저장소에 담겨요. 폰을 바꾸기 전에 설정에서 백업해 두세요 💾"],
+      ["lens", "media", "그날의 공기는 사진에 다 안 담겨요. 그래도 이 한 장이 나중에 그날을 열어 줍니다 ✨"]
     ],
 
     dc: [
@@ -946,7 +1419,7 @@
       ["calm", "neg", "그 마음 오래 안고 있지 마셈. 무겁다."],
       ["calm", 0, "천천히 가도 됨. 어차피 다 각자 속도로 가는 거임."],
 
-      ["fun", "happy", "합격? ㅋㅋㅋ 축하한다 진짜!!! 오늘은 님 인생 최고의 하루임 인정"],
+      ["fun", "happy", "이런 소식이면 축하해야지 ㅋㅋㅋ 진짜 잘됐다. 오늘 님 인생 최고의 하루임 인정"],
       ["fun", "love", "연애는 원래 이러다가 갑자기 되는 거임 ㅋㅋ 너무 애쓰지 마셈"],
       ["fun", "diet", "다이어트 안 빠지면 그건 근육이 늘어서임. 진심. (아닐 수도 있음 ㅋㅋ)"],
       ["dry", "money", "돈은 안 모이는데 나이는 모임. 이게 인생임 ㅋㅋ 그래도 오늘 버틴 님 칭찬함."],
@@ -967,13 +1440,13 @@
       ["tip", "health", "병원 갈 때 증상 시작일이랑 먹은 약 메모해 가면 진료 빨라짐. 이거 진짜임."],
       ["tip", "diet", "밥 먹을 때 단백질 먼저 먹어봐. 계란·두부면 충분함. 폭식 줄어듦."],
       ["tip", "study", "25분 하고 5분 쉬기. 이게 오래 앉아 있는 것보다 남음 ㅇㅇ"],
-      ["tip", 0, "고민 크면 '내가 바꿀 수 있는 것 / 없는 것' 두 칸으로 나눠 적어봐. 머리 좀 비워짐."],
+      ["tip", "neg", "고민 크면 '내가 바꿀 수 있는 것 / 없는 것' 두 칸으로 나눠 적어봐. 머리 좀 비워짐."],
       ["tip", "alone", "혼자 있는 저녁엔 아무한테나 짧게 안부 하나 보내봐. 연결감 빨리 돌아옴."],
       ["tip", "love", "불안하면 추측만 하지 말고 '나 이렇게 느꼈어' 한 줄로 물어봐. 그게 빨라."],
 
       ["lens", "work", "회사에서의 님은 역할임. 퇴근한 님이 본체고 ㅇㅇ"],
       ["lens", 0, "그 사람 말은 그 사람 사정에서 나온 거임. 님 평가 아님."],
-      ["lens", 0, "이게 10년 뒤에도 중요할까? 생각보다 대부분 아닐 거임 ㅋㅋ"],
+      ["lens", "neg", "이게 10년 뒤에도 중요할까? 생각보다 대부분 아닐 거임 ㅋㅋ"],
       ["lens", "love", "답장 느린 건 님 가치랑 무관함. 사람마다 속도가 다를 뿐임."],
       ["lens", "worry", "못 골라서 어려운 게 아니라 둘 다 아까워서 그런 거임. 덜 아픈 쪽 고르셈."],
       ["lens", "tired", "쉬고 싶은 건 게으름이 아니라 몸이 계산한 거임. 오늘은 그거 믿어."],
@@ -991,12 +1464,43 @@
       ["praise", "worry", "고민 이렇게 구체적으로 쓰는 사람이 결국 해결함. ㅇㅇ"],
       ["praise", "health", "아픈데 하루 챙긴 거 칭찬함. 이제 좀 쉬어."],
       ["praise", 0, "님 글 읽으면 사람 되게 성실해 보임. 칭찬함."],
-      ["praise", 0, "이런 사람이 결국 이기는 거임. ㅇㅇ"]
+      ["praise", 0, "이런 사람이 결국 이기는 거임. ㅇㅇ"],
+
+      ["growth", "work", "야근한 날엔 '오늘 견딘 것' 한 줄만 메모해봐. 한 달 뒤에 읽으면 좀 웃기고 좀 뿌듯함 ㅋㅋ"],
+      ["growth", "tired", "지금은 큰 목표 말고 '11시 전에 눕기' 하나만. 이기는 감각부터 붙이는 거임 ㅇㅇ"],
+      ["growth", "worry", "생각 뱅뱅 돌면 종이에 다 쏟고 '내일 할 수 있는 거 하나'만 남겨. 나머지는 구겨서 버려도 됨 ㅋㅋ"],
+      ["growth", "diet", "3주 버팀? 그거 이미 습관임. 체중계 말고 '오늘 지킨 거' 한 줄 적어봐. 그게 오래 감."],
+      ["growth", "money", "이번 주 고정지출 세 개만 적어봐. 그것만 해도 다음 달에 안 새는 데가 보임 ㅇㅇ"],
+      ["growth", "study", "공부는 하루 20분 한 페이지로 묶어. 의지 말고 시스템으로 가는 거임 ㅋㅋ"],
+      ["growth", "love", "불안하면 그 마음 그대로 적어봐. 며칠 모으면 패턴이 보임. 그게 제일 쓸모 있음."],
+      ["growth", "health", "아픈 날은 회복도 스케줄임. 오늘은 쉬는 걸 목표로 잡아 ㅇㅇ"],
+      ["growth", "alone", "혼자 있는 날엔 '오늘 나를 위해 한 거' 하나씩 적어봐. 생각보다 모임 ㅋㅋ"],
+      ["growth", "neg", "이 글 쓴 것만으로 이미 정리 시작한 거임. 내일 아침 할 일 하나만 옆에 붙여봐 ㅇㅇ"],
+
+      ["fun", "work", "회의 3시간 = 결정 3분 + 잡담 2시간 57분. 이 공식 아직도 유효함 ㅋㅋ"],
+      ["fun", "tired", "님 지금 상태 딱 '와이파이 한 칸'임. 연결은 되는데 뭘 하긴 어려움 ㅋㅋ"],
+      ["fun", "diet", "치킨 참은 님이 오늘의 승자임. 상대가 하도 형편없어서 이겨도 기분 좋음 ㅋㅋ"],
+      ["fun", "worry", "고민 상담은 여기서 하고 결론은 내일 내리는 거임. 오늘은 머리 끄고 ㅇㅇ"],
+      ["fun", 0, "{title} ㅋㅋㅋ 제목이 이미 드립임. 이 정도면 오늘 하루 만화로 그려도 됨 ㅇㅇ"],
+      ["warm", 0, "{title} 이거 읽는데 마음이 좀 짠해짐. 제목부터 고생한 티가 남 ㅋㅋ"],
+
+      ["lens", "happy", "좋은 일은 그냥 좋다고 해도 됨. 괜히 겸손한 척하면 기분만 깎임 ㅋㅋ"],
+      ["lens", "p", "오늘 같은 날은 기록해 둬. 나중에 님이 제일 먼저 볼 사람이 님임 ㅇㅇ"],
+      ["tip", "happy", "이런 날은 사진첩에 '좋은 날' 폴더 하나 만들고 넣어둬. 나중에 보면 쓸모 있음 ㅇㅇ"],
+      ["tip", "p", "좋은 일은 친구한테 자랑해봐. 자랑하면 두 번 즐기는 거임 ㅋㅋ"],
+      ["praise", "happy", "좋은 일 생기면 알려주는 거 좋음 ㅋㅋ 나도 기분 좋아짐. 축하함."],
+      ["growth", "happy", "이런 날 한 줄 적어두면 나중에 '나 잘하고 있었네' 하는 증거가 됨 ㅇㅇ"],
+
+      ["fun", "media", "{media} 실화냐 ㅋㅋ 오늘 하루를 이렇게 남기면 나중에 볼 때 좀 웃김 ㅇㅇ"],
+      ["warm", "media", "{media} 보니까 오늘 뭐라도 남긴 느낌이라 좋네요 ㅋㅋ 저도 한 장 찍어야겠음"],
+      ["growth", "media", "{media} 쌓이는 게 진짜 자산임. 한 달 뒤에 보면 님이 뭘 좋아했는지 보임 ㅇㅇ"],
+      ["praise", "media", "사진·영상까지 남기는 사람 치고 대충 사는 사람 없음. 인정 ㅋㅋ"],
+      ["lens", "media", "사진 한 장이 그날을 다 설명하진 않음. 근데 그 한 장이 나중에 문을 열어 줌 ㅇㅇ"],
     ]
   };
 
   // 기쁜 글에 위로 위주의 문장이 섞이지 않도록 걸러 내는 단서
-  const COMFORT_HINTS = ["힘들", "잘못", "울", "아프", "지나갔", "고생", "버텼", "해석부터", "미루는", "조언보다", "감정은 판단", "숨기면", "포기", "실패", "불안", "걱정", "무겁", "쓸쓸", "외로", "아직", "잘 안", "평가", "수고"];
+  const COMFORT_HINTS = ["힘들", "잘못", "울", "아프", "지나갔", "고생", "버텼", "해석부터", "미루는", "조언보다", "감정은 판단", "숨기면", "포기", "실패", "불안", "걱정", "무겁", "쓸쓸", "외로", "아직", "잘 안", "평가", "수고", "아무 데도", "못 쓸", "혼자 있지", "힘든", "견디"];
   function isComfortLine(text) {
     for (let i = 0; i < COMFORT_HINTS.length; i++) {
       if (text.indexOf(COMFORT_HINTS[i]) !== -1) return true;
@@ -1021,43 +1525,45 @@
     (post.comments || []).forEach(function (c) { usedNames[c.name] = true; });
 
     const chars = shuffle(CHARS).filter(function (c) { return !usedNames[c.name]; });
-    const tipNeed = count >= 7 ? 2 : 1;
-    const lensNeed = count >= 7 ? 2 : 1;
-    const praiseNeed = count >= 7 ? 2 : 1;
+    // 한 글에 여섯 유형이 고루 섞이도록 유형을 먼저 배정하고, 유형에 맞는 캐릭터를 붙인다
+    const wanted = planKinds(count);
     const picked = [];
-    function takeVoice(voice, n) {
-      for (let i = 0; i < chars.length && n > 0; i++) {
-        if (chars[i].voice === voice && picked.indexOf(chars[i]) === -1) {
-          picked.push(chars[i]);
-          n--;
+    const usedChar = {};
+    function takeCharFor(kind) {
+      const voices = VOICES_OF_KIND[kind] || VOICES_OF_KIND["공감"];
+      for (let v = 0; v < voices.length; v++) {
+        for (let i = 0; i < chars.length; i++) {
+          const c = chars[i];
+          if (usedChar[c.name] || c.voice !== voices[v]) continue;
+          usedChar[c.name] = true;
+          picked.push(c);
+          return true;
         }
       }
+      return false;
     }
-    takeVoice("tip", tipNeed);
-    takeVoice("lens", lensNeed);
-    takeVoice("praise", praiseNeed);
-    // 나머지 자리는 먼저 공감 계열로 채운다 — 한 글에 네 유형이 다 보이도록
-    const isSpecial = function (v) { return v === "tip" || v === "lens" || v === "praise"; };
-    const regularFirst = chars.filter(function (c) { return !isSpecial(c.voice); })
-      .concat(chars.filter(function (c) { return isSpecial(c.voice); }));
-    for (let i = 0; i < regularFirst.length && picked.length < count; i++) {
-      if (picked.indexOf(regularFirst[i]) === -1) picked.push(regularFirst[i]);
-    }
-    // 캐릭터가 모자라면 이름만 새로 붙여 채운다
-    while (picked.length < count) {
-      const c = pick(CHARS);
-      picked.push({ name: c.name + " " + (picked.length + 1), emoji: c.emoji, voice: c.voice });
-    }
+    wanted.forEach(function (kind) {
+      if (takeCharFor(kind)) return;
+      // 그 유형 캐릭터가 이미 다 나왔으면 이름만 새로 붙여 채운다
+      const base = pick(CHARS);
+      let name = base.name;
+      let n = 2;
+      while (usedChar[name]) { name = base.name + " " + n; n++; }
+      usedChar[name] = true;
+      picked.push({ name: name, emoji: base.emoji, voice: (VOICES_OF_KIND[kind] || ["warm"])[0] });
+    });
     const chosen = shuffle(picked);
-    function kindOf(voice) {
-      if (voice === "tip") return "꿀팁";
-      if (voice === "lens") return "관점";
-      if (voice === "praise") return "칭찬";
-      return "공감";
-    }
+    function kindOf(voice) { return KIND_OF_VOICE[voice] || "공감"; }
 
+    const mediaText = mediaTextOf(post);
+    const titleRaw = String(post.title || "").trim();
+    const titleRef = titleRaw
+      ? "‘" + (titleRaw.length > 22 ? titleRaw.slice(0, 21).trim() + "…" : titleRaw) + "’"
+      : "";
     const usedLines = {};
-    function lineText(l) { return l[2].replace(/\{noun\}/g, topic.noun); }
+    function lineText(l) {
+      return l[2].replace(/\{noun\}/g, topic.noun).replace(/\{title\}/g, titleRef).replace(/\{media\}/g, mediaText);
+    }
     // 이미 달린 댓글과 같은 문장은 다시 쓰지 않는다
     const existingTexts = {};
     (post.comments || []).forEach(function (c) { existingTexts[c.text] = true; });
@@ -1065,6 +1571,7 @@
       LINES[s].forEach(function (l) { if (existingTexts[lineText(l)]) usedLines[lineText(l)] = true; });
     });
     function matchesTopic(l) {
+      if (l[1] === "media") return !!mediaText;
       if (l[1] === 0 || l[1] === "neg") return false;
       // 기쁜 글에는 축하 쪽 갈래만 붙인다 ("혼자" 같은 곁가지 단어로 위로가 붙지 않게)
       if (mood === "pos") return l[1] === "p" || l[1] === "happy";
@@ -1110,10 +1617,13 @@
     }
     (post.comments || []).forEach(function (c) { if (c.text) rememberGrams(c.text); });
     // 그 말투 안에서 먼저 찾고, 없으면 같은 말투의 다른 보이스로 넓힌다
-    function take(style, voice, wantTopic, relax) {
+    function take(style, voice, wantTopic, relax, tag) {
       const pool = LINES[style] || LINES.blind;
       const cands = pool.filter(function (l) {
         if (voice && l[0] !== voice) return false;
+        if (!titleRef && l[2].indexOf("{title}") !== -1) return false;
+        if (tag === "title" && l[2].indexOf("{title}") === -1) return false;
+        if (tag === "media" && l[1] !== "media") return false;
         if (usedLines[lineText(l)]) return false;
         if (l[1] === "neg" && mood === "pos") return false;
         if (mood === "pos" && l[1] === 0 && isComfortLine(l[2])) return false;
@@ -1122,9 +1632,9 @@
       });
       return cands.length ? { line: pick(cands), style: style } : null;
     }
-    function takeAnyStyle(styles, voice, wantTopic, relax) {
+    function takeAnyStyle(styles, voice, wantTopic, relax, tag) {
       for (let i = 0; i < styles.length; i++) {
-        const got = take(styles[i], voice, wantTopic, relax);
+        const got = take(styles[i], voice, wantTopic, relax, tag);
         if (got) return got;
       }
       return null;
@@ -1134,17 +1644,31 @@
       ? Math.min(count, Math.max(3, Math.round(count * 0.7)))
       : Math.min(count, Math.max(2, Math.round(count * 0.4)));
     const plan = stylePlan(chosen.length);
+    let mediaUsed = false;
 
     return chosen.map(function (c, i) {
       const style = plan[i];
       const rest = STYLE_KEYS.filter(function (s) { return s !== style; });
+      const kindNow = kindOf(c.voice);
+      // 가끔은 제목의 실제 문구를 그대로 짚은 문장을 쓴다 (글 밀착)
+      const titleChance = kindNow === "유머" ? 0.45 : kindNow === "공감" ? 0.3 : 0;
       let got = null;
-      if (c.voice === "tip" || c.voice === "lens" || c.voice === "praise") {
+      // 사진·영상이 붙었으면 한 댓글은 그 장면을 짚어 준다
+      if (mediaText && !mediaUsed && (kindNow === "유머" || kindNow === "자기계발" || kindNow === "공감")) {
+        got = take(style, c.voice, false, false, "media") ||
+          takeAnyStyle(rest, c.voice, false, false, "media");
+        if (got) mediaUsed = true;
+      }
+      if (!got && titleRef && Math.random() < titleChance) {
+        got = take(style, c.voice, false, false, "title") ||
+          takeAnyStyle(rest, c.voice, false, false, "title");
+      }
+      if (!got && ADVICE_VOICES[c.voice]) {
         got = take(style, c.voice, true) || take(style, c.voice, false) ||
           takeAnyStyle(rest, c.voice, false) ||
           take(style, c.voice, false, true) || takeAnyStyle(rest, c.voice, false, true) ||
           takeAnyStyle(rest.concat([style]), null, false);
-      } else {
+      } else if (!got) {
         got = (i < nTopic ? take(style, c.voice, true) : null) ||
           take(style, c.voice, false) ||
           takeAnyStyle(rest, c.voice, false) ||
@@ -1155,7 +1679,10 @@
       if (!got) {
         const left = [];
         STYLE_KEYS.forEach(function (s) {
-          LINES[s].forEach(function (l) { if (!usedLines[lineText(l)]) left.push({ line: l, style: s }); });
+          LINES[s].forEach(function (l) {
+            if (!titleRef && l[2].indexOf("{title}") !== -1) return;
+            if (!usedLines[lineText(l)]) left.push({ line: l, style: s });
+          });
         });
         if (!left.length) return null;
         got = pick(left);
@@ -1168,7 +1695,7 @@
         text: lineText(got.line),
         role: c.voice,
         style: got.style,
-        kind: kindOf(c.voice)
+        kind: kindOf(got.line[0])
       };
     }).filter(function (x) { return !!x; });
   }
@@ -1186,7 +1713,7 @@
           properties: {
             name: { type: "string" },
             emoji: { type: "string" },
-            kind: { type: "string", enum: ["공감", "칭찬", "꿀팁", "관점"] },
+            kind: { type: "string", enum: ["공감", "유머", "자기계발", "칭찬", "꿀팁", "관점"] },
             text: { type: "string" }
           },
           required: ["name", "emoji", "kind", "text"]
@@ -1214,7 +1741,7 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          contents: [{ role: "user", parts: [{ text: prompt }].concat(opts.parts || []) }],
           generationConfig: generationConfig
         })
       });
@@ -1255,7 +1782,8 @@
         return await geminiCall(prompt, model, apiKey, {
           temperature: opts.temperature,
           maxOutputTokens: opts.maxOutputTokens,
-          json: false
+          json: false,
+          parts: opts.parts
         });
       }
       throw e;
@@ -1350,6 +1878,18 @@
 
   function buildPrompt(post, count, avoidNames, ctx) {
     ctx = ctx || {};
+    const mediaList = post.media || [];
+    const imgN = mediaList.filter(function (m) { return m.kind !== "video"; }).length;
+    const vidN = mediaList.length - imgN;
+    const mediaSection = mediaList.length ? [
+      "",
+      "[첨부된 사진·영상 — 직접 보고 반응해라]",
+      "- 이 글에는 " + (imgN ? "사진 " + imgN + "장" : "") + (imgN && vidN ? ", " : "") + (vidN ? "영상 " + vidN + "개" : "") + "가 붙어 있다. 함께 보낸 이미지(영상은 대표 장면)를 실제로 보고, 댓글 중 최소 3개는 그 장면의 구체적인 디테일을 짚어라.",
+      "- 사진 속 사물·음식·풍경·색·구도·분위기, 영상 속 움직임·장면 전환처럼 눈에 보이는 것만 말해라. 본문 내용과 사진을 엮어 말하는 댓글이 가장 좋다.",
+      "- 사진·영상에 없는 것을 지어내지 마라. 화면에 안 보이는 것은 언급하지 마라.",
+      "- 사진·영상 속 사람의 얼굴·나이·체형·인상을 평가하거나 추측하지 말고, 글쓴이의 신원을 묻지 마라.",
+      "- 유머는 사진 속 장면을 비틀어 웃기게, 자기계발은 그 장면을 기록·루틴으로 연결해, 공감은 그날의 분위기를 읽어 주는 식으로."
+    ].join("\n") : "";
     const avoid = (avoidNames && avoidNames.length)
       ? "이미 달린 닉네임(" + avoidNames.slice(0, 20).join(", ") + ")과 겹치지 않게, 그리고 서로 완전히 다른 닉네임으로."
       : "서로 완전히 다른 닉네임으로.";
@@ -1358,9 +1898,9 @@
           return "- " + String(t).replace(/\s+/g, " ").slice(0, 70);
         }).join("\n")
       : "";
-    const tipQ = count >= 7 ? 2 : 1;
-    const lensQ = count >= 7 ? 2 : 1;
-    const praiseQ = count >= 7 ? 2 : 1;
+    const plan = quotaPlan(count);
+    const planText = ALL_KINDS.filter(function (k) { return plan[k] > 0; })
+      .map(function (k) { return "‘" + k + "’ " + plan[k] + "개"; }).join(" · ");
     return [
       "너는 한국의 익명 게시판 '" + FEED.label + "'에서 이 글에 댓글을 다는 서로 다른 유저 " + count + "명이다.",
       "아래 글을 처음부터 끝까지 읽고, 각자 성격과 말투가 확실히 다른 익명 댓글 " + count + "개를 만들어라.",
@@ -1374,7 +1914,7 @@
       "",
       "[이 공간의 목적]",
       "- 글쓴이는 예민하고 깊게 받아들이는 편이라 혼자 두면 부정적인 쪽으로 쏠리기 쉽다.",
-      "- 그래서 댓글은 ① 따뜻한 공감과 구체적인 칭찬 ② 실용적인 참고 정보 ③ 생각을 넓혀 주는 다른 관점과 긍정적 재해석을 고루 섞어, 읽는 사람이 스스로 긍정 쪽으로 마음을 돌릴 수 있게 한다.",
+      "- 그래서 댓글은 ① 따뜻한 공감과 구체적인 칭찬 ② 웃음이 나는 유머 ③ 바로 해볼 수 있는 작은 자기계발·성장 포인트 ④ 실용적인 참고 정보 ⑤ 생각을 넓혀 주는 다른 관점과 긍정적 재해석을 고루 섞어, 읽는 사람이 스스로 긍정 쪽으로 마음을 돌릴 수 있게 한다.",
       "- 글 하나에서 여러 갈래로 뻗어 나가라(마인드맵처럼). 같은 방향의 조언을 반복하지 말고, 일→건강, 관계→돈, 습관→수면처럼 서로 다른 갈래를 연다.",
       "- 리프레이밍은 억지 긍정·설교가 아니라, 사실은 그대로 두고 해석만 다른 각도로 비추는 방식이다. ('네 잘못이 아니라 그 자리가 원래 그런 자리였을 수 있다', '그 지침은 고장이 아니라 충전 신호다')",
       "",
@@ -1386,18 +1926,21 @@
       "- 세 말투가 골고루 섞이게 하고, 같은 말투가 연달아 나오지 않게 순서도 랜덤하게 섞어라.",
       "- 한 댓글 안에서 말투를 섞지는 말고, 댓글마다 하나의 말투로 또렷하게.",
       "",
-      "[댓글 구성 — 반드시 지킬 것]",
-      "- '칭찬' 최소 " + praiseQ + "개: 글쓴이의 구체적인 태도·노력·강점을 짚어 주는 진짜 칭찬. 뻔한 '잘하고 있어요'만으로는 안 된다.",
-      "- '꿀팁' 최소 " + tipQ + "개: 이 상황에 실제로 도움이 되는, 바로 해볼 수 있는 정보·생활 꿀팁 한 가지씩.",
-      "- '관점' 최소 " + lensQ + "개: 다른 각도에서 다시 읽어 주는 시선 또는 긍정적 재해석. 설교하지 말고 짧고 담백하게.",
-      "- 나머지는 '공감': 솔직한 공감·유머·응원.",
-      "- 네 유형과 세 말투가 반드시 섞여야 하며, 한쪽으로만 채우면 안 된다.",
-      "- 네 유형 모두 이 글의 실제 맥락(본문의 그 장면·그 단어) 안에서만 나온다. 어느 글에나 붙는 유형별 상투 문장은 금지.",
+      "[댓글 구성 — 아래 여섯 유형을 정해진 개수대로, 한 글 안에 다 나오게]",
+      "- " + planText + " (합계 " + count + "개)",
+      "- ‘공감’: 글쓴이의 감정을 정확히 짚고 '그럴 만했다'고 편들어 주는 찐공감. 필요하면 '나도 진짜 그랬어'처럼 짧은 자기 경험을 붙인다.",
+      "- ‘유머’: 본문의 구체적인 장면을 비유·과장·드립으로 비틀어 피식 웃게 만든다. 글쓴이를 웃음거리로 만들지 말고, 상황을 웃기게 그려 함께 웃는 쪽. 디시·스레드식 익명 커뮤니티 유머 감각.",
+      "- ‘자기계발’: 그 상황과 감정을 오늘 바로 해볼 수 있는 작은 루틴·기록·성장 포인트 하나로 연결한다. 훈계·설교·명언·'갓생' 강요 금지. 이미 하고 있는 걸 인정해 주는 쪽.",
+      "- ‘칭찬’: 글쓴이의 구체적인 태도·노력·강점을 짚어 주는 진짜 칭찬. 뻔한 '잘하고 있어요'만으로는 안 된다.",
+      "- ‘꿀팁’: 이 상황에 실제로 도움이 되는, 바로 해볼 수 있는 정보·생활 꿀팁 한 가지씩.",
+      "- ‘관점’: 다른 각도에서 다시 읽어 주는 시선 또는 긍정적 재해석. 설교하지 말고 짧고 담백하게.",
+      "- 여섯 유형 모두 이 글의 실제 맥락(본문의 그 장면·그 단어) 안에서만 나온다. 어느 글에나 붙는 유형별 상투 문장은 금지.",
+      "- 유형이 달라도 말투는 한 댓글에 하나로 또렷하게. 유머는 ③ 유쾌한 드립형과, 자기계발은 ① 현실 조언형과 특히 잘 어울린다.",
       "",
       "[규칙]",
-      "- 닉네임은 한국 커뮤니티에서 흔한 익명 닉네임 스타일, 2~12자. " + avoid + " (예: 야근중인 7년차, 지나가던 냥집사, 꿀팁 수집가, 10년 뒤의 나, 칭찬 봇)",
+      "- 닉네임은 한국 커뮤니티에서 흔한 익명 닉네임 스타일, 2~12자. " + avoid + " (예: 야근중인 7년차, 지나가던 냥집사, 꿀팁 수집가, 10년 뒤의 나, 공감러 진심, 아재개그 연구소, 새벽 루틴러)",
       "- emoji: 그 유저의 성격을 나타내는 이모지 1개.",
-      "- 성격을 뚜렷하게 갈라라: 어떤 이는 팩폭, 어떤 이는 다정, 어떤 이는 드립, 어떤 이는 조언자, 어떤 이는 다른 시선.",
+      "- 성격을 뚜렷하게 갈라라: 공감러, 유머러, 자기계발러, 칭찬러, 꿀팁러, 다른 시선러 — 유형마다 사람이 다르다.",
       "- 모든 댓글은 본문의 구체적인 대목을 짚고 시작한다. 짚을 대목이 없는 뻔한 문장은 쓰지 않는다.",
       "- 같은 대목을 여러 댓글이 똑같이 반복하지 말고, 각자 다른 문장·다른 지점을 짚는다.",
       "- 꿀팁은 의학적 진단·단정, 투자 권유, 법률 단정 금지. 누구나 안전하게 해볼 수 있는 수준으로.",
@@ -1406,7 +1949,8 @@
       "- 댓글마다 1~3문장, 150자 이내. 이모지는 0~2개만.",
       "- 글쓴이의 개인정보를 추측하거나 물어보지 않는다.",
       "",
-      '출력은 JSON만: {"comments":[{"name":"...","emoji":"...","kind":"공감|칭찬|꿀팁|관점","text":"..."}]}',
+      '출력은 JSON만: {"comments":[{"name":"...","emoji":"...","kind":"공감|유머|자기계발|칭찬|꿀팁|관점","text":"..."}]}',
+      mediaSection,
       "",
       already ? "[이미 달린 댓글 — 아래 댓글과 같은 말을 반복하지 말고, 이어서 대화하듯]" : "",
       already ? already : "",
@@ -1432,10 +1976,43 @@
         return {
           name: String(c.name || "익명").trim().slice(0, 20),
           emoji: String(c.emoji || "🙂").trim().slice(0, 8),
-          kind: (k === "꿀팁" || k === "관점" || k === "칭찬") ? k : "공감",
+          kind: (ALL_KINDS.indexOf(k) !== -1) ? k : "공감",
           text: String(c.text).trim().slice(0, 400)
         };
       });
+  }
+
+  // 사진은 그대로, 동영상은 대표 장면 프레임을 Gemini에 inlineData로 보낸다
+  async function buildMediaParts(post) {
+    const list = (post && post.media) || [];
+    const parts = [];
+    if (!list.length) return parts;
+    let budget = 5 * 1024 * 1024;
+    for (let i = 0; i < list.length; i++) {
+      if (budget <= 0) break;
+      const m = list[i];
+      if (m.kind === "video") {
+        const frames = (m.frames || []).slice(0, 4);
+        for (let k = 0; k < frames.length; k++) {
+          const blob = await idbGet(frames[k]).catch(function () { return null; });
+          if (!blob) continue;
+          const data = await blobToBase64Image(blob, AI_IMAGE_SIDE);
+          if (!data || data.length > budget) continue;
+          parts.push({ text: "[첨부 영상 " + (i + 1) + " 장면 " + (k + 1) + "]" });
+          parts.push({ inlineData: { mimeType: "image/jpeg", data: data } });
+          budget -= data.length;
+        }
+      } else {
+        const blob = await idbGet(m.id).catch(function () { return null; });
+        if (!blob) continue;
+        const data = await blobToBase64Image(blob, AI_IMAGE_SIDE);
+        if (!data || data.length > budget) continue;
+        parts.push({ text: "[첨부 사진 " + (i + 1) + "]" });
+        parts.push({ inlineData: { mimeType: "image/jpeg", data: data } });
+        budget -= data.length;
+      }
+    }
+    return parts;
   }
 
   async function makeComments(post, count, avoidNames) {
@@ -1444,6 +2021,7 @@
     }
     const existing = (post.comments || []).map(function (c) { return c.text; });
     const prompt = buildPrompt(post, count, avoidNames || [], { existing: existing });
+    const mediaParts = await buildMediaParts(post);
     const tried = [];
     let lastErr = null;
     let candidates = preferredModels();
@@ -1455,7 +2033,7 @@
         if (tried.indexOf(model) !== -1) continue;
         tried.push(model);
         try {
-          const text = await geminiRequest(prompt, model, settings.apiKey, { temperature: 1.2, maxOutputTokens: 2048 });
+          const text = await geminiRequest(prompt, model, settings.apiKey, { temperature: 1.2, maxOutputTokens: 2048, parts: mediaParts });
           const list = parseCommentsJSON(text).slice(0, count);
           // AI가 만든 댓글만 그대로 쓴다 (내장 문장을 섞어 보정하지 않는다)
           if (list.length) {
@@ -1489,7 +2067,7 @@
   /* ══════════════════════════════════════════════
      글 / 댓글 흐름
   ══════════════════════════════════════════════ */
-  function createPost(title, body) {
+  async function createPost(title, body, mediaItems) {
     const post = {
       id: uid(),
       board: "lounge",
@@ -1500,11 +2078,110 @@
       views: randInt(1, 3),
       hearts: randInt(0, 4),
       hearted: false,
-      comments: []
+      comments: [],
+      media: []
     };
+    try {
+      if (mediaItems && mediaItems.length) await persistMedia(post, mediaItems);
+    } catch (e) {
+      console.warn("사진·영상 저장 실패", e);
+      showToast("사진·영상을 저장하지 못했어요 (" + ((e && e.message) || "저장소 오류") + ")");
+    }
     state.posts.unshift(post);
     save();
     return post;
+  }
+
+  /* ── 글쓰기 첨부 (사진·동영상) ── */
+  let pendingMedia = [];
+  function fmtDuration(sec) {
+    if (!sec || !isFinite(sec)) return "";
+    const m = Math.floor(sec / 60), s = Math.round(sec % 60);
+    return m + ":" + String(s).padStart(2, "0");
+  }
+  function renderPending() {
+    const box = document.getElementById("pendingMedia");
+    const hint = document.getElementById("attachHint");
+    if (!box) return;
+    if (!pendingMedia.length) {
+      box.hidden = true;
+      box.innerHTML = "";
+      if (hint) hint.textContent = "사진·영상도 함께 기록돼요";
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = pendingMedia.map(function (m, i) {
+      const thumb = m.kind === "video"
+        ? '<video src="' + m.url + '" muted playsinline preload="metadata"' + (m.posterURL ? ' poster="' + m.posterURL + '"' : "") + "></video>"
+        : '<img src="' + m.url + '" alt="" />';
+      return '<div class="tile" data-idx="' + i + '">' + thumb +
+        '<span class="badge">' + (m.kind === "video" ? "🎥 " + fmtDuration(m.duration) : "📷") + "</span>" +
+        '<button class="x" type="button" data-remove="' + i + '" aria-label="첨부 삭제">✕</button></div>';
+    }).join("");
+    if (hint) hint.textContent = pendingMedia.length + "개 첨부됨 · 최대 " + MAX_MEDIA_PER_POST + "개";
+  }
+  function dropPending(idx, revoke) {
+    const m = pendingMedia[idx];
+    if (!m) return;
+    if (revoke !== false) {
+      [m.url, m.posterURL].forEach(function (u) {
+        if (u) { try { URL.revokeObjectURL(u); } catch (e) {} }
+      });
+    }
+    pendingMedia.splice(idx, 1);
+    renderPending();
+  }
+  function clearPending(revoke) {
+    if (revoke !== false) {
+      pendingMedia.forEach(function (m) {
+        [m.url, m.posterURL].forEach(function (u) {
+          if (u) { try { URL.revokeObjectURL(u); } catch (e) {} }
+        });
+      });
+    }
+    pendingMedia = [];
+    renderPending();
+  }
+  async function addMediaFiles(files, kind) {
+    const list = Array.prototype.slice.call(files || []);
+    if (!list.length) return;
+    const hint = document.getElementById("attachHint");
+    for (let i = 0; i < list.length; i++) {
+      if (pendingMedia.length >= MAX_MEDIA_PER_POST) {
+        showToast("한 글에 " + MAX_MEDIA_PER_POST + "개까지 붙일 수 있어요");
+        break;
+      }
+      const f = list[i];
+      try {
+        if (kind === "video") {
+          if (f.size > MAX_VIDEO_BYTES) {
+            showToast("동영상은 " + fmtBytes(MAX_VIDEO_BYTES) + " 이하만 붙일 수 있어요");
+            continue;
+          }
+          if (hint) hint.textContent = "동영상 준비 중… (" + (i + 1) + "/" + list.length + ")";
+          const v = await prepareVideo(f);
+          pendingMedia.push({
+            kind: "video", type: f.type || "video/mp4", name: f.name || "동영상", size: f.size,
+            width: v.width, height: v.height, duration: v.duration,
+            blob: f, poster: v.poster, frames: v.frames,
+            url: URL.createObjectURL(f),
+            posterURL: v.poster ? URL.createObjectURL(v.poster) : ""
+          });
+        } else {
+          if (hint) hint.textContent = "사진 준비 중… (" + (i + 1) + "/" + list.length + ")";
+          const img = await compressImageFile(f);
+          pendingMedia.push({
+            kind: "image", type: "image/jpeg", name: f.name || "사진", size: img.blob.size,
+            width: img.width, height: img.height, blob: img.blob, url: URL.createObjectURL(img.blob)
+          });
+        }
+      } catch (e) {
+        console.warn(e);
+        showToast("첨부하지 못했어요: " + ((e && e.message) || "파일 오류"));
+      }
+      renderPending();
+    }
+    renderPending();
   }
 
   async function runCommentFlow(postId, opts) {
@@ -1592,6 +2269,9 @@
     if (c.kind === "꿀팁") tag = '<span class="c-tag tip">💡 꿀팁</span>';
     else if (c.kind === "관점") tag = '<span class="c-tag lens">🔭 다른 시각</span>';
     else if (c.kind === "칭찬") tag = '<span class="c-tag praise">🌟 칭찬</span>';
+    else if (c.kind === "유머") tag = '<span class="c-tag humor">😂 유머</span>';
+    else if (c.kind === "자기계발") tag = '<span class="c-tag growth">📈 자기계발</span>';
+    else tag = '<span class="c-tag empathy">🫂 공감</span>';
     return '<li class="comment' + anim + '">' +
       '<div class="c-avatar" aria-hidden="true">' + esc(c.emoji || "🙂") + "</div>" +
       '<div class="c-main">' +
@@ -1599,6 +2279,24 @@
           '<span class="c-time">' + timeAgo(c.createdAt) + "</span></div>" +
         '<p class="c-text">' + esc(c.text) + "</p>" +
       "</div></li>";
+  }
+
+  function mediaHTML(m) {
+    const src = mediaURL(m.id);
+    if (!src) {
+      return '<div class="media-item"><div class="media-missing">사진·영상을 불러오는 중…</div></div>';
+    }
+    if (m.kind === "video") {
+      const poster = m.poster ? mediaURL(m.poster) : "";
+      return '<div class="media-item"><video src="' + src + '"' + (poster ? ' poster="' + poster + '"' : "") +
+        ' controls playsinline preload="metadata"></video><span class="vid-tag">🎥 영상</span></div>';
+    }
+    return '<div class="media-item"><img src="' + src + '" alt="첨부한 사진" loading="lazy" /></div>';
+  }
+  function mediaBlock(p) {
+    const list = (p && p.media) || [];
+    if (!list.length) return "";
+    return '<div class="media-grid' + (list.length === 1 ? " one" : "") + '">' + list.map(mediaHTML).join("") + "</div>";
   }
 
   function postHTML(p) {
@@ -1618,7 +2316,8 @@
         '<button class="del" type="button" data-act="del" aria-label="글 삭제" title="글 삭제">🗑</button>' +
       "</div>" +
       (p.title ? '<h2 class="post-title">' + esc(p.title) + "</h2>" : "") +
-      '<p class="post-body">' + esc(p.body) + "</p>" +
+      (p.body ? '<p class="post-body">' + esc(p.body) + "</p>" : "") +
+      mediaBlock(p) +
       '<div class="post-foot">' +
         '<span class="meta" title="조회수">👁 ' + (p.views || 0) + "</span>" +
         '<button class="heart-btn' + (p.hearted ? " on" : "") + '" type="button" data-act="heart" aria-pressed="' + (p.hearted ? "true" : "false") + '">' +
@@ -1748,64 +2447,168 @@
   /* ══════════════════════════════════════════════
      백업
   ══════════════════════════════════════════════ */
-  function exportData() {
-    const payload = { app: "anon-lounge", version: 1, exportedAt: new Date().toISOString(), posts: state.posts };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    const d = new Date();
-    const pad = function (n) { return String(n).padStart(2, "0"); };
-    a.href = url;
-    a.download = "anon-lounge-backup-" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + ".json";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-    showToast("백업 파일을 내보냈어요 (" + state.posts.length + "개 글)");
+  async function exportData() {
+    const box = document.getElementById("includeMedia");
+    const withMedia = !!(box && box.checked);
+    const btn = document.getElementById("exportBtn");
+    if (btn) btn.disabled = true;
+    try {
+      const payload = { app: "anon-lounge", version: 2, exportedAt: new Date().toISOString(), includesMedia: withMedia, posts: [] };
+      let missing = 0;
+      for (let i = 0; i < state.posts.length; i++) {
+        const p = state.posts[i];
+        const copy = {
+          id: p.id, board: p.board || "lounge", author: p.author || "익명",
+          title: p.title || "", body: p.body || "", createdAt: p.createdAt,
+          views: p.views || 0, hearts: p.hearts || 0, hearted: !!p.hearted,
+          comments: p.comments || [], media: []
+        };
+        const media = p.media || [];
+        if (withMedia) {
+          for (let k = 0; k < media.length; k++) {
+            const m = media[k];
+            const blob = await idbGet(m.id).catch(function () { return null; });
+            if (!blob) { missing++; continue; }
+            const item = { meta: m, data: await blobToDataURL(blob) };
+            if (m.poster) {
+              const pb = await idbGet(m.poster).catch(function () { return null; });
+              if (pb) item.posterData = await blobToDataURL(pb);
+            }
+            if (m.frames && m.frames.length) {
+              item.frameData = [];
+              for (let f = 0; f < m.frames.length; f++) {
+                const fb = await idbGet(m.frames[f]).catch(function () { return null; });
+                if (fb) item.frameData.push(await blobToDataURL(fb));
+              }
+            }
+            copy.media.push(item);
+          }
+          copy.mediaIncluded = true;
+        } else if (media.length) {
+          copy.mediaOmitted = media.length;
+        }
+        payload.posts.push(copy);
+      }
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const d = new Date();
+      const pad = function (n) { return String(n).padStart(2, "0"); };
+      a.href = url;
+      a.download = "anon-lounge-backup-" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      if (withMedia) {
+        showToast("사진·영상 포함 백업을 내보냈어요 (" + state.posts.length + "개 글" + (missing ? " · 누락 " + missing + "개" : "") + ")");
+      } else {
+        showToast("백업 파일을 내보냈어요 (" + state.posts.length + "개 글 · 사진·영상 제외)");
+      }
+    } catch (e) {
+      alert("내보내지 못했어요: " + ((e && e.message) || e));
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   }
 
   function importData(file) {
     const reader = new FileReader();
-    reader.onload = function () {
+    reader.onload = async function () {
       try {
         const parsed = JSON.parse(String(reader.result));
         const posts = Array.isArray(parsed) ? parsed : parsed.posts;
         if (!Array.isArray(posts)) throw new Error("형식이 맞지 않아요");
-        const clean = posts.filter(function (p) { return p && p.id && typeof p.body === "string"; })
-          .map(function (p) {
-            return {
-              id: String(p.id),
-              board: "lounge",
-              author: String(p.author || "익명"),
-              title: String(p.title || ""),
-              body: String(p.body || ""),
-              createdAt: Number(p.createdAt) || Date.now(),
-              views: Number(p.views) || 0,
-              hearts: Number(p.hearts) || 0,
-              hearted: !!p.hearted,
-              comments: Array.isArray(p.comments) ? p.comments.map(function (c) {
-                const k = String(c.kind || "").trim();
-                return {
-                  id: String(c.id || uid()),
-                  name: String(c.name || "익명"),
-                  emoji: String(c.emoji || "🙂"),
-                  text: String(c.text || ""),
-                  kind: (k === "꿀팁" || k === "관점" || k === "칭찬") ? k : "공감",
-                  style: String(c.style || ""),
-                  createdAt: Number(c.createdAt) || Date.now()
-                };
-              }) : []
-            };
+        const clean = [];
+        let restoredMedia = 0;
+        for (let i = 0; i < posts.length; i++) {
+          const p = posts[i];
+          if (!p || !p.id || typeof p.body !== "string") continue;
+          const media = [];
+          if (Array.isArray(p.media)) {
+            for (let k = 0; k < p.media.length; k++) {
+              const item = p.media[k];
+              if (item && item.meta && item.data) {
+                // 사진·영상까지 담은 백업 — 파일을 다시 저장소에 넣는다
+                try {
+                  const mainBlob = dataURLToBlob(item.data);
+                  const meta = {
+                    id: "m:" + uid(),
+                    kind: item.meta.kind === "video" ? "video" : "image",
+                    type: item.meta.type || mainBlob.type || "",
+                    name: item.meta.name || "",
+                    size: item.meta.size || mainBlob.size || 0,
+                    width: item.meta.width || 0,
+                    height: item.meta.height || 0,
+                    duration: item.meta.duration || 0
+                  };
+                  await idbPut(meta.id, mainBlob);
+                  mediaURLs[meta.id] = URL.createObjectURL(mainBlob);
+                  if (item.posterData) {
+                    const posterBlob = dataURLToBlob(item.posterData);
+                    const pid = "p:" + meta.id;
+                    await idbPut(pid, posterBlob);
+                    meta.poster = pid;
+                    mediaURLs[pid] = URL.createObjectURL(posterBlob);
+                  }
+                  if (Array.isArray(item.frameData) && item.frameData.length) {
+                    meta.frames = [];
+                    for (let f = 0; f < item.frameData.length; f++) {
+                      const fid = "f:" + meta.id + ":" + f;
+                      await idbPut(fid, dataURLToBlob(item.frameData[f]));
+                      meta.frames.push(fid);
+                    }
+                  }
+                  media.push(meta);
+                  restoredMedia++;
+                } catch (e) {
+                  console.warn("첨부 복원 실패", e);
+                }
+              } else if (item && item.id && mediaURLs[item.id]) {
+                // 정보만 있는 항목 — 이 브라우저에 파일이 남아 있으면 그대로 살린다
+                media.push({
+                  id: item.id, kind: item.kind === "video" ? "video" : "image",
+                  type: item.type || "", name: item.name || "", size: item.size || 0,
+                  width: item.width || 0, height: item.height || 0, duration: item.duration || 0,
+                  poster: item.poster || "", frames: Array.isArray(item.frames) ? item.frames : []
+                });
+              }
+            }
+          }
+          clean.push({
+            id: String(p.id),
+            board: "lounge",
+            author: String(p.author || "익명"),
+            title: String(p.title || ""),
+            body: String(p.body || ""),
+            createdAt: Number(p.createdAt) || Date.now(),
+            views: Number(p.views) || 0,
+            hearts: Number(p.hearts) || 0,
+            hearted: !!p.hearted,
+            media: media,
+            comments: Array.isArray(p.comments) ? p.comments.map(function (c) {
+              const k = String(c.kind || "").trim();
+              return {
+                id: String(c.id || uid()),
+                name: String(c.name || "익명"),
+                emoji: String(c.emoji || "🙂"),
+                text: String(c.text || ""),
+                kind: (ALL_KINDS.indexOf(k) !== -1) ? k : "공감",
+                style: String(c.style || ""),
+                createdAt: Number(c.createdAt) || Date.now()
+              };
+            }) : []
           });
+        }
         if (!clean.length) throw new Error("불러올 글이 없어요");
         if (!confirm("글 " + clean.length + "개를 불러올게요.\n지금 있는 글 " + state.posts.length + "개는 사라져요. 계속할까요?")) return;
         state.posts = clean;
         save();
         renderFeed();
         closeSettings();
-        showToast("글 " + clean.length + "개를 불러왔어요");
+        showToast("글 " + clean.length + "개를 불러왔어요" + (restoredMedia ? " · 사진·영상 " + restoredMedia + "개 복원" : ""));
       } catch (e) {
-        alert("불러오지 못했어요: " + e.message);
+        alert("불러오지 못했어요: " + ((e && e.message) || e));
       }
     };
     reader.readAsText(file);
@@ -1864,7 +2667,7 @@
   /* ══════════════════════════════════════════════
      이벤트 연결
   ══════════════════════════════════════════════ */
-  function init() {
+  async function init() {
     load();
     if (!state.posts.length) seed();
 
@@ -1874,6 +2677,9 @@
 
     setComposerDefaults();
     updateModeUI();
+    renderFeed();
+    // 저장된 사진·영상을 되살린 뒤 한 번 더 그린다
+    await hydrateMedia();
     renderFeed();
 
     // 글쓰기
@@ -1895,18 +2701,48 @@
     });
     postBtn.addEventListener("click", submit);
 
+    // 사진·동영상 첨부
+    const photoBtn = document.getElementById("photoBtn");
+    const videoBtn = document.getElementById("videoBtn");
+    const photoInput = document.getElementById("photoInput");
+    const videoInput = document.getElementById("videoInput");
+    if (photoBtn && photoInput) {
+      photoBtn.addEventListener("click", function () { photoInput.click(); });
+      photoInput.addEventListener("change", function (e) {
+        addMediaFiles(e.target.files, "image");
+        e.target.value = "";
+      });
+    }
+    if (videoBtn && videoInput) {
+      videoBtn.addEventListener("click", function () { videoInput.click(); });
+      videoInput.addEventListener("change", function (e) {
+        addMediaFiles(e.target.files, "video");
+        e.target.value = "";
+      });
+    }
+    const pendingBox = document.getElementById("pendingMedia");
+    if (pendingBox) {
+      pendingBox.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-remove]");
+        if (!btn) return;
+        dropPending(Number(btn.getAttribute("data-remove")));
+      });
+    }
+
     let submitting = false;
-    function submit() {
+    async function submit() {
       if (submitting) return;
       const body = bodyInput.value.trim();
-      if (!body) {
+      if (!body && !pendingMedia.length) {
         bodyInput.focus();
-        showToast("본문을 먼저 적어 주세요");
+        showToast("본문이나 사진·영상을 먼저 넣어 주세요");
         return;
       }
       submitting = true;
       postBtn.disabled = true;
-      const post = createPost(titleInput.value, body);
+      const items = pendingMedia.slice();
+      clearPending(false); // 저장 뒤에도 그대로 보이도록 URL은 살려 둔다
+      const post = await createPost(titleInput.value, body, items);
       titleInput.value = "";
       bodyInput.value = "";
       counter.textContent = "0 / 2000";
@@ -1914,7 +2750,8 @@
       renderFeed();
       window.scrollTo({ top: 0, behavior: "smooth" });
       runCommentFlow(post.id, {});
-      setTimeout(function () { submitting = false; postBtn.disabled = false; }, 400);
+      submitting = false;
+      postBtn.disabled = false;
     }
 
     // 피드 이벤트 위임
@@ -1940,7 +2777,8 @@
         }
         if (post.hearted) showToast("공감을 남겼어요 ❤️");
       } else if (act === "del") {
-        if (confirm("이 글을 지울까요? 달린 댓글도 함께 사라져요.")) {
+        if (confirm("이 글을 지울까요? 사진·영상과 달린 댓글도 함께 사라져요.")) {
+          deletePostMedia(post);
           state.posts = state.posts.filter(function (p) { return p.id !== id; });
           save();
           renderFeed();
@@ -2022,8 +2860,13 @@
     });
     document.getElementById("clearAll").addEventListener("click", function () {
       if (!state.posts.length) { showToast("지울 글이 없어요"); return; }
-      if (!confirm("모든 글과 댓글을 지울까요? 되돌릴 수 없어요.\n(먼저 백업을 권해요)")) return;
+      if (!confirm("모든 글·사진·영상·댓글을 지울까요? 되돌릴 수 없어요.\n(먼저 백업을 권해요)")) return;
       if (!confirm("정말로 전부 지울까요?")) return;
+      Object.keys(mediaURLs).forEach(function (k) {
+        try { URL.revokeObjectURL(mediaURLs[k]); } catch (e) {}
+        delete mediaURLs[k];
+      });
+      idbClear();
       state.posts = [];
       save();
       renderFeed();
