@@ -788,6 +788,11 @@
     video.muted = true;
     video.playsInline = true;
     video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    // iOS는 화면에 붙지 않은 video에서 프레임을 못 그리는 경우가 있어 잠깐 붙여 둔다
+    video.style.cssText = "position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none;";
+    document.body.appendChild(video);
     video.src = url;
     try {
       await onceEvent(video, "loadedmetadata", 8000);
@@ -807,6 +812,7 @@
     } finally {
       URL.revokeObjectURL(url);
       video.removeAttribute("src");
+      if (video.parentNode) video.parentNode.removeChild(video);
     }
   }
   function blobToDataURL(blob) {
@@ -1993,6 +1999,7 @@
       const m = list[i];
       if (m.kind === "video") {
         const frames = (m.frames || []).slice(0, 4);
+        let added = 0;
         for (let k = 0; k < frames.length; k++) {
           const blob = await idbGet(frames[k]).catch(function () { return null; });
           if (!blob) continue;
@@ -2001,6 +2008,19 @@
           parts.push({ text: "[첨부 영상 " + (i + 1) + " 장면 " + (k + 1) + "]" });
           parts.push({ inlineData: { mimeType: "image/jpeg", data: data } });
           budget -= data.length;
+          added++;
+        }
+        // 장면 추출이 안 됐으면 대표 포스터라도 보낸다
+        if (!added && m.poster) {
+          const pb = await idbGet(m.poster).catch(function () { return null; });
+          if (pb) {
+            const data = await blobToBase64Image(pb, AI_IMAGE_SIDE);
+            if (data && data.length <= budget) {
+              parts.push({ text: "[첨부 영상 " + (i + 1) + " 대표 장면]" });
+              parts.push({ inlineData: { mimeType: "image/jpeg", data: data } });
+              budget -= data.length;
+            }
+          }
         }
       } else {
         const blob = await idbGet(m.id).catch(function () { return null; });
