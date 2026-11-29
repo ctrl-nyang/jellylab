@@ -343,6 +343,20 @@
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  /* ── AI 실패 안내 배너 ── */
+  .ai-notice {
+    margin: 0 0 12px; padding: 11px 13px; border-radius: 12px;
+    background: #fdf1f2; border: 1px solid #f6dadd; color: #8e3242;
+    font-size: 12.5px; line-height: 1.6;
+    box-shadow: 0 8px 18px -16px rgba(120, 40, 50, .9);
+  }
+  .ai-notice[hidden] { display: none; }
+  .ai-notice b { display: block; font-size: 13px; margin-bottom: 3px; color: #7c2a3a; }
+  .ai-notice p { margin: 0; word-break: break-word; }
+  .ai-notice .row { margin-top: 9px; }
+  .ai-notice .btn { background: #fff; }
+  .ai-notice .btn.solid { background: var(--accent); color: #fff; }
+
   @media (max-width: 520px) {
     .wrap { padding: 12px 12px 52px; }
     .top-inner { padding: 10px 13px; }
@@ -379,6 +393,16 @@
 
 <main class="wrap">
   <p class="intro"><span class="dot" aria-hidden="true"></span>회사 일, 연애, 다이어트, 그냥 푸념까지 — 다 여기 한 곳에 털어놓으세요. 댓글엔 현실 조언, 다정한 응원, 유쾌한 드립이 섞여서 와요.</p>
+
+  <div class="ai-notice" id="aiNotice" hidden role="alert">
+    <b id="aiNoticeTitle">AI 댓글을 달지 못했어요</b>
+    <p id="aiNoticeText"></p>
+    <div class="row">
+      <button class="btn solid" id="aiRetry" type="button">다시 시도</button>
+      <button class="btn" id="aiLocal" type="button">내장 캐릭터로 달기</button>
+      <button class="btn" id="aiClose" type="button">닫기</button>
+    </div>
+  </div>
 
   <section class="composer card" aria-label="글쓰기">
     <div class="composer-head">
@@ -421,6 +445,7 @@
         <button class="btn danger" id="delKey" type="button">키 삭제</button>
       </div>
       <div class="status" id="keyStatus">지금은 내장 캐릭터 모드예요. 키 없이도 바로 쓸 수 있어요.</div>
+      <p class="fine">키가 저장된 상태에서는 AI가 만든 댓글만 달려요. 호출이 실패하면 엉뚱한 내장 문장을 섞지 않고 실패 사유와 [다시 시도] 버튼을 보여 드려요. 내장 캐릭터로 쉬고 싶으면 이 키를 지우면 됩니다.</p>
       <p class="fine">무료 키 발급: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a></p>
     </section>
 
@@ -453,7 +478,14 @@
   ══════════════════════════════════════════════ */
   const DATA_KEY = "anon-lounge.data.v1";
   const SETTINGS_KEY = "anon-lounge.settings.v1";
-  const MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"];
+  /* 최신 flash를 1순위로 호출하고, 404가 나면 사용 가능한 flash 모델을 자동 탐색한다 */
+  const PRIMARY_MODEL = "gemini-3.8-flash";
+  const MODEL_PREFERENCE = [PRIMARY_MODEL, "gemini-3.5-flash", "gemini-2.5-flash"];
+  const MODELS_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
+  let modelDiscovery = { key: "", list: [] };
+  let workingModel = "";
+  let discoveryPromise = null;
+  let aiNoticeState = null;
 
   /* 한 게시판 안에서 랜덤하게 섞여 나오는 세 가지 말투 */
   const STYLES = {
@@ -1164,10 +1196,10 @@
     required: ["comments"]
   };
 
-  async function geminiRequest(prompt, model, apiKey, opts) {
+  async function geminiCall(prompt, model, apiKey, opts) {
     opts = opts || {};
-    const url = "https://generativelanguage.googleapis.com/v1beta/models/" +
-      encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+    const url = MODELS_ENDPOINT + "/" + encodeURIComponent(model) +
+      ":generateContent?key=" + encodeURIComponent(apiKey);
     const generationConfig = {
       temperature: opts.temperature == null ? 1.15 : opts.temperature,
       maxOutputTokens: opts.maxOutputTokens || 2048
@@ -1176,39 +1208,169 @@
       generationConfig.responseMimeType = "application/json";
       generationConfig.responseSchema = RESPONSE_SCHEMA;
     }
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: generationConfig
-      })
-    });
+    let res;
+    try {
+      res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: generationConfig
+        })
+      });
+    } catch (netErr) {
+      const err = new Error("네트워크 오류 · " + ((netErr && netErr.message) || "연결 실패"));
+      err.network = true;
+      err.model = model;
+      throw err;
+    }
     if (!res.ok) {
       let detail = "";
       try { const j = await res.json(); detail = (j && j.error && j.error.message) || ""; } catch (e) {}
       const err = new Error("HTTP " + res.status + (detail ? " · " + detail : ""));
       err.status = res.status;
+      err.detail = detail;
+      err.model = model;
       throw err;
     }
-    const data = await res.json();
+    let data = null;
+    try { data = await res.json(); } catch (e) { throw new Error("응답을 읽지 못했어요"); }
     const cand = data && data.candidates && data.candidates[0];
     const parts = cand && cand.content && cand.content.parts;
     const text = parts ? parts.map(function (p) { return p.text || ""; }).join("") : "";
-    if (!text) throw new Error("빈 응답");
+    if (!text) {
+      const blocked = data && data.promptFeedback && data.promptFeedback.blockReason;
+      throw new Error(blocked ? "응답이 차단됐어요 (" + blocked + ")" : "빈 응답");
+    }
     return text;
   }
 
-  function buildPrompt(post, count, avoidNames) {
+  async function geminiRequest(prompt, model, apiKey, opts) {
+    try {
+      return await geminiCall(prompt, model, apiKey, opts);
+    } catch (e) {
+      // 최신 모델이 responseSchema를 아직 안 받는 경우엔 스키마 없이 한 번 더 시도
+      const schemaIssue = e && e.status === 400 && /schema|response_?mime/i.test(e.detail || e.message || "");
+      if (opts && opts.json !== false && schemaIssue) {
+        return await geminiCall(prompt, model, apiKey, {
+          temperature: opts.temperature,
+          maxOutputTokens: opts.maxOutputTokens,
+          json: false
+        });
+      }
+      throw e;
+    }
+  }
+
+  function isKeyError(e) {
+    if (!e) return false;
+    if (e.status === 401 || e.status === 403) return true;
+    // Google은 잘못된 키도 400 + "API key not valid"로 돌려줄 때가 있다
+    return e.status === 400 && /api[ _-]?key/i.test(e.detail || e.message || "");
+  }
+  function isModelMissing(e) {
+    if (!e) return false;
+    if (e.status === 404) return true;
+    return /no longer available|not found|not supported|does not exist/i.test(e.detail || e.message || "");
+  }
+
+  function describeApiError(e, tried) {
+    const triedText = (tried && tried.length) ? " (시도한 모델: " + tried.join(", ") + ")" : "";
+    if (!e) return "알 수 없는 오류가 났어요.";
+    if (e.network) return "네트워크에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.";
+    if (isKeyError(e)) return "API 키가 거부됐어요 (HTTP " + e.status + "). 키를 다시 확인해 주세요." + (e.detail ? " · " + e.detail : "");
+    if (e.status === 404) return "쓸 수 있는 Gemini 모델을 찾지 못했어요 (HTTP 404)" + triedText + ". " + (e.detail || "");
+    if (e.status === 429) return "요청 한도(할당량)를 넘었어요 (HTTP 429). 잠시 뒤 다시 시도해 주세요." + (e.detail ? " · " + e.detail : "");
+    if (e.status === 400) return "요청이 거부됐어요 (HTTP 400). " + (e.detail || e.message || "");
+    if (e.status === 500 || e.status === 503) return "Gemini 서버가 잠시 응답하지 못해요 (HTTP " + e.status + "). 잠시 뒤 다시 시도해 주세요." + (e.detail ? " · " + e.detail : "");
+    if (e.status) return "Gemini 응답 오류 (HTTP " + e.status + "). " + (e.detail || e.message || "");
+    return e.message || "알 수 없는 오류가 났어요.";
+  }
+
+  function modelVersionScore(name) {
+    const m = String(name).match(/gemini-(\d+)(?:\.(\d+))?/i);
+    if (!m) return 0;
+    let score = parseInt(m[1], 10) * 100 + parseInt(m[2] || "0", 10);
+    if (/lite/i.test(name)) score -= 50;        // lite는 뒤로
+    if (/preview|exp/i.test(name)) score -= 5;  // 미리보기 모델은 살짝 뒤로
+    return score;
+  }
+  function isUsableFlash(name) {
+    if (!/gemini/i.test(name)) return false;
+    if (!/flash/i.test(name)) return false;
+    return !/(image|tts|audio|live|embedding|vision|imagen|learnlm)/i.test(name);
+  }
+
+  // GET /v1beta/models 로 generateContent를 지원하는 flash 모델을 최신순으로 받아 온다
+  async function discoverModels(apiKey, force) {
+    if (!force && modelDiscovery.key === apiKey && modelDiscovery.list.length) return modelDiscovery.list;
+    if (discoveryPromise) return discoveryPromise;
+    discoveryPromise = (async function () {
+      let res;
+      try {
+        res = await fetch(MODELS_ENDPOINT + "?pageSize=200&key=" + encodeURIComponent(apiKey));
+      } catch (e) {
+        const err = new Error("모델 목록을 불러오지 못했어요 (네트워크)");
+        err.network = true;
+        throw err;
+      }
+      if (!res.ok) {
+        let detail = "";
+        try { const j = await res.json(); detail = (j && j.error && j.error.message) || ""; } catch (e) {}
+        const err = new Error("HTTP " + res.status + (detail ? " · " + detail : ""));
+        err.status = res.status;
+        err.detail = detail;
+        throw err;
+      }
+      const data = await res.json();
+      const list = (data && Array.isArray(data.models) ? data.models : [])
+        .map(function (m) {
+          return {
+            name: String(m.name || "").replace(/^models\//, ""),
+            methods: Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : []
+          };
+        })
+        .filter(function (m) { return m.name && m.methods.indexOf("generateContent") !== -1 && isUsableFlash(m.name); })
+        .sort(function (a, b) { return modelVersionScore(b.name) - modelVersionScore(a.name); })
+        .map(function (m) { return m.name; });
+      modelDiscovery = { key: apiKey, list: list };
+      return list;
+    })();
+    try {
+      return await discoveryPromise;
+    } finally {
+      discoveryPromise = null;
+    }
+  }
+
+  function preferredModels() {
+    if (!workingModel) return MODEL_PREFERENCE.slice();
+    return [workingModel].concat(MODEL_PREFERENCE.filter(function (m) { return m !== workingModel; }));
+  }
+
+  function buildPrompt(post, count, avoidNames, ctx) {
+    ctx = ctx || {};
     const avoid = (avoidNames && avoidNames.length)
       ? "이미 달린 닉네임(" + avoidNames.slice(0, 20).join(", ") + ")과 겹치지 않게, 그리고 서로 완전히 다른 닉네임으로."
       : "서로 완전히 다른 닉네임으로.";
+    const already = (ctx.existing && ctx.existing.length)
+      ? ctx.existing.slice(-6).map(function (t) {
+          return "- " + String(t).replace(/\s+/g, " ").slice(0, 70);
+        }).join("\n")
+      : "";
     const tipQ = count >= 7 ? 2 : 1;
     const lensQ = count >= 7 ? 2 : 1;
     const praiseQ = count >= 7 ? 2 : 1;
     return [
-      "너는 한국의 익명 게시판 '" + FEED.label + "'에서 활동 중인 서로 다른 유저 " + count + "명이다.",
-      "아래 글을 읽고, 각자 성격과 말투가 확실히 다른 익명 댓글 " + count + "개를 만들어라.",
+      "너는 한국의 익명 게시판 '" + FEED.label + "'에서 이 글에 댓글을 다는 서로 다른 유저 " + count + "명이다.",
+      "아래 글을 처음부터 끝까지 읽고, 각자 성격과 말투가 확실히 다른 익명 댓글 " + count + "개를 만들어라.",
+      "",
+      "[가장 중요한 규칙 — 이걸 어기면 실패다]",
+      "- 모든 댓글은 반드시 게시글 본문에 적힌 구체적인 단어, 상황, 행동, 감정을 직접 언급하거나 그대로 인용하며 글쓴이와 1:1로 대화하듯 반응해야 한다.",
+      "- 댓글마다 본문에서 가져온 표현을 최소 한 군데는 넣어라. (본문의 '퇴근 30분 전에 또 회의가 잡혔다', '고양이가 인사해 줬다', '커피 한 잔' 같은 실제 문구를 되짚어 말하기)",
+      "- 어느 글에나 복붙할 수 있는 뻔한 일반론, 추상적인 명언, '힘내세요' '다 잘 될 거예요'만 있는 응원, 글 내용과 동떨어진 뜬구름 잡는 조언은 절대 작성하지 마라.",
+      "- 글쓴이가 마지막에 던진 질문·하소연·감정에는 반드시 누군가 직접 받아서 답해라.",
+      "- 본문에 없는 사건·사람·상황을 지어내지 마라. 본문에 있는 것만 가지고 반응해라.",
       "",
       "[이 공간의 목적]",
       "- 글쓴이는 예민하고 깊게 받아들이는 편이라 혼자 두면 부정적인 쪽으로 쏠리기 쉽다.",
@@ -1235,7 +1397,8 @@
       "- 닉네임은 한국 커뮤니티에서 흔한 익명 닉네임 스타일, 2~12자. " + avoid + " (예: 야근중인 7년차, 지나가던 냥집사, 꿀팁 수집가, 10년 뒤의 나, 칭찬 봇)",
       "- emoji: 그 유저의 성격을 나타내는 이모지 1개.",
       "- 성격을 뚜렷하게 갈라라: 어떤 이는 팩폭, 어떤 이는 다정, 어떤 이는 드립, 어떤 이는 조언자, 어떤 이는 다른 시선.",
-      "- 글에 나온 구체적인 단어와 상황을 반영해서, 어디에나 붙일 수 있는 뻔한 말은 피한다.",
+      "- 모든 댓글은 본문의 구체적인 대목을 짚고 시작한다. 짚을 대목이 없는 뻔한 문장은 쓰지 않는다.",
+      "- 같은 대목을 여러 댓글이 똑같이 반복하지 말고, 각자 다른 문장·다른 지점을 짚는다.",
       "- 꿀팁은 의학적 진단·단정, 투자 권유, 법률 단정 금지. 누구나 안전하게 해볼 수 있는 수준으로.",
       "- 과한 비속어, 인신공격, 악플, 혐오, 정치·종교 논쟁 금지.",
       "- 어떤 유형이든 결국 글쓴이 편이 되어 따뜻하게 힘을 주는 느낌으로 끝난다.",
@@ -1243,6 +1406,9 @@
       "- 글쓴이의 개인정보를 추측하거나 물어보지 않는다.",
       "",
       '출력은 JSON만: {"comments":[{"name":"...","emoji":"...","kind":"공감|칭찬|꿀팁|관점","text":"..."}]}',
+      "",
+      already ? "[이미 달린 댓글 — 아래 댓글과 같은 말을 반복하지 말고, 이어서 대화하듯]" : "",
+      already ? already : "",
       "",
       "[글]",
       "제목: " + (post.title || "(없음)"),
@@ -1271,52 +1437,52 @@
       });
   }
 
-  // AI가 꿀팁·관점을 하나도 안 줬으면 내장 풀에서 한 개씩 보태 구성이 무너지지 않게
-  function ensureKindMix(list, post) {
-    const has = function (k) {
-      return list.some(function (c) { return c.kind === k; });
-    };
-    const need = [];
-    if (!has("칭찬")) need.push("praise");
-    if (!has("꿀팁")) need.push("tip");
-    if (!has("관점")) need.push("lens");
-    if (!need.length) return list;
-    const fills = buildOfflineComments(post, 5, list.map(function (c) { return c.name; }))
-      .filter(function (c) { return need.indexOf(c.role) !== -1; });
-    const added = {};
-    fills.forEach(function (c) {
-      if (added[c.role]) return;
-      added[c.role] = true;
-      // 10개를 넘기면 마지막 공감 댓글과 자리를 바꾼다
-      if (list.length >= 10) {
-        let idx = -1;
-        for (let i = list.length - 1; i >= 0; i--) {
-          if (list[i].kind === "공감") { idx = i; break; }
-        }
-        if (idx === -1) return;
-        list.splice(idx, 1);
-      }
-      list.push({ name: c.name, emoji: c.emoji, text: c.text, kind: c.kind, style: c.style });
-    });
-    return list;
-  }
-
   async function makeComments(post, count, avoidNames) {
-    if (settings.apiKey) {
-      const prompt = buildPrompt(post, count, avoidNames || []);
-      for (let i = 0; i < MODELS.length; i++) {
+    if (!settings.apiKey) {
+      return { mode: "local", list: buildOfflineComments(post, count, avoidNames) };
+    }
+    const existing = (post.comments || []).map(function (c) { return c.text; });
+    const prompt = buildPrompt(post, count, avoidNames || [], { existing: existing });
+    const tried = [];
+    let lastErr = null;
+    let candidates = preferredModels();
+
+    for (let round = 0; round < 2; round++) {
+      let sawModelMissing = false;
+      for (let i = 0; i < candidates.length; i++) {
+        const model = candidates[i];
+        if (tried.indexOf(model) !== -1) continue;
+        tried.push(model);
         try {
-          const text = await geminiRequest(prompt, MODELS[i], settings.apiKey, { temperature: 1.2, maxOutputTokens: 2048 });
+          const text = await geminiRequest(prompt, model, settings.apiKey, { temperature: 1.2, maxOutputTokens: 2048 });
           const list = parseCommentsJSON(text).slice(0, count);
-          if (list.length) return { mode: "ai", list: ensureKindMix(list, post) };
+          // AI가 만든 댓글만 그대로 쓴다 (내장 문장을 섞어 보정하지 않는다)
+          if (list.length) {
+            workingModel = model;
+            return { mode: "ai", model: model, list: list };
+          }
+          lastErr = new Error("댓글 형식이 아닌 응답을 받았어요");
         } catch (e) {
-          console.warn("[gemini] " + MODELS[i] + " 실패:", e);
-          if (e && (e.status === 400 || e.status === 403)) break; // 키 문제면 모델 바꿔도 소용없음
+          console.warn("[gemini] " + model + " 실패:", e);
+          lastErr = e;
+          if (isKeyError(e)) return { mode: "ai_error", error: e, tried: tried.slice() };
+          if (isModelMissing(e)) sawModelMissing = true;
         }
       }
-      showToast("AI 연결이 안 돼서 내장 캐릭터가 대신 달았어요");
+      // 404 — 모델이 바뀌었을 수 있으니 목록에서 사용 가능한 flash 모델을 자동 선택해 한 번 더
+      if (round === 0 && sawModelMissing) {
+        try {
+          const found = await discoverModels(settings.apiKey, true);
+          candidates = found.filter(function (m) { return tried.indexOf(m) === -1; });
+          if (candidates.length) continue;
+        } catch (e) {
+          if (!lastErr) lastErr = e;
+        }
+      }
+      break;
     }
-    return { mode: "local", list: buildOfflineComments(post, count, avoidNames) };
+    // 키가 있는데 AI가 실패하면 조용히 엉뚱한 내장 댓글을 달지 않는다 — 사유를 알리고 재시도를 받는다
+    return { mode: "ai_error", error: lastErr, tried: tried.slice() };
   }
 
   /* ══════════════════════════════════════════════
@@ -1350,15 +1516,27 @@
 
     const avoid = (post.comments || []).map(function (c) { return c.name; });
     let result;
-    try {
-      result = await makeComments(post, count, avoid);
-    } catch (e) {
-      console.warn(e);
+    if (opts.forceLocal) {
       result = { mode: "local", list: buildOfflineComments(post, count, avoid) };
+    } else {
+      try {
+        result = await makeComments(post, count, avoid);
+      } catch (e) {
+        console.warn(e);
+        result = { mode: "ai_error", error: e, tried: [] };
+      }
     }
 
     const target = postById(postId);
     if (!target) { busyPosts[postId] = false; return; }
+
+    if (result.mode === "ai_error") {
+      // 키가 저장돼 있는데 AI가 실패하면 엉뚱한 내장 댓글로 대신하지 않는다
+      busyPosts[postId] = false;
+      renderFeed();
+      showAiNotice(postId, result.error, result.tried || [], { count: count, extra: !!opts.extra });
+      return;
+    }
 
     for (let i = 0; i < result.list.length; i++) {
       await sleep(randInt(700, 1500));
@@ -1378,11 +1556,29 @@
     }
 
     busyPosts[postId] = false;
-    const final = postById(postId);
-    if (final && result.mode === "ai" && !opts.silent) {
-      // AI 모드 표시는 조용히
-    }
     renderFeed();
+  }
+
+  /* ══════════════════════════════════════
+     AI 실패 안내 — 사유를 보여 주고 재시도·내장 모드를 고르게 한다
+  ══════════════════════════════════════ */
+  function showAiNotice(postId, error, tried, opts) {
+    opts = opts || {};
+    aiNoticeState = { postId: postId, count: opts.count, extra: !!opts.extra };
+    const box = document.getElementById("aiNotice");
+    const title = document.getElementById("aiNoticeTitle");
+    const text = document.getElementById("aiNoticeText");
+    if (!box || !title || !text) { showToast("AI 댓글을 달지 못했어요"); return; }
+    title.textContent = isKeyError(error) ? "AI 키가 거부됐어요" : "AI 댓글을 달지 못했어요";
+    text.textContent = describeApiError(error, tried) +
+      " 이 글에는 엉뚱한 내장 댓글을 달지 않고 멈췄어요. 잠시 뒤 다시 시도하거나, 내장 캐릭터로 받을 수 있어요.";
+    box.hidden = false;
+    showToast("AI 댓글을 달지 못했어요 · 위쪽 안내를 확인해 주세요");
+  }
+  function hideAiNotice() {
+    const box = document.getElementById("aiNotice");
+    if (box) box.hidden = true;
+    aiNoticeState = null;
   }
 
   /* ══════════════════════════════════════════════
@@ -1475,7 +1671,7 @@
       chip.style.color = "#fff";
       if (status) {
         status.className = "status ok";
-        status.innerHTML = "<b>AI 모드가 켜져 있어요.</b> Gemini가 글을 읽고 새로운 캐릭터 댓글을 만들어 줍니다.";
+        status.innerHTML = "<b>AI 모드가 켜져 있어요.</b> Gemini(" + esc(workingModel || PRIMARY_MODEL) + ")가 글을 읽고 이 글에 맞는 댓글을 만들어 줍니다.";
       }
       document.getElementById("apiKeyInput").value = settings.apiKey;
     } else {
@@ -1501,24 +1697,50 @@
   async function testKey(key) {
     const status = document.getElementById("keyStatus");
     status.className = "status";
-    status.textContent = "연결 확인 중…";
+    status.textContent = "연결 확인 중… 보통 1~2초 걸려요";
     const prompt = "이 문장을 그대로 따라 써: OK";
+    const tried = [];
     let lastErr = null;
-    for (let i = 0; i < MODELS.length; i++) {
-      try {
-        await geminiRequest(prompt, MODELS[i], key, { json: false, maxOutputTokens: 12, temperature: 0 });
-        status.className = "status ok";
-        status.innerHTML = "<b>연결 성공!</b> " + MODELS[i] + " 모델로 댓글을 만들 수 있어요.";
-        return true;
-      } catch (e) {
-        lastErr = e;
-        console.warn(e);
-        if (e && (e.status === 400 || e.status === 403)) break;
+    let candidates = preferredModels();
+
+    for (let round = 0; round < 2; round++) {
+      let sawModelMissing = false;
+      for (let i = 0; i < candidates.length; i++) {
+        const model = candidates[i];
+        if (tried.indexOf(model) !== -1) continue;
+        tried.push(model);
+        try {
+          await geminiRequest(prompt, model, key, { json: false, maxOutputTokens: 12, temperature: 0 });
+          workingModel = model;
+          status.className = "status ok";
+          status.innerHTML = "<b>연결 성공!</b> " + esc(model) + " 모델로 댓글을 만들 수 있어요.";
+          return true;
+        } catch (e) {
+          lastErr = e;
+          console.warn("[gemini test] " + model + " 실패:", e);
+          if (isKeyError(e)) {
+            status.className = "status err";
+            status.textContent = "연결 실패: " + describeApiError(e, tried);
+            return false;
+          }
+          if (isModelMissing(e)) sawModelMissing = true;
+        }
       }
+      // 404면 모델이 바뀌었을 수 있으니 목록에서 사용 가능한 모델을 자동 선택해 한 번 더
+      if (round === 0 && sawModelMissing) {
+        status.textContent = "모델이 바뀌었나 봐요. 사용 가능한 모델을 찾는 중…";
+        try {
+          const found = await discoverModels(key, true);
+          candidates = found.filter(function (m) { return tried.indexOf(m) === -1; });
+          if (candidates.length) continue;
+        } catch (e) {
+          if (!lastErr) lastErr = e;
+        }
+      }
+      break;
     }
     status.className = "status err";
-    status.textContent = "연결 실패: " + (lastErr && lastErr.message ? lastErr.message : "알 수 없는 오류") +
-      " — 키를 다시 확인해 주세요.";
+    status.textContent = "연결 실패: " + describeApiError(lastErr, tried);
     return false;
   }
 
@@ -1765,6 +1987,25 @@
       updateModeUI();
       showToast("키를 지웠어요. 내장 캐릭터 모드로 돌아왔어요");
     });
+
+    const aiRetry = document.getElementById("aiRetry");
+    if (aiRetry) aiRetry.addEventListener("click", function () {
+      const st = aiNoticeState;
+      hideAiNotice();
+      if (!st) return;
+      if (!postById(st.postId)) { showToast("글을 찾을 수 없어요"); return; }
+      runCommentFlow(st.postId, { count: st.count, extra: st.extra });
+    });
+    const aiLocal = document.getElementById("aiLocal");
+    if (aiLocal) aiLocal.addEventListener("click", function () {
+      const st = aiNoticeState;
+      hideAiNotice();
+      if (!st) return;
+      if (!postById(st.postId)) { showToast("글을 찾을 수 없어요"); return; }
+      runCommentFlow(st.postId, { count: st.count, extra: st.extra, forceLocal: true });
+    });
+    const aiClose = document.getElementById("aiClose");
+    if (aiClose) aiClose.addEventListener("click", hideAiNotice);
 
     // 백업
     document.getElementById("exportBtn").addEventListener("click", exportData);
