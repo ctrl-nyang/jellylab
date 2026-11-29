@@ -893,6 +893,11 @@
     }
 
     const usedLines = {};
+    function lineText(l) { return l[2].replace(/\{noun\}/g, topic.noun); }
+    // 이미 달린 댓글과 같은 문장은 다시 쓰지 않는다
+    const existingTexts = {};
+    (post.comments || []).forEach(function (c) { existingTexts[c.text] = true; });
+    pool.forEach(function (l) { if (existingTexts[lineText(l)]) usedLines[lineText(l)] = true; });
     function matchesTopic(l) {
       if (l[1] === 0 || l[1] === "neg") return false;
       if (l[1] === topic.key) return true;
@@ -902,7 +907,7 @@
     }
     function take(voice, wantTopic) {
       const cands = pool.filter(function (l) {
-        if (usedLines[l[2]] || l[0] !== voice) return false;
+        if (usedLines[lineText(l)] || l[0] !== voice) return false;
         if (l[1] === "neg" && mood === "pos") return false;
         if (mood === "pos" && l[1] === 0 && isComfortLine(l[2])) return false;
         return wantTopic ? matchesTopic(l) : (l[1] === 0 || l[1] === "neg" || matchesTopic(l));
@@ -918,14 +923,14 @@
       let line = i < nTopic ? take(c.voice, true) : null;
       if (!line) line = take(c.voice, false);
       if (!line) {
-        const left = pool.filter(function (l) { return !usedLines[l[2]]; });
+        const left = pool.filter(function (l) { return !usedLines[lineText(l)]; });
         line = left.length ? pick(left) : pick(pool);
       }
-      usedLines[line[2]] = true;
+      usedLines[lineText(line)] = true;
       return {
         name: c.name,
         emoji: c.emoji,
-        text: line[2].replace(/\{noun\}/g, topic.noun)
+        text: lineText(line)
       };
     });
   }
