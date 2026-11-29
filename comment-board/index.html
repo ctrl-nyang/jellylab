@@ -656,7 +656,7 @@
   const SETTINGS_KEY = "anon-lounge.settings.v1";
   /* 최신 flash를 1순위로 호출하고, 404가 나면 사용 가능한 flash 모델을 자동 탐색한다 */
   const PRIMARY_MODEL = "gemini-3.8-flash";
-  /* 후보는 2개만 — 첫 모델이 404(모델 사라짐)일 때만 다음 후보·모델 목록 탐색으로 넘어간다 */
+  /* 후보는 2개 — 첫 모델이 404(모델 사라짐)뿐 아니라 500/503/429(서버 혼잡·한도)일 때도 다음 후보·모델 목록 탐색으로 넘어간다 */
   const MODEL_PREFERENCE = [PRIMARY_MODEL, "gemini-2.5-flash"];
   const MODELS_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
   /* 무한 대기 차단 — 이 시간이 지나면 요청을 끊고 안내 배너로 넘긴다 */
@@ -2567,6 +2567,16 @@
     if (e.status === 404) return true;
     return /no longer available|not found|not supported|does not exist/i.test(e.detail || e.message || "");
   }
+  // 다음 후보 모델로 넘어가 볼 만한 실패인지 판단한다.
+  // 404(모델 사라짐)와 500/503/429는 서버가 바로 거절한 것이라 기다릴 필요 없이 다른 모델로 넘어가면 살 수 있다.
+  // 타임아웃(20초 초과)과 네트워크 단절은 또 기다리면 오래 걸리므로, 키 오류는 키를 고쳐야 하므로 즉시 멈춘다.
+  function canFallBack(e) {
+    if (!e) return false;
+    if (isKeyError(e)) return false;
+    if (e.timeout || e.network) return false;
+    if (isModelMissing(e)) return true;
+    return e.status === 500 || e.status === 503 || e.status === 429;
+  }
 
   function describeApiError(e, tried) {
     const triedText = (tried && tried.length) ? " (시도한 모델: " + tried.join(", ") + ")" : "";
@@ -2829,10 +2839,10 @@
       return list;
     }
 
-    // 1) 알려진 후보 모델부터. 404(모델 사라짐)일 때만 다음 후보로 넘어가고,
-    //    429·500·타임아웃·네트워크 오류는 곧바로 멈춰 안내 배너로 넘긴다(연속 지연·무한 대기 방지).
+    // 1) 알려진 후보 모델부터. 404(모델 사라짐)와 500/503/429(서버 혼잡·한도)면 다음 후보로 넘어가고,
+    //    타임아웃·네트워크·키 오류는 곧바로 멈춰 안내 배너로 넘긴다(연속 지연·무한 대기 방지).
     const known = preferredModels();
-    let sawModelMissing = false;
+    let canDiscover = false;
     for (let i = 0; i < known.length; i++) {
       const model = known[i];
       if (tried.indexOf(model) !== -1) continue;
@@ -2841,15 +2851,15 @@
       } catch (e) {
         console.warn("[gemini] " + model + " 실패:", e);
         lastErr = e;
-        if (!isModelMissing(e) || isKeyError(e)) {
+        if (!canFallBack(e)) {
           return { mode: "ai_error", error: e, tried: tried.slice() };
         }
-        sawModelMissing = true;
+        canDiscover = true;
       }
     }
 
-    // 2) 모든 후보가 404일 때만 모델 목록을 새로 받아 최신 flash 모델을 시도한다.
-    if (sawModelMissing) {
+    // 2) 후보가 모두 실패했을 때 모델 목록을 새로 받아 최신 flash 모델을 시도한다.
+    if (canDiscover) {
       try {
         const found = await discoverModels(settings.apiKey, true);
         const queue = found.filter(function (m) { return tried.indexOf(m) === -1; }).slice(0, 3);
@@ -2860,7 +2870,7 @@
           } catch (e) {
             console.warn("[gemini] " + model + " 실패:", e);
             lastErr = e;
-            if (!isModelMissing(e) || isKeyError(e)) {
+            if (!canFallBack(e)) {
               return { mode: "ai_error", error: e, tried: tried.slice() };
             }
           }
@@ -2937,7 +2947,8 @@
     };
   }
 
-  // 후보 모델을 차례로 시도하고, 모두 404일 때만 모델 목록을 새로 받아 본다
+  // 후보 모델을 차례로 시도하고, 후보가 모두 실패하면 모델 목록을 새로 받아 본다
+  // (404·500·503·429는 다음 후보로 넘어가고, 타임아웃·네트워크·키 오류는 즉시 멈춘다)
   async function callModelChain(task) {
     const tried = [];
     let lastErr = null;
@@ -2951,7 +2962,7 @@
       } catch (e) {
         console.warn("[gemini] " + model + " 실패:", e);
         lastErr = e;
-        if (!isModelMissing(e) || isKeyError(e)) return { ok: false, error: e, tried: tried.slice() };
+        if (!canFallBack(e)) return { ok: false, error: e, tried: tried.slice() };
       }
     }
     try {
@@ -2965,7 +2976,7 @@
         } catch (e) {
           console.warn("[gemini] " + model + " 실패:", e);
           lastErr = e;
-          if (!isModelMissing(e) || isKeyError(e)) return { ok: false, error: e, tried: tried.slice() };
+          if (!canFallBack(e)) return { ok: false, error: e, tried: tried.slice() };
         }
       }
     } catch (e) {
@@ -3024,23 +3035,49 @@
     const original = btn.textContent;
     btn.disabled = true;
     btn.textContent = "🎲 정보글 찾는 중…";
+    let added = false;
     try {
       let post = null;
+      let notice = "";
       if (settings.apiKey) {
         const topic = pick(INFO_TOPICS);
         const res = await makeInfoPostAI(topic);
-        if (res.ok) post = infoPostFromData(res.result, topic, "ai");
-        else showToast("AI 정보글을 만들지 못했어요 · " + describeApiError(res.error, res.tried));
+        if (res.ok) {
+          post = infoPostFromData(res.result, topic, "ai");
+        } else if (isKeyError(res.error)) {
+          // 키 문제일 때만 내장 글로 넘기지 않고 키 확인을 안내한다
+          showToast("AI 키가 거부됐어요 · 설정에서 Gemini 키를 다시 확인해 주세요");
+          return;
+        } else {
+          // AI가 혼잡(500/503/429)하거나 모델을 못 찾아도 빈손으로 끝내지 않고 내장 정보글을 올린다
+          post = nextLocalInfoPost();
+          notice = "AI 서버가 혼잡해 준비된 추천 글을 가져왔어요";
+        }
       } else {
         post = nextLocalInfoPost();
       }
       if (!post) return;
       state.posts.unshift(post);
+      added = true;
       save();
       renderFeed();
-      showToast("새 정보글을 가져왔어요 · " + post.topicLabel);
+      showToast(notice || ("새 정보글을 가져왔어요 · " + post.topicLabel));
     } catch (e) {
       console.warn(e);
+      // 예상 못 한 오류에도 빈손으로 끝내지 않도록 준비된 정보글로 마무리한다
+      if (!added) {
+        try {
+          const post = nextLocalInfoPost();
+          state.posts.unshift(post);
+          added = true;
+          save();
+          renderFeed();
+          showToast("AI 서버가 혼잡해 준비된 추천 글을 가져왔어요");
+          return;
+        } catch (e2) {
+          console.warn(e2);
+        }
+      }
       showToast("정보글을 만들지 못했어요 · " + ((e && e.message) || "다시 시도해 주세요"));
     } finally {
       btn.disabled = false;
