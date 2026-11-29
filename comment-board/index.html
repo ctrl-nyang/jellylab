@@ -2319,6 +2319,95 @@
     INFO_POOL[k].forEach(function (it, i) { it.id = k + "-" + i; });
   });
 
+  /* 정보글에 달리는 짧은 커뮤니티 반응 — 위로·감정 공감이 아니라 정보에 반응하는 말 */
+  const INFO_REACTION_LINES = [
+    "이거 진짜 유용하네요. 저장해 뒀습니다",
+    "저도 궁금했던 건데 정리해 주셔서 고맙습니다",
+    "메모했습니다. 이번 주에 하나 해볼게요",
+    "이런 글 좋아요. 다음 편도 기대할게요 ㅋㅋ",
+    "{topic} 쪽은 잘 몰라서 그런데 하나만 더 설명해 주실 수 있나요?",
+    "이건 몰랐어요. 오늘 하나 배워 갑니다",
+    "저도 비슷하게 해보고 있는데 공감됩니다",
+    "출처가 궁금해요. 더 찾아볼 수 있을까요?",
+    "첫 번째 항목은 진짜 중요한 것 같아요",
+    "읽다가 바로 저장했습니다 📌",
+    "저는 살짝 다르게 해봤는데 그것도 괜찮았어요",
+    "이 글 보고 오늘 저녁에 해보려고요",
+    "두 번째 항목은 저도 실천 중인데 효과 있었습니다",
+    "한 줄 요약까지 있으면 완벽할 것 같아요",
+    "이런 실용적인 글 더 올려 주세요",
+    "저는 반대로 해봤다가 실패했는데 이유를 알 것 같네요",
+    "가족에게도 공유해 봐야겠습니다",
+    "적어 두고 하나씩 체크해 보려고요 ✅"
+  ];
+
+  function buildInfoReactions(post, count, avoidNames) {
+    const usedNames = {};
+    (avoidNames || []).forEach(function (n) { usedNames[n] = true; });
+    (post.comments || []).forEach(function (c) { usedNames[c.name] = true; });
+    const existing = {};
+    (post.comments || []).forEach(function (c) { existing[c.text] = true; });
+    const names = shuffle(CHARS).filter(function (c) { return !usedNames[c.name]; });
+    const lines = shuffle(INFO_REACTION_LINES.slice());
+    const topic = detectTopic(post).noun;
+    const out = [];
+    let ni = 0;
+    for (let i = 0; i < lines.length && out.length < count; i++) {
+      const text = lines[i].replace(/\{topic\}/g, topic);
+      if (existing[text]) continue;
+      let ch = names[ni];
+      if (!ch) {
+        const base = pick(CHARS);
+        let name = base.name;
+        let n = 2;
+        while (usedNames[name]) { name = base.name + " " + n; n++; }
+        ch = { name: name, emoji: base.emoji };
+      }
+      ni++;
+      usedNames[ch.name] = true;
+      out.push({ name: ch.name, emoji: ch.emoji, text: text, kind: "", style: "" });
+    }
+    return out;
+  }
+
+  /* 정보글에 달 댓글을 만드는 프롬프트 — 감정 위로가 아니라 정보에 반응 */
+  function buildInfoCommentPrompt(post, count, avoidNames) {
+    const avoid = (avoidNames && avoidNames.length)
+      ? "이미 달린 닉네임(" + avoidNames.slice(0, 20).join(", ") + ")과 겹치지 않게, 서로 완전히 다른 닉네임으로."
+      : "서로 완전히 다른 닉네임으로.";
+    const already = (post.comments || []).slice(-6).map(function (c) {
+      return "- " + String(c.text || "").replace(/\s+/g, " ").slice(0, 70);
+    }).join("\n");
+    return [
+      "너는 한국의 익명 커뮤니티 '익명 라운지'에서 아래 정보글에 짧은 댓글을 다는 서로 다른 유저 " + count + "명이다.",
+      "이 글은 일상 고민 상담이 아니라 정보·팁·추천 글이다. 위로하거나 감정을 달래는 댓글이 아니라, 글에 담긴 정보에 반응해라.",
+      "",
+      "[반응 방식 — 골고루 섞어라]",
+      "- 바로 해볼 것 같다는 반응",
+      "- 자기 경험을 한 줄 보태기 (내가 해보니 어땠다)",
+      "- 궁금한 점 하나 질문하기",
+      "- 글의 특정 항목을 짚어 동의하거나 살짝 다른 방법 제안하기",
+      "",
+      "[규칙]",
+      "- 댓글마다 글에 나온 구체적인 항목·표현을 짚어라.",
+      "- '힘내세요', '마음이 어떠셨을지', '잘하고 있어요' 같은 위로·감정 표현은 쓰지 마라. 이 글은 정보글이다.",
+      "- 글에 없는 사실·수치·제품을 지어내지 마라. 질문은 괜찮지만 단정하지 마라.",
+      "- 광고·구매 유도·투자 권유는 금지.",
+      "- 댓글마다 1~2문장, 80자 이내. 이모지는 0~1개.",
+      "- kind는 '꿀팁·관점·유머·칭찬·공감·자기계발' 중에서만. 정보글에서는 '꿀팁'·'관점'·'유머'·'칭찬' 위주로, '공감'은 정보에 동의할 때만.",
+      "- 닉네임은 한국 커뮤니티식 익명 닉네임 2~12자. " + avoid,
+      "",
+      '출력은 JSON만: {"comments":[{"name":"...","emoji":"...","kind":"공감|유머|자기계발|칭찬|꿀팁|관점","text":"..."}]}',
+      already ? "" : "",
+      already ? "[이미 달린 댓글 — 같은 말을 반복하지 말고 이어서]" : "",
+      already || "",
+      "",
+      "[정보글]",
+      "제목: " + (post.title || "(없음)"),
+      "본문: " + post.body
+    ].join("\n");
+  }
+
   /* ══════════════════════════════════════════════
      Gemini API
   ══════════════════════════════════════════════ */
@@ -2716,10 +2805,15 @@
 
   async function makeComments(post, count, avoidNames) {
     if (!settings.apiKey) {
-      return { mode: "local", list: buildOfflineComments(post, count, avoidNames) };
+      const list = post.info
+        ? buildInfoReactions(post, count, avoidNames)
+        : buildOfflineComments(post, count, avoidNames);
+      return { mode: "local", list: list };
     }
     const existing = (post.comments || []).map(function (c) { return c.text; });
-    const prompt = buildPrompt(post, count, avoidNames || [], { existing: existing });
+    const prompt = post.info
+      ? buildInfoCommentPrompt(post, count, avoidNames || [])
+      : buildPrompt(post, count, avoidNames || [], { existing: existing });
     const mediaParts = await buildMediaParts(post);
     const tried = [];
     let lastErr = null;
@@ -3110,7 +3204,10 @@
     const avoid = (post.comments || []).map(function (c) { return c.name; });
     let result;
     if (opts.forceLocal) {
-      result = { mode: "local", list: buildOfflineComments(post, count, avoid) };
+      const localList = post.info
+        ? buildInfoReactions(post, count, avoid)
+        : buildOfflineComments(post, count, avoid);
+      result = { mode: "local", list: localList };
     } else {
       try {
         result = await makeComments(post, count, avoid);
