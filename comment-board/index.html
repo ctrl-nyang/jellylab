@@ -263,6 +263,7 @@
   }
   .c-tag.tip { color: #8a6a12; background: #fdf4d7; border-color: #f2e3ae; }
   .c-tag.lens { color: #3c5a86; background: #e9f0fa; border-color: #d3e0f2; }
+  .c-tag.praise { color: #a8445f; background: #fdeef2; border-color: #f7d7e0; }
   .c-time { font-size: 10.5px; color: #aaa092; font-variant-numeric: tabular-nums; }
   .c-text { margin: 3px 0 0; font-size: 13.8px; line-height: 1.6; color: #3b352f; white-space: pre-wrap; }
   .typing { display: flex; align-items: center; gap: 8px; padding: 2px 0 2px 2px; animation: fadeIn .3s ease both; }
@@ -436,7 +437,7 @@
 
   <footer class="foot">
     글과 댓글은 이 브라우저에만 저장됩니다 · 설정에서 백업할 수 있어요<br />
-    여기는 익명 공간이에요. 서로에게 조금만 다정하게.
+    공감과 칭찬, 꿀팁, 다른 시각이 섞여 답합니다. 여기는 익명 공간이에요.
   </footer>
 </main>
 
@@ -449,7 +450,7 @@
 
     <section class="sec">
       <h3>AI 댓글 (Gemini API)</h3>
-      <p>키를 넣으면 진짜 AI가 글을 읽고 매번 새로운 캐릭터 댓글을 달아 줍니다. 키는 이 브라우저에만 저장되고 서버로 보내지 않아요.</p>
+      <p>키를 넣으면 진짜 AI가 글을 읽고 공감·칭찬·꿀팁·다른 시각이 섞인 댓글을 달아 줍니다. 키는 이 브라우저에만 저장되고 서버로 보내지 않아요.</p>
       <div class="field">
         <input id="apiKeyInput" type="password" placeholder="Gemini API 키 붙여넣기" autocomplete="off" spellcheck="false" aria-label="Gemini API 키" />
         <button class="peek" id="peekKey" type="button" aria-label="키 보기">👁</button>
@@ -616,14 +617,19 @@
     { name: "새벽 배달 라이더", emoji: "🛵", voice: "dry" },
     { name: "월요병 만성환자", emoji: "😵‍💫", voice: "dry" },
     { name: "과몰입 F언니", emoji: "💐", voice: "warm" },
-    { name: "무한긍정 담당", emoji: "🌻", voice: "warm" },
+    { name: "무한긍정 담당", emoji: "🌻", voice: "praise" },
+    { name: "칭찬 봇", emoji: "🌟", voice: "praise" },
+    { name: "응원단 3번", emoji: "📣", voice: "praise" },
+    { name: "사실은 다 알아주는 사람", emoji: "🫶", voice: "praise" },
+    { name: "오늘의 목격자", emoji: "👏", voice: "praise" },
+    { name: "덕담 배달부", emoji: "🎁", voice: "praise" },
     { name: "지나가던 냥집사", emoji: "🐱", voice: "warm" },
     { name: "눈물 많은 팀원", emoji: "💧", voice: "warm" },
     { name: "새벽감성 대학생", emoji: "🌃", voice: "warm" },
     { name: "카페 사장님", emoji: "☕", voice: "warm" },
     { name: "엄마 친구 아들", emoji: "🧑‍🍳", voice: "warm" },
     { name: "고양이 3마리 집사", emoji: "🐈", voice: "warm" },
-    { name: "옆자리 사수", emoji: "🪑", voice: "warm" },
+    { name: "옆자리 사수", emoji: "🪑", voice: "praise" },
     { name: "유쾌한 드립러", emoji: "🤡", voice: "fun" },
     { name: "떡볶이 두 그릇", emoji: "🍜", voice: "fun" },
     { name: "노래방 18번", emoji: "🎤", voice: "fun" },
@@ -668,28 +674,44 @@
     { key: "weather", noun: "날씨", words: ["비가", "비 와", "눈이", "날씨", "추워", "더워", "바람"] }
   ];
 
-  function detectTopic(post) {
+  function analyzePost(post) {
     const text = ((post.title || "") + " " + (post.body || "")).toLowerCase();
-    let best = null;
-    let bestScore = 0;
-    for (let i = 0; i < TOPICS.length; i++) {
-      const t = TOPICS[i];
+    const scored = TOPICS.map(function (t) {
       let score = 0;
       for (let j = 0; j < t.words.length; j++) {
         if (text.indexOf(t.words[j]) !== -1) score++;
       }
-      if (score > bestScore) { bestScore = score; best = t; }
-    }
-    let topic = best || { key: "general", noun: "그 일" };
-    // "축하 안 해줬다" 같은 반전된 기쁨 표현은 위로 쪽으로
+      return { topic: t, score: score };
+    }).filter(function (s) { return s.score > 0; })
+      .sort(function (a, b) { return b.score - a.score; });
+
+    let topic = scored.length ? scored[0].topic : { key: "general", noun: "그 일" };
+    let mood = topic.key === "happy" ? "pos" : "neg";
+    // "축하 안 해줬다"처럼 뒤집힌 기쁨 표현은 위로 쪽으로
     if (topic.key === "happy") {
       const negs = ["안 ", "못 ", "아무도", "없", "싫", "슬프", "우울", "힘들", "지쳤", "짜증", "속상", "서운", "외로", "걱정", "불안", "눈물"];
       for (let i = 0; i < negs.length; i++) {
-        if (text.indexOf(negs[i]) !== -1) return { key: "worry", noun: "그 마음" };
+        if (text.indexOf(negs[i]) !== -1) {
+          topic = { key: "worry", noun: "그 마음" };
+          mood = "neg";
+          break;
+        }
       }
     }
-    return topic;
+
+    // 마인드맵처럼 두세 갈래 주제를 함께 열어 둔다
+    const keys = [topic.key];
+    scored.forEach(function (s) {
+      if (keys.length >= 3) return;
+      const k = s.topic.key;
+      if (keys.indexOf(k) !== -1) return;
+      if (mood === "neg" && k === "happy") return;
+      keys.push(k);
+    });
+    return { topic: topic, keys: keys, mood: mood };
   }
+
+  function detectTopic(post) { return analyzePost(post).topic; }
 
   /* 보이스: dry(팩폭·현실) · warm(다정) · fun(드립) · calm(차분) */
   const LINES = {
@@ -787,7 +809,21 @@
       ["lens", "love", "상대의 답장 속도는 님의 가치와 무관함. 사람마다 속도가 다를 뿐임."],
       ["lens", "diet", "몸은 저울 숫자 하나로 설명되지 않음. 잠·수분·주기만 바뀌어도 숫자는 흔들림."],
       ["lens", 0, "잘 안 풀린 게 아니라 아직 안 끝난 것임. 끝난 게 아니면 평가도 아직 못 함."],
-      ["lens", "alone", "혼자 있는 시간은 비어 있는 게 아니라, 님 것으로만 채워도 되는 시간임."]
+      ["lens", "alone", "혼자 있는 시간은 비어 있는 게 아니라, 님 것으로만 채워도 되는 시간임."],
+      ["lens", "tired", "지금의 지침은 '멈춤'이 아니라 '충전 필요' 신호임. 고장 난 게 아님."],
+      ["lens", "work", "그 회의에서 님이 빠진 건 님이 부족해서가 아니라, 그 자리가 원래 그런 자리였을 수 있음."],
+      ["lens", "worry", "후회한다는 건 그때보다 지금의 기준이 높아졌다는 뜻임. 성장한 거임."],
+
+      ["praise", "work", "이 상황에서 이 정도로 버틴 사람이면 어디서든 굴러갈 사람임. 진짜로."],
+      ["praise", "work", "님은 일을 대하는 태도가 성실함. 그건 결국 드러나게 돼 있음."],
+      ["praise", "tired", "이만큼 지쳤다는 건 그만큼 열심히 살았다는 뜻임. 인정할 건 인정하셈."],
+      ["praise", "love", "상대 마음을 이렇게 오래 생각해 주는 사람이 귀함. 님은 그런 사람임."],
+      ["praise", "diet", "3주 버틴 것만으로 대단한 거임. 대부분 일주일도 못 가 ㅋㅋ"],
+      ["praise", "happy", "이거 님이 만든 결과임. 운으로만 되는 게 아님. 축하함."],
+      ["praise", "worry", "고민을 이렇게 구체적으로 적는 사람은 진짜 해결할 사람임. 대충 사는 사람은 이렇게 못 씀."],
+      ["praise", "health", "아픈데도 하루 챙긴 것만으로 충분히 잘한 거임. 스스로 좀 칭찬해 주셈."],
+      ["praise", 0, "님 글 읽으면 사람이 참 성실하다는 느낌이 듦. 이런 사람이 결국 이김."],
+      ["praise", 0, "말투에서 이미 배려가 느껴짐. 그런 사람이 오래 감."]
     ],
 
     thread: [
@@ -864,7 +900,20 @@
       ["lens", "tired", "쉬고 싶은 마음은 게으름이 아니라 몸의 계산이에요. 오늘은 그 계산을 믿어도 괜찮아요 🌤️"],
       ["lens", "diet", "몸은 숫자 하나로 설명되지 않아요. 잠과 수분, 주기만 달라져도 저울은 흔들립니다 ⚖️"],
       ["lens", 0, "잘 안 된 게 아니라 아직 끝나지 않은 거예요. 끝나지 않았으면 평가도 아직 없어요 🌱"],
-      ["lens", "alone", "혼자인 시간은 비어 있는 게 아니라, 님 것으로만 채워도 되는 시간이에요 🕯️"]
+      ["lens", "alone", "혼자인 시간은 비어 있는 게 아니라, 님 것으로만 채워도 되는 시간이에요 🕯️"],
+      ["lens", "tired", "지금의 지침은 멈춤이 아니라 충전이 필요한 신호예요. 고장 난 게 아니에요 🔋"],
+      ["lens", "work", "그 자리에서 빠진 게 님이 부족해서가 아닐 수 있어요. 자리가 원래 그런 자리였을 수도요 🪑"],
+      ["lens", "worry", "후회한다는 건 그때보다 지금의 눈이 높아졌다는 뜻이에요. 자란 거예요 🌱"],
+
+      ["praise", "work", "이런 상황에서도 이렇게 정리해 이야기하시는 분이에요. 정말 단단한 사람이에요 🌟"],
+      ["praise", "tired", "이만큼 지쳤다는 건 그만큼 열심히 살아오셨다는 뜻이에요. 스스로를 칭찬해 주세요 🌻"],
+      ["praise", "love", "상대 마음을 이렇게 오래 들여다보는 사람은 귀해요. 님은 그런 사람이에요 💛"],
+      ["praise", "diet", "3주를 버티셨다니 대단해요. 대부분 일주일도 못 가요 🌱"],
+      ["praise", "happy", "이건 님이 만든 결과예요. 운이 아니라 노력이에요. 정말 축하드려요 🎉"],
+      ["praise", "worry", "고민을 이렇게 구체적으로 적을 수 있는 사람은 해결도 잘해요. 대충 사는 사람은 이렇게 못 써요 ✍️"],
+      ["praise", "health", "아픈 와중에도 하루를 챙기셨네요. 그거 진짜 대단한 거예요 🍵"],
+      ["praise", 0, "님 글엔 사람을 대하는 진심이 느껴져요. 그게 제일 큰 장점이에요 🌼"],
+      ["praise", 0, "이런 마음을 가지고 사는 사람이 결국 좋은 사람을 만나요. 저는 믿어요 💫"]
     ],
 
     dc: [
@@ -941,7 +990,20 @@
       ["lens", "worry", "못 골라서 어려운 게 아니라 둘 다 아까워서 그런 거임. 덜 아픈 쪽 고르셈."],
       ["lens", "tired", "쉬고 싶은 건 게으름이 아니라 몸이 계산한 거임. 오늘은 그거 믿어."],
       ["lens", "diet", "몸은 숫자 하나로 설명 안 됨. 잠·수분·주기만 바뀌어도 저울은 흔들림."],
-      ["lens", "alone", "혼자인 시간은 빈 게 아니라 님 걸로만 채워도 되는 시간임."]
+      ["lens", "alone", "혼자인 시간은 빈 게 아니라 님 걸로만 채워도 되는 시간임."],
+      ["lens", "tired", "지금 지친 건 고장 난 게 아니라 충전이 필요하다는 신호임."],
+      ["lens", "work", "님 빠진 자리가 님 자리가 아닐 수도 있음. 그게 나을 수도 있고."],
+      ["lens", "worry", "후회한다는 건 그때보다 지금 눈이 높아졌다는 거임. 성장임 ㅇㅇ"],
+
+      ["praise", "work", "이 상황에서 이만큼 버틴 거면 진짜 잘한 거임. 인정 ㅇㅇ"],
+      ["praise", "tired", "이만큼 지친 건 그만큼 열심히 살았다는 뜻임. 님 잘했음."],
+      ["praise", "love", "상대 마음 이렇게 오래 생각하는 사람 흔하지 않음. 님은 귀한 사람임 ㅋㅋ"],
+      ["praise", "diet", "3주 버팀? 이거 진짜 대단한 거임. 나는 3일임."],
+      ["praise", "happy", "이거 님이 만든 거임. 운 아님. 축하한다 진짜."],
+      ["praise", "worry", "고민 이렇게 구체적으로 쓰는 사람이 결국 해결함. ㅇㅇ"],
+      ["praise", "health", "아픈데 하루 챙긴 거 칭찬함. 이제 좀 쉬어."],
+      ["praise", 0, "님 글 읽으면 사람 되게 성실해 보임. 칭찬함."],
+      ["praise", 0, "이런 사람이 결국 이기는 거임. ㅇㅇ"]
     ]
   };
 
@@ -957,8 +1019,10 @@
   function buildOfflineComments(post, count, avoidNames) {
     const board = post.board;
     const pool = LINES[board] || LINES.blind;
-    const topic = detectTopic(post);
-    const mood = topic.key === "happy" ? "pos" : "neg";
+    const analysis = analyzePost(post);
+    const topic = analysis.topic;
+    const mood = analysis.mood;
+    const topicKeys = analysis.keys;
     const usedNames = {};
     (avoidNames || []).forEach(function (n) { usedNames[n] = true; });
     (post.comments || []).forEach(function (c) { usedNames[c.name] = true; });
@@ -966,6 +1030,7 @@
     const chars = shuffle(CHARS).filter(function (c) { return !usedNames[c.name]; });
     const tipNeed = count >= 7 ? 2 : 1;
     const lensNeed = count >= 7 ? 2 : 1;
+    const praiseNeed = count >= 7 ? 2 : 1;
     const picked = [];
     function takeVoice(voice, n) {
       for (let i = 0; i < chars.length && n > 0; i++) {
@@ -977,6 +1042,7 @@
     }
     takeVoice("tip", tipNeed);
     takeVoice("lens", lensNeed);
+    takeVoice("praise", praiseNeed);
     for (let i = 0; i < chars.length && picked.length < count; i++) {
       if (picked.indexOf(chars[i]) === -1) picked.push(chars[i]);
     }
@@ -989,6 +1055,7 @@
     function kindOf(voice) {
       if (voice === "tip") return "꿀팁";
       if (voice === "lens") return "관점";
+      if (voice === "praise") return "칭찬";
       return "공감";
     }
 
@@ -1000,7 +1067,7 @@
     pool.forEach(function (l) { if (existingTexts[lineText(l)]) usedLines[lineText(l)] = true; });
     function matchesTopic(l) {
       if (l[1] === 0 || l[1] === "neg") return false;
-      if (l[1] === topic.key) return true;
+      if (topicKeys.indexOf(l[1]) !== -1) return true;
       if (mood === "pos" && l[1] === "p") return true;
       if (topic.key === "work" && l[1] === "tired") return true;
       return false;
@@ -1021,7 +1088,7 @@
 
     return chosen.map(function (c, i) {
       let line = null;
-      if (c.voice === "tip" || c.voice === "lens") {
+      if (c.voice === "tip" || c.voice === "lens" || c.voice === "praise") {
         line = take(c.voice, true) || take(c.voice, false);
       } else {
         line = i < nTopic ? take(c.voice, true) : null;
@@ -1055,7 +1122,7 @@
           properties: {
             name: { type: "string" },
             emoji: { type: "string" },
-            kind: { type: "string", enum: ["공감", "꿀팁", "관점"] },
+            kind: { type: "string", enum: ["공감", "칭찬", "꿀팁", "관점"] },
             text: { type: "string" }
           },
           required: ["name", "emoji", "kind", "text"]
@@ -1107,31 +1174,39 @@
       : "서로 완전히 다른 닉네임으로.";
     const tipQ = count >= 7 ? 2 : 1;
     const lensQ = count >= 7 ? 2 : 1;
+    const praiseQ = count >= 7 ? 2 : 1;
     return [
       "너는 한국의 익명 커뮤니티 '" + b.label + "'에서 활동 중인 서로 다른 유저 " + count + "명이다.",
       "아래 글을 읽고, 각자 성격과 말투가 확실히 다른 익명 댓글 " + count + "개를 만들어라.",
+      "",
+      "[이 공간의 목적]",
+      "- 글쓴이는 예민하고 깊게 받아들이는 편이라 혼자 두면 부정적인 쪽으로 쏠리기 쉽다.",
+      "- 그래서 댓글은 ① 따뜻한 공감과 구체적인 칭찬 ② 실용적인 참고 정보 ③ 생각을 넓혀 주는 다른 관점과 긍정적 재해석을 고루 섞어, 읽는 사람이 스스로 긍정 쪽으로 마음을 돌릴 수 있게 한다.",
+      "- 글 하나에서 여러 갈래로 뻗어 나가라(마인드맵처럼). 같은 방향의 조언을 반복하지 말고, 일→건강, 관계→돈, 습관→수면처럼 서로 다른 갈래를 연다.",
+      "- 리프레이밍은 억지 긍정·설교가 아니라, 사실은 그대로 두고 해석만 다른 각도로 비추는 방식이다. ('네 잘못이 아니라 그 자리가 원래 그런 자리였을 수 있다', '그 지침은 고장이 아니라 충전 신호다')",
       "",
       "[게시판 분위기]",
       b.persona,
       "",
       "[댓글 구성 — 반드시 지킬 것]",
-      "- '꿀팁' 유형 최소 " + tipQ + "개: 글쓴이의 상황에 실제로 도움이 되는 구체적이고 실행 가능한 정보·생활 꿀팁을 한 가지씩. (예: 회의 뒤 결론·할 일·담당자 3줄 메모, 자기 전 30분 폰을 침대 밖에 두기, 카드값은 결제일 대신 사용일 기준으로 확인)",
-      "- '관점' 유형 최소 " + lensQ + "개: 생각을 다른 각도로 돌려 보는 한마디. 설교하지 말고 짧고 담백하게. (예: 회사에서의 나는 역할이고 퇴근 후의 내가 본체, 남의 말은 그 사람 사정에서 나온 것)",
-      "- 나머지는 '공감' 유형: 솔직한 공감·유머·응원.",
-      "- 세 유형이 섞여야 하며, 한 유형으로만 채우면 안 된다.",
+      "- '칭찬' 최소 " + praiseQ + "개: 글쓴이의 구체적인 태도·노력·강점을 짚어 주는 진짜 칭찬. 뻔한 '잘하고 있어요'만으로는 안 된다.",
+      "- '꿀팁' 최소 " + tipQ + "개: 이 상황에 실제로 도움이 되는, 바로 해볼 수 있는 정보·생활 꿀팁 한 가지씩.",
+      "- '관점' 최소 " + lensQ + "개: 다른 각도에서 다시 읽어 주는 시선 또는 긍정적 재해석. 설교하지 말고 짧고 담백하게.",
+      "- 나머지는 '공감': 솔직한 공감·유머·응원.",
+      "- 네 유형이 반드시 섞여야 하며, 한 유형으로만 채우면 안 된다.",
       "",
       "[규칙]",
-      "- 닉네임은 한국 커뮤니티에서 흔한 익명 닉네임 스타일, 2~12자. " + avoid + " (예: 야근중인 7년차, 지나가던 냥집사, 팩폭러인데 내 편, 꿀팁 수집가, 10년 뒤의 나)",
+      "- 닉네임은 한국 커뮤니티에서 흔한 익명 닉네임 스타일, 2~12자. " + avoid + " (예: 야근중인 7년차, 지나가던 냥집사, 꿀팁 수집가, 10년 뒤의 나, 칭찬 봇)",
       "- emoji: 그 유저의 성격을 나타내는 이모지 1개.",
       "- 성격을 뚜렷하게 갈라라: 어떤 이는 팩폭, 어떤 이는 다정, 어떤 이는 드립, 어떤 이는 조언자, 어떤 이는 다른 시선.",
       "- 글에 나온 구체적인 단어와 상황을 반영해서, 어디에나 붙일 수 있는 뻔한 말은 피한다.",
       "- 꿀팁은 의학적 진단·단정, 투자 권유, 법률 단정 금지. 누구나 안전하게 해볼 수 있는 수준으로.",
       "- 과한 비속어, 인신공격, 악플, 혐오, 정치·종교 논쟁 금지.",
-      "- 결국 모두 글쓴이 편이 되어 따뜻하게 응원하고 힘을 주는 느낌으로 끝난다.",
+      "- 어떤 유형이든 결국 글쓴이 편이 되어 따뜻하게 힘을 주는 느낌으로 끝난다.",
       "- 댓글마다 1~3문장, 150자 이내. 이모지는 0~2개만.",
       "- 글쓴이의 개인정보를 추측하거나 물어보지 않는다.",
       "",
-      '출력은 JSON만: {"comments":[{"name":"...","emoji":"...","kind":"공감|꿀팁|관점","text":"..."}]}',
+      '출력은 JSON만: {"comments":[{"name":"...","emoji":"...","kind":"공감|칭찬|꿀팁|관점","text":"..."}]}',
       "",
       "[글]",
       "제목: " + (post.title || "(없음)"),
@@ -1154,7 +1229,7 @@
         return {
           name: String(c.name || "익명").trim().slice(0, 20),
           emoji: String(c.emoji || "🙂").trim().slice(0, 8),
-          kind: (k === "꿀팁" || k === "관점") ? k : "공감",
+          kind: (k === "꿀팁" || k === "관점" || k === "칭찬") ? k : "공감",
           text: String(c.text).trim().slice(0, 400)
         };
       });
@@ -1166,15 +1241,25 @@
       return list.some(function (c) { return c.kind === k; });
     };
     const need = [];
+    if (!has("칭찬")) need.push("praise");
     if (!has("꿀팁")) need.push("tip");
     if (!has("관점")) need.push("lens");
     if (!need.length) return list;
-    const fills = buildOfflineComments(post, 4, list.map(function (c) { return c.name; }))
+    const fills = buildOfflineComments(post, 5, list.map(function (c) { return c.name; }))
       .filter(function (c) { return need.indexOf(c.role) !== -1; });
     const added = {};
     fills.forEach(function (c) {
-      if (list.length >= 12 || added[c.role]) return;
+      if (added[c.role]) return;
       added[c.role] = true;
+      // 10개를 넘기면 마지막 공감 댓글과 자리를 바꾼다
+      if (list.length >= 10) {
+        let idx = -1;
+        for (let i = list.length - 1; i >= 0; i--) {
+          if (list[i].kind === "공감") { idx = i; break; }
+        }
+        if (idx === -1) return;
+        list.splice(idx, 1);
+      }
       list.push({ name: c.name, emoji: c.emoji, text: c.text, kind: c.kind });
     });
     return list;
@@ -1274,6 +1359,7 @@
     let tag = "";
     if (c.kind === "꿀팁") tag = '<span class="c-tag tip">💡 꿀팁</span>';
     else if (c.kind === "관점") tag = '<span class="c-tag lens">🔭 다른 시각</span>';
+    else if (c.kind === "칭찬") tag = '<span class="c-tag praise">🌟 칭찬</span>';
     return '<li class="comment' + anim + '">' +
       '<div class="c-avatar" aria-hidden="true">' + esc(c.emoji || "🙂") + "</div>" +
       '<div class="c-main">' +
