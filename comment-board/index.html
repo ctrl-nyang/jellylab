@@ -527,8 +527,12 @@
   const SETTINGS_KEY = "anon-lounge.settings.v1";
   /* 최신 flash를 1순위로 호출하고, 404가 나면 사용 가능한 flash 모델을 자동 탐색한다 */
   const PRIMARY_MODEL = "gemini-3.8-flash";
-  const MODEL_PREFERENCE = [PRIMARY_MODEL, "gemini-3.5-flash", "gemini-2.5-flash"];
+  /* 후보는 2개만 — 첫 모델이 404(모델 사라짐)일 때만 다음 후보·모델 목록 탐색으로 넘어간다 */
+  const MODEL_PREFERENCE = [PRIMARY_MODEL, "gemini-2.5-flash"];
   const MODELS_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
+  /* 무한 대기 차단 — 이 시간이 지나면 요청을 끊고 안내 배너로 넘긴다 */
+  const CALL_TIMEOUT_MS = 20000;
+  const DISCOVER_TIMEOUT_MS = 10000;
   let modelDiscovery = { key: "", list: [] };
   let workingModel = "";
   let discoveryPromise = null;
@@ -563,7 +567,8 @@
   /* ── 상태 ── */
   let state = { posts: [] };
   let settings = { apiKey: "" };
-  let busyPosts = {};        // postId -> true (댓글 생성 중)
+  let busyPosts = {};        // postId -> { ai:boolean, startedAt:number } (댓글 생성 중)
+  let typingTimers = {};     // postId -> 타이핑 문구 전환 타이머
   let revealQueue = {};      // postId -> 타이핑 여부
   let seenPosts = {};
   let seenComments = {};
@@ -1729,6 +1734,15 @@
     required: ["comments"]
   };
 
+  function timeoutError(model, ms) {
+    const wait = ms || CALL_TIMEOUT_MS;
+    const err = new Error("응답 시간이 너무 오래 걸려요 (" + Math.round(wait / 1000) + "초)");
+    err.timeout = true;
+    err.timeoutMs = wait;
+    err.model = model || "";
+    return err;
+  }
+
   async function geminiCall(prompt, model, apiKey, opts) {
     opts = opts || {};
     const url = MODELS_ENDPOINT + "/" + encodeURIComponent(model) +
@@ -1741,41 +1755,66 @@
       generationConfig.responseMimeType = "application/json";
       generationConfig.responseSchema = RESPONSE_SCHEMA;
     }
-    let res;
+    // 응답이 오지 않아도 영원히 기다리지 않는다 — 시간이 지나면 요청을 끊고 빨간불을 켜 안내로 넘긴다
+    const timeoutMs = opts.timeoutMs || CALL_TIMEOUT_MS;
+    const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    let timedOut = false;
+    let trip = null;
+    const guard = new Promise(function (_, reject) { trip = reject; });
+    guard.catch(function () {});  // 경합에서 진 시간 초과 신호가 콘솔 오류로 남지 않게
+    const timer = setTimeout(function () {
+      timedOut = true;
+      if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+      if (trip) trip(timeoutError(model, timeoutMs));
+    }, timeoutMs);
+    function aborted() { return timedOut || !!(ctrl && ctrl.signal.aborted); }
     try {
-      res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ role: "user", parts: [{ text: prompt }].concat(opts.parts || []) }],
-          generationConfig: generationConfig
-        })
-      });
-    } catch (netErr) {
-      const err = new Error("네트워크 오류 · " + ((netErr && netErr.message) || "연결 실패"));
-      err.network = true;
-      err.model = model;
-      throw err;
+      let res;
+      try {
+        res = await Promise.race([
+          fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ role: "user", parts: [{ text: prompt }].concat(opts.parts || []) }],
+              generationConfig: generationConfig
+            }),
+            signal: ctrl ? ctrl.signal : undefined
+          }),
+          guard
+        ]);
+      } catch (netErr) {
+        if (aborted()) throw timeoutError(model, timeoutMs);
+        const err = new Error("네트워크 오류 · " + ((netErr && netErr.message) || "연결 실패"));
+        err.network = true;
+        err.model = model;
+        throw err;
+      }
+      if (!res.ok) {
+        let detail = "";
+        try { const j = await res.json(); detail = (j && j.error && j.error.message) || ""; } catch (e) {}
+        const err = new Error("HTTP " + res.status + (detail ? " · " + detail : ""));
+        err.status = res.status;
+        err.detail = detail;
+        err.model = model;
+        throw err;
+      }
+      let data = null;
+      try { data = await res.json(); } catch (e) {
+        if (aborted()) throw timeoutError(model, timeoutMs);
+        throw new Error("응답을 읽지 못했어요");
+      }
+      const cand = data && data.candidates && data.candidates[0];
+      const parts = cand && cand.content && cand.content.parts;
+      const text = parts ? parts.map(function (p) { return p.text || ""; }).join("") : "";
+      if (!text) {
+        const blocked = data && data.promptFeedback && data.promptFeedback.blockReason;
+        throw new Error(blocked ? "응답이 차단됐어요 (" + blocked + ")" : "빈 응답");
+      }
+      return text;
+    } finally {
+      clearTimeout(timer);
     }
-    if (!res.ok) {
-      let detail = "";
-      try { const j = await res.json(); detail = (j && j.error && j.error.message) || ""; } catch (e) {}
-      const err = new Error("HTTP " + res.status + (detail ? " · " + detail : ""));
-      err.status = res.status;
-      err.detail = detail;
-      err.model = model;
-      throw err;
-    }
-    let data = null;
-    try { data = await res.json(); } catch (e) { throw new Error("응답을 읽지 못했어요"); }
-    const cand = data && data.candidates && data.candidates[0];
-    const parts = cand && cand.content && cand.content.parts;
-    const text = parts ? parts.map(function (p) { return p.text || ""; }).join("") : "";
-    if (!text) {
-      const blocked = data && data.promptFeedback && data.promptFeedback.blockReason;
-      throw new Error(blocked ? "응답이 차단됐어요 (" + blocked + ")" : "빈 응답");
-    }
-    return text;
   }
 
   async function geminiRequest(prompt, model, apiKey, opts) {
@@ -1811,6 +1850,7 @@
   function describeApiError(e, tried) {
     const triedText = (tried && tried.length) ? " (시도한 모델: " + tried.join(", ") + ")" : "";
     if (!e) return "알 수 없는 오류가 났어요.";
+    if (e.timeout) return "AI가 " + Math.round((e.timeoutMs || CALL_TIMEOUT_MS) / 1000) + "초 안에 응답하지 않아 요청을 멈췄어요. 네트워크가 느리거나 잠시 응답이 막혔을 수 있어요. 다시 시도해 주세요.";
     if (e.network) return "네트워크에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.";
     if (isKeyError(e)) return "API 키가 거부됐어요 (HTTP " + e.status + "). 키를 다시 확인해 주세요." + (e.detail ? " · " + e.detail : "");
     if (e.status === 404) return "쓸 수 있는 Gemini 모델을 찾지 못했어요 (HTTP 404)" + triedText + ". " + (e.detail || "");
@@ -1841,12 +1881,19 @@
     if (discoveryPromise) return discoveryPromise;
     discoveryPromise = (async function () {
       let res;
+      const dctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      const dtimer = setTimeout(function () { if (dctrl) dctrl.abort(); }, DISCOVER_TIMEOUT_MS);
       try {
-        res = await fetch(MODELS_ENDPOINT + "?pageSize=200&key=" + encodeURIComponent(apiKey));
+        res = await fetch(MODELS_ENDPOINT + "?pageSize=200&key=" + encodeURIComponent(apiKey), {
+          signal: dctrl ? dctrl.signal : undefined
+        });
       } catch (e) {
+        if (dctrl && dctrl.signal.aborted) throw timeoutError("", DISCOVER_TIMEOUT_MS);
         const err = new Error("모델 목록을 불러오지 못했어요 (네트워크)");
         err.network = true;
         throw err;
+      } finally {
+        clearTimeout(dtimer);
       }
       if (!res.ok) {
         let detail = "";
@@ -2044,41 +2091,57 @@
     const mediaParts = await buildMediaParts(post);
     const tried = [];
     let lastErr = null;
-    let candidates = preferredModels();
 
-    for (let round = 0; round < 2; round++) {
-      let sawModelMissing = false;
-      for (let i = 0; i < candidates.length; i++) {
-        const model = candidates[i];
-        if (tried.indexOf(model) !== -1) continue;
-        tried.push(model);
-        try {
-          const text = await geminiRequest(prompt, model, settings.apiKey, { temperature: 1.2, maxOutputTokens: 2048, parts: mediaParts });
-          const list = parseCommentsJSON(text).slice(0, count);
-          // AI가 만든 댓글만 그대로 쓴다 (내장 문장을 섞어 보정하지 않는다)
-          if (list.length) {
-            workingModel = model;
-            return { mode: "ai", model: model, list: list };
+    // 한 모델에 요청해 댓글 목록을 돌려준다. 실패하면 그대로 던진다.
+    async function tryModel(model) {
+      tried.push(model);
+      const text = await geminiRequest(prompt, model, settings.apiKey, { temperature: 1.2, maxOutputTokens: 2048, parts: mediaParts });
+      const list = parseCommentsJSON(text).slice(0, count);
+      // AI가 만든 댓글만 그대로 쓴다 (내장 문장을 섞어 보정하지 않는다)
+      if (!list.length) throw new Error("댓글 형식이 아닌 응답을 받았어요");
+      workingModel = model;
+      return list;
+    }
+
+    // 1) 알려진 후보 모델부터. 404(모델 사라짐)일 때만 다음 후보로 넘어가고,
+    //    429·500·타임아웃·네트워크 오류는 곧바로 멈춰 안내 배너로 넘긴다(연속 지연·무한 대기 방지).
+    const known = preferredModels();
+    let sawModelMissing = false;
+    for (let i = 0; i < known.length; i++) {
+      const model = known[i];
+      if (tried.indexOf(model) !== -1) continue;
+      try {
+        return { mode: "ai", model: model, list: await tryModel(model) };
+      } catch (e) {
+        console.warn("[gemini] " + model + " 실패:", e);
+        lastErr = e;
+        if (!isModelMissing(e) || isKeyError(e)) {
+          return { mode: "ai_error", error: e, tried: tried.slice() };
+        }
+        sawModelMissing = true;
+      }
+    }
+
+    // 2) 모든 후보가 404일 때만 모델 목록을 새로 받아 최신 flash 모델을 시도한다.
+    if (sawModelMissing) {
+      try {
+        const found = await discoverModels(settings.apiKey, true);
+        const queue = found.filter(function (m) { return tried.indexOf(m) === -1; }).slice(0, 3);
+        for (let i = 0; i < queue.length; i++) {
+          const model = queue[i];
+          try {
+            return { mode: "ai", model: model, list: await tryModel(model) };
+          } catch (e) {
+            console.warn("[gemini] " + model + " 실패:", e);
+            lastErr = e;
+            if (!isModelMissing(e) || isKeyError(e)) {
+              return { mode: "ai_error", error: e, tried: tried.slice() };
+            }
           }
-          lastErr = new Error("댓글 형식이 아닌 응답을 받았어요");
-        } catch (e) {
-          console.warn("[gemini] " + model + " 실패:", e);
-          lastErr = e;
-          if (isKeyError(e)) return { mode: "ai_error", error: e, tried: tried.slice() };
-          if (isModelMissing(e)) sawModelMissing = true;
         }
+      } catch (e) {
+        if (!lastErr || e.timeout) lastErr = e;
       }
-      // 404 — 모델이 바뀌었을 수 있으니 목록에서 사용 가능한 flash 모델을 자동 선택해 한 번 더
-      if (round === 0 && sawModelMissing) {
-        try {
-          const found = await discoverModels(settings.apiKey, true);
-          candidates = found.filter(function (m) { return tried.indexOf(m) === -1; });
-          if (candidates.length) continue;
-        } catch (e) {
-          if (!lastErr) lastErr = e;
-        }
-      }
-      break;
     }
     // 키가 있는데 AI가 실패하면 조용히 엉뚱한 내장 댓글을 달지 않는다 — 사유를 알리고 재시도를 받는다
     return { mode: "ai_error", error: lastErr, tried: tried.slice() };
@@ -2204,11 +2267,35 @@
     renderPending();
   }
 
+  /* ══════════════════════════════════════
+     진행 상태 표시 — AI 모드에서는 5초가 지나면 문구를 바꿔 멈춘 것처럼 보이지 않게 한다
+  ══════════════════════════════════════ */
+  function typingLabel(busy) {
+    if (!busy) return "";
+    if (!busy.ai) return "누군가 댓글을 쓰는 중…";
+    return (Date.now() - busy.startedAt >= 5000) ? "댓글을 작성하고 있어요…" : "AI가 글과 사진을 읽고 있어요…";
+  }
+  function scheduleTypingSwitch(postId) {
+    clearTimeout(typingTimers[postId]);
+    typingTimers[postId] = setTimeout(function () {
+      const busy = busyPosts[postId];
+      if (!busy) return;
+      const el = document.querySelector('article.post[data-id="' + postId + '"] .typing .t-label');
+      if (el) el.textContent = typingLabel(busy);
+    }, 5000);
+  }
+  function clearTypingSwitch(postId) {
+    clearTimeout(typingTimers[postId]);
+    delete typingTimers[postId];
+  }
+
   async function runCommentFlow(postId, opts) {
     opts = opts || {};
     const post = postById(postId);
     if (!post || busyPosts[postId]) return;
-    busyPosts[postId] = true;
+    const usingAi = !opts.forceLocal && !!settings.apiKey;
+    busyPosts[postId] = { ai: usingAi, startedAt: Date.now() };
+    if (usingAi) scheduleTypingSwitch(postId);
     const count = opts.count || (opts.extra ? randInt(4, 7) : randInt(5, 10));
     renderFeed();
 
@@ -2226,18 +2313,20 @@
     }
 
     const target = postById(postId);
-    if (!target) { busyPosts[postId] = false; return; }
+    if (!target) { busyPosts[postId] = false; clearTypingSwitch(postId); return; }
 
     if (result.mode === "ai_error") {
       // 키가 저장돼 있는데 AI가 실패하면 엉뚱한 내장 댓글로 대신하지 않는다
       busyPosts[postId] = false;
+      clearTypingSwitch(postId);
       renderFeed();
       showAiNotice(postId, result.error, result.tried || [], { count: count, extra: !!opts.extra });
       return;
     }
 
+    // 응답이 오면 첫 댓글은 바로, 두 번째부터는 톡톡톡 박히듯이 달린다
     for (let i = 0; i < result.list.length; i++) {
-      await sleep(randInt(700, 1500));
+      if (i > 0) await sleep(randInt(500, 900));
       const p = postById(postId);
       if (!p) break;
       p.comments.push({
@@ -2254,6 +2343,7 @@
     }
 
     busyPosts[postId] = false;
+    clearTypingSwitch(postId);
     renderFeed();
   }
 
@@ -2326,7 +2416,7 @@
       commentsHtml = '<ul class="comments">' + p.comments.map(commentHTML).join("") + "</ul>";
     }
     if (typing) {
-      commentsHtml += '<div class="typing"><span class="dots"><i></i><i></i><i></i></span><span>누군가 댓글을 쓰는 중…</span></div>';
+      commentsHtml += '<div class="typing"><span class="dots"><i></i><i></i><i></i></span><span class="t-label">' + esc(typingLabel(busyPosts[p.id])) + "</span></div>";
     }
     return '<article class="post card' + (seenPosts[p.id] ? "" : " anim") + '" data-id="' + p.id + '">' +
       '<div class="post-head">' +
@@ -2422,6 +2512,7 @@
     const tried = [];
     let lastErr = null;
     let candidates = preferredModels();
+    let stop = false;
 
     for (let round = 0; round < 2; round++) {
       let sawModelMissing = false;
@@ -2430,7 +2521,7 @@
         if (tried.indexOf(model) !== -1) continue;
         tried.push(model);
         try {
-          await geminiRequest(prompt, model, key, { json: false, maxOutputTokens: 12, temperature: 0 });
+          await geminiRequest(prompt, model, key, { json: false, maxOutputTokens: 12, temperature: 0, timeoutMs: 10000 });
           workingModel = model;
           status.className = "status ok";
           status.innerHTML = "<b>연결 성공!</b> " + esc(model) + " 모델로 댓글을 만들 수 있어요.";
@@ -2444,8 +2535,10 @@
             return false;
           }
           if (isModelMissing(e)) sawModelMissing = true;
+          else { stop = true; break; }  // 429·500·타임아웃·네트워크는 다른 모델로 또 돌지 않고 바로 안내
         }
       }
+      if (stop) break;
       // 404면 모델이 바뀌었을 수 있으니 목록에서 사용 가능한 모델을 자동 선택해 한 번 더
       if (round === 0 && sawModelMissing) {
         status.textContent = "모델이 바뀌었나 봐요. 사용 가능한 모델을 찾는 중…";
