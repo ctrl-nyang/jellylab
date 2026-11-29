@@ -29,8 +29,6 @@
     --shadow: 0 14px 34px -22px rgba(70, 52, 34, .55);
     --font: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   }
-  body[data-board="thread"] { --accent: #bf5b38; --accent-soft: #fbeade; }
-  body[data-board="dc"] { --accent: #3b7550; --accent-soft: #e6f1e7; }
 
   html, body { margin: 0; padding: 0; }
   body {
@@ -96,33 +94,14 @@
   /* ── layout ── */
   .wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 60px; }
 
-  /* ── tabs ── */
-  .tabs {
-    display: flex; gap: 4px; padding: 5px;
-    background: rgba(236, 228, 217, .85);
-    border: 1px solid rgba(180, 160, 135, .2);
-    border-radius: 999px; margin-bottom: 14px;
-    overflow-x: auto; scrollbar-width: none;
+  /* ── intro ── */
+  .intro {
+    display: flex; align-items: flex-start; gap: 7px;
+    margin: 0 2px 13px; font-size: 11.8px; line-height: 1.6; color: var(--sub);
   }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab {
-    appearance: none; border: 0; cursor: pointer; white-space: nowrap;
-    flex: 1 1 0; min-width: 0;
-    padding: 9px 8px; border-radius: 999px;
-    font: inherit; font-size: 13px; font-weight: 700; letter-spacing: -.2px;
-    color: #6d6459; background: transparent;
-    transition: background .25s ease, color .25s ease, transform .15s ease, box-shadow .25s;
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-  }
-  .tab .t-emoji { font-size: 14px; }
-  .tab:hover { color: var(--ink); }
-  .tab[aria-selected="true"] {
-    background: var(--accent); color: #fff;
-    box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent) 75%, transparent);
-  }
-  .tab:active { transform: scale(.98); }
-  .tab .count {
-    font-size: 10.5px; font-weight: 700; opacity: .6;
+  .intro .dot {
+    flex: none; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--accent); opacity: .5; margin-top: 7px;
   }
 
   .card {
@@ -189,16 +168,10 @@
   .post { padding: 15px 16px 12px; }
   .post.anim { animation: rise .35s ease both; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .post-head { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
-  .badge {
-    font-size: 10.5px; font-weight: 800; letter-spacing: -.1px;
-    padding: 4px 9px; border-radius: 999px;
-    color: var(--accent); background: var(--accent-soft);
-    border: 1px solid rgba(140, 120, 95, .12);
-    transition: color .4s, background .4s;
-  }
+  .post-head { display: flex; align-items: center; gap: 7px; margin-bottom: 9px; }
+  .post-author { font-size: 12px; font-weight: 700; color: var(--ink-soft); letter-spacing: -.2px; }
+  .post-head .sep { font-size: 10px; color: #c4b9aa; }
   .post-time { font-size: 11.5px; color: #9c9285; font-variant-numeric: tabular-nums; }
-  .post-author { font-size: 11.5px; color: var(--sub); }
   .post-head .del {
     margin-left: auto; appearance: none; border: 0; background: transparent; cursor: pointer;
     color: #bdb2a3; font-size: 13px; padding: 4px 5px; border-radius: 8px; line-height: 1;
@@ -375,9 +348,7 @@
     .top-inner { padding: 10px 13px; }
     .brand h1 { font-size: 15.5px; }
     .brand p { font-size: 10.5px; }
-    .tab { font-size: 11.8px; padding: 8px 6px; gap: 3px; }
-    .tab .t-emoji { font-size: 13px; }
-    .tab .count { display: none; }
+    .intro { font-size: 11.5px; margin-bottom: 11px; }
     .post { padding: 14px 14px 11px; }
     .post-title { font-size: 15.5px; }
     .post-body { font-size: 14px; }
@@ -390,7 +361,7 @@
   }
 </style>
 </head>
-<body data-board="blind">
+<body>
 
 <header class="top">
   <div class="top-inner">
@@ -407,25 +378,14 @@
 </header>
 
 <main class="wrap">
-  <nav class="tabs" role="tablist" aria-label="게시판 선택">
-    <button class="tab" role="tab" id="tab-blind" data-board="blind" aria-selected="true" aria-controls="feed">
-      <span class="t-emoji">🏢</span><span class="t-name">블라인드 라운지</span><span class="count" data-count="blind"></span>
-    </button>
-    <button class="tab" role="tab" id="tab-thread" data-board="thread" aria-selected="false" aria-controls="feed">
-      <span class="t-emoji">🧵</span><span class="t-name">스레드 감성 타래</span><span class="count" data-count="thread"></span>
-    </button>
-    <button class="tab" role="tab" id="tab-dc" data-board="dc" aria-selected="false" aria-controls="feed">
-      <span class="t-emoji">🎋</span><span class="t-name">디시 대나무숲 갤</span><span class="count" data-count="dc"></span>
-    </button>
-  </nav>
+  <p class="intro"><span class="dot" aria-hidden="true"></span>회사 일, 연애, 다이어트, 그냥 푸념까지 — 다 여기 한 곳에 털어놓으세요. 댓글엔 현실 조언, 다정한 응원, 유쾌한 드립이 섞여서 와요.</p>
 
   <section class="composer card" aria-label="글쓰기">
     <div class="composer-head">
       <div class="who"><span class="anon-face" aria-hidden="true">🙂</span><span id="anonName">익명의 나그네</span></div>
-      <div class="board-hint" id="boardHint"></div>
     </div>
     <input class="title-input" id="titleInput" type="text" maxlength="60" placeholder="제목 (선택)" aria-label="제목 (선택)" autocomplete="off" />
-    <textarea class="body-input" id="bodyInput" rows="3" maxlength="2000" placeholder="" aria-label="본문"></textarea>
+    <textarea class="body-input" id="bodyInput" rows="3" maxlength="2000" placeholder="회사에서 있었던 일, 요즘 마음에 걸리는 것… 이름 없이 털어놓아 보세요." aria-label="본문"></textarea>
     <div class="composer-foot">
       <span class="counter" id="counter">0 / 2000</span>
       <span class="ghost-note">익명으로 남겨집니다</span>
@@ -437,7 +397,7 @@
 
   <footer class="foot">
     글과 댓글은 이 브라우저에만 저장됩니다 · 설정에서 백업할 수 있어요<br />
-    공감과 칭찬, 꿀팁, 다른 시각이 섞여 답합니다. 여기는 익명 공간이에요.
+    공감·칭찬·꿀팁·다른 시각이 섞여 답합니다. 여기는 익명 공간이에요.
   </footer>
 </main>
 
@@ -495,31 +455,28 @@
   const SETTINGS_KEY = "anon-lounge.settings.v1";
   const MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"];
 
-  const BOARDS = {
+  /* 한 게시판 안에서 랜덤하게 섞여 나오는 세 가지 말투 */
+  const STYLES = {
     blind: {
       id: "blind",
-      label: "블라인드 라운지",
-      emoji: "🏢",
-      hint: "현실적인데 결국 내 편인 조언",
-      placeholder: "회사에서 있었던 일, 요즘 힘든 것… 여기엔 이름 없이 털어놓아도 돼요.",
-      persona: "직장인 익명 커뮤니티. 현실적이고 솔직하며, 팩폭처럼 보여도 결국 글쓴이 편에 서서 조언하고 응원하는 톤. 반말과 해요체를 자연스럽게 섞음."
+      label: "현실 조언",
+      persona: "직장인 익명 커뮤니티 말투. 현실적이고 솔직하며, 팩폭처럼 보여도 결국 글쓴이 편에 서서 조언하고 응원한다. 반말과 해요체를 자연스럽게 섞음."
     },
     thread: {
       id: "thread",
-      label: "스레드 감성 타래",
-      emoji: "🧵",
-      hint: "따뜻하고 부드러운 릴레이 응원",
-      placeholder: "오늘의 기분, 작은 일상, 누구에게도 못 한 마음… 편하게 적어 주세요.",
-      persona: "따뜻하고 감성적인 일상 커뮤니티. 부드러운 존댓말, 다정한 말투, 이모지 살짝. 서로의 하루를 안아 주는 릴레이 응원 톤."
+      label: "다정한 응원",
+      persona: "따뜻하고 감성적인 일상 커뮤니티 말투. 부드러운 존댓말, 다정한 말투, 이모지 살짝. 서로의 하루를 안아 주는 릴레이 응원 톤."
     },
     dc: {
       id: "dc",
-      label: "디시 대나무숲 갤",
-      emoji: "🎋",
-      hint: "유쾌한 드립, 묘하게 따뜻한 반말",
-      placeholder: "아무 말이나 편하게 던져 보세요. 여기선 다 반말이고 다 내 편임 ㅋㅋ",
-      persona: "유쾌한 익명 갤러리. 편한 반말, 가벼운 드립과 초성(ㅋㅋ, ㅇㅇ), 과한 비속어 없이 장난스럽지만 마지막엔 묘하게 따뜻하게 감싸 주는 톤."
+      label: "유쾌한 드립",
+      persona: "유쾌한 익명 갤러리 말투. 편한 반말, 가벼운 드립과 초성(ㅋㅋ, ㅇㅇ), 과한 비속어 없이 장난스럽지만 마지막엔 묘하게 따뜻하게 감싸 주는 톤."
     }
+  };
+  const STYLE_KEYS = ["blind", "thread", "dc"];
+  const FEED = {
+    label: "익명 라운지",
+    hint: "익명으로 남겨집니다"
   };
 
   const ANON_NAMES = ["익명의 나그네", "익명의 고양이", "익명의 산책자", "익명의 야간근무자", "익명의 구경꾼"];
@@ -527,7 +484,6 @@
   /* ── 상태 ── */
   let state = { posts: [] };
   let settings = { apiKey: "" };
-  let activeBoard = "blind";
   let busyPosts = {};        // postId -> true (댓글 생성 중)
   let revealQueue = {};      // postId -> 타이핑 여부
   let seenPosts = {};
@@ -1008,7 +964,7 @@
   };
 
   // 기쁜 글에 위로 위주의 문장이 섞이지 않도록 걸러 내는 단서
-  const COMFORT_HINTS = ["힘들", "잘못", "울", "아프", "지나갔", "고생", "버텼", "해석부터", "미루는", "조언보다", "감정은 판단", "숨기면", "포기", "실패", "불안", "걱정", "무겁", "쓸쓸", "외로"];
+  const COMFORT_HINTS = ["힘들", "잘못", "울", "아프", "지나갔", "고생", "버텼", "해석부터", "미루는", "조언보다", "감정은 판단", "숨기면", "포기", "실패", "불안", "걱정", "무겁", "쓸쓸", "외로", "아직", "잘 안", "평가", "수고"];
   function isComfortLine(text) {
     for (let i = 0; i < COMFORT_HINTS.length; i++) {
       if (text.indexOf(COMFORT_HINTS[i]) !== -1) return true;
@@ -1016,9 +972,14 @@
     return false;
   }
 
+  // 한 글 안에서 세 가지 말투가 고루 섞이도록 미리 순서를 짜 둔다
+  function stylePlan(count) {
+    const plan = [];
+    for (let i = 0; i < count; i++) plan.push(STYLE_KEYS[i % STYLE_KEYS.length]);
+    return shuffle(plan);
+  }
+
   function buildOfflineComments(post, count, avoidNames) {
-    const board = post.board;
-    const pool = LINES[board] || LINES.blind;
     const analysis = analyzePost(post);
     const topic = analysis.topic;
     const mood = analysis.mood;
@@ -1043,8 +1004,12 @@
     takeVoice("tip", tipNeed);
     takeVoice("lens", lensNeed);
     takeVoice("praise", praiseNeed);
-    for (let i = 0; i < chars.length && picked.length < count; i++) {
-      if (picked.indexOf(chars[i]) === -1) picked.push(chars[i]);
+    // 나머지 자리는 먼저 공감 계열로 채운다 — 한 글에 네 유형이 다 보이도록
+    const isSpecial = function (v) { return v === "tip" || v === "lens" || v === "praise"; };
+    const regularFirst = chars.filter(function (c) { return !isSpecial(c.voice); })
+      .concat(chars.filter(function (c) { return isSpecial(c.voice); }));
+    for (let i = 0; i < regularFirst.length && picked.length < count; i++) {
+      if (picked.indexOf(regularFirst[i]) === -1) picked.push(regularFirst[i]);
     }
     // 캐릭터가 모자라면 이름만 새로 붙여 채운다
     while (picked.length < count) {
@@ -1064,49 +1029,107 @@
     // 이미 달린 댓글과 같은 문장은 다시 쓰지 않는다
     const existingTexts = {};
     (post.comments || []).forEach(function (c) { existingTexts[c.text] = true; });
-    pool.forEach(function (l) { if (existingTexts[lineText(l)]) usedLines[lineText(l)] = true; });
+    STYLE_KEYS.forEach(function (s) {
+      LINES[s].forEach(function (l) { if (existingTexts[lineText(l)]) usedLines[lineText(l)] = true; });
+    });
     function matchesTopic(l) {
       if (l[1] === 0 || l[1] === "neg") return false;
+      // 기쁜 글에는 축하 쪽 갈래만 붙인다 ("혼자" 같은 곁가지 단어로 위로가 붙지 않게)
+      if (mood === "pos") return l[1] === "p" || l[1] === "happy";
       if (topicKeys.indexOf(l[1]) !== -1) return true;
-      if (mood === "pos" && l[1] === "p") return true;
       if (topic.key === "work" && l[1] === "tired") return true;
       return false;
     }
-    function take(voice, wantTopic) {
+    // 세 말투의 문장이 서로 비슷해서 같은 말을 두 번 하는 것처럼 보이는 걸 막는다
+    function normText(t) {
+      return String(t).replace(/[^가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9]/g, "");
+    }
+    function bigrams(s) {
+      const set = {};
+      for (let i = 0; i < s.length - 1; i++) set[s.slice(i, i + 2)] = true;
+      return set;
+    }
+    const usedGrams = [];
+    function rememberGrams(text) {
+      const g = bigrams(normText(text));
+      if (Object.keys(g).length) usedGrams.push(g);
+    }
+    function tooSimilar(text) {
+      const g = bigrams(normText(text));
+      const keys = Object.keys(g);
+      if (!keys.length) return false;
+      for (let i = 0; i < usedGrams.length; i++) {
+        const o = usedGrams[i];
+        let inter = 0;
+        for (let j = 0; j < keys.length; j++) if (o[keys[j]]) inter++;
+        const union = keys.length + Object.keys(o).length - inter;
+        if (union > 0 && inter / union > 0.42) return true;
+      }
+      return false;
+    }
+    (post.comments || []).forEach(function (c) { if (c.text) rememberGrams(c.text); });
+    // 그 말투 안에서 먼저 찾고, 없으면 같은 말투의 다른 보이스로 넓힌다
+    function take(style, voice, wantTopic, relax) {
+      const pool = LINES[style] || LINES.blind;
       const cands = pool.filter(function (l) {
-        if (usedLines[lineText(l)] || l[0] !== voice) return false;
+        if (voice && l[0] !== voice) return false;
+        if (usedLines[lineText(l)]) return false;
         if (l[1] === "neg" && mood === "pos") return false;
         if (mood === "pos" && l[1] === 0 && isComfortLine(l[2])) return false;
+        if (!relax && tooSimilar(lineText(l))) return false;
         return wantTopic ? matchesTopic(l) : (l[1] === 0 || l[1] === "neg" || matchesTopic(l));
       });
-      return cands.length ? pick(cands) : null;
+      return cands.length ? { line: pick(cands), style: style } : null;
+    }
+    function takeAnyStyle(styles, voice, wantTopic, relax) {
+      for (let i = 0; i < styles.length; i++) {
+        const got = take(styles[i], voice, wantTopic, relax);
+        if (got) return got;
+      }
+      return null;
     }
 
     const nTopic = mood === "pos"
       ? Math.min(count, Math.max(3, Math.round(count * 0.7)))
       : Math.min(count, Math.max(2, Math.round(count * 0.4)));
+    const plan = stylePlan(chosen.length);
 
     return chosen.map(function (c, i) {
-      let line = null;
+      const style = plan[i];
+      const rest = STYLE_KEYS.filter(function (s) { return s !== style; });
+      let got = null;
       if (c.voice === "tip" || c.voice === "lens" || c.voice === "praise") {
-        line = take(c.voice, true) || take(c.voice, false);
+        got = take(style, c.voice, true) || take(style, c.voice, false) ||
+          takeAnyStyle(rest, c.voice, false) ||
+          take(style, c.voice, false, true) || takeAnyStyle(rest, c.voice, false, true) ||
+          takeAnyStyle(rest.concat([style]), null, false);
       } else {
-        line = i < nTopic ? take(c.voice, true) : null;
-        if (!line) line = take(c.voice, false);
+        got = (i < nTopic ? take(style, c.voice, true) : null) ||
+          take(style, c.voice, false) ||
+          takeAnyStyle(rest, c.voice, false) ||
+          take(style, c.voice, false, true) ||
+          takeAnyStyle(rest, c.voice, false, true) ||
+          takeAnyStyle(rest.concat([style]), null, false);
       }
-      if (!line) {
-        const left = pool.filter(function (l) { return !usedLines[lineText(l)]; });
-        line = left.length ? pick(left) : pick(pool);
+      if (!got) {
+        const left = [];
+        STYLE_KEYS.forEach(function (s) {
+          LINES[s].forEach(function (l) { if (!usedLines[lineText(l)]) left.push({ line: l, style: s }); });
+        });
+        if (!left.length) return null;
+        got = pick(left);
       }
-      usedLines[lineText(line)] = true;
+      usedLines[lineText(got.line)] = true;
+      rememberGrams(lineText(got.line));
       return {
         name: c.name,
         emoji: c.emoji,
-        text: lineText(line),
+        text: lineText(got.line),
         role: c.voice,
+        style: got.style,
         kind: kindOf(c.voice)
       };
-    });
+    }).filter(function (x) { return !!x; });
   }
 
   /* ══════════════════════════════════════════════
@@ -1168,7 +1191,6 @@
   }
 
   function buildPrompt(post, count, avoidNames) {
-    const b = BOARDS[post.board] || BOARDS.blind;
     const avoid = (avoidNames && avoidNames.length)
       ? "이미 달린 닉네임(" + avoidNames.slice(0, 20).join(", ") + ")과 겹치지 않게, 그리고 서로 완전히 다른 닉네임으로."
       : "서로 완전히 다른 닉네임으로.";
@@ -1176,7 +1198,7 @@
     const lensQ = count >= 7 ? 2 : 1;
     const praiseQ = count >= 7 ? 2 : 1;
     return [
-      "너는 한국의 익명 커뮤니티 '" + b.label + "'에서 활동 중인 서로 다른 유저 " + count + "명이다.",
+      "너는 한국의 익명 게시판 '" + FEED.label + "'에서 활동 중인 서로 다른 유저 " + count + "명이다.",
       "아래 글을 읽고, 각자 성격과 말투가 확실히 다른 익명 댓글 " + count + "개를 만들어라.",
       "",
       "[이 공간의 목적]",
@@ -1185,15 +1207,20 @@
       "- 글 하나에서 여러 갈래로 뻗어 나가라(마인드맵처럼). 같은 방향의 조언을 반복하지 말고, 일→건강, 관계→돈, 습관→수면처럼 서로 다른 갈래를 연다.",
       "- 리프레이밍은 억지 긍정·설교가 아니라, 사실은 그대로 두고 해석만 다른 각도로 비추는 방식이다. ('네 잘못이 아니라 그 자리가 원래 그런 자리였을 수 있다', '그 지침은 고장이 아니라 충전 신호다')",
       "",
-      "[게시판 분위기]",
-      b.persona,
+      "[말투 — 한 글 안에서 세 가지가 랜덤하게 섞여야 한다]",
+      "- 이 게시판은 하나다. 게시판을 나누지 말고, 댓글 " + count + "개 안에 아래 세 가지 말투가 모두 들어가게 섞어라.",
+      "- ① 현실 조언형: " + STYLES.blind.persona,
+      "- ② 다정한 응원형: " + STYLES.thread.persona,
+      "- ③ 유쾌한 드립형: " + STYLES.dc.persona,
+      "- 세 말투가 골고루 섞이게 하고, 같은 말투가 연달아 나오지 않게 순서도 랜덤하게 섞어라.",
+      "- 한 댓글 안에서 말투를 섞지는 말고, 댓글마다 하나의 말투로 또렷하게.",
       "",
       "[댓글 구성 — 반드시 지킬 것]",
       "- '칭찬' 최소 " + praiseQ + "개: 글쓴이의 구체적인 태도·노력·강점을 짚어 주는 진짜 칭찬. 뻔한 '잘하고 있어요'만으로는 안 된다.",
       "- '꿀팁' 최소 " + tipQ + "개: 이 상황에 실제로 도움이 되는, 바로 해볼 수 있는 정보·생활 꿀팁 한 가지씩.",
       "- '관점' 최소 " + lensQ + "개: 다른 각도에서 다시 읽어 주는 시선 또는 긍정적 재해석. 설교하지 말고 짧고 담백하게.",
       "- 나머지는 '공감': 솔직한 공감·유머·응원.",
-      "- 네 유형이 반드시 섞여야 하며, 한 유형으로만 채우면 안 된다.",
+      "- 네 유형과 세 말투가 반드시 섞여야 하며, 한쪽으로만 채우면 안 된다.",
       "",
       "[규칙]",
       "- 닉네임은 한국 커뮤니티에서 흔한 익명 닉네임 스타일, 2~12자. " + avoid + " (예: 야근중인 7년차, 지나가던 냥집사, 꿀팁 수집가, 10년 뒤의 나, 칭찬 봇)",
@@ -1260,7 +1287,7 @@
         if (idx === -1) return;
         list.splice(idx, 1);
       }
-      list.push({ name: c.name, emoji: c.emoji, text: c.text, kind: c.kind });
+      list.push({ name: c.name, emoji: c.emoji, text: c.text, kind: c.kind, style: c.style });
     });
     return list;
   }
@@ -1289,7 +1316,7 @@
   function createPost(title, body) {
     const post = {
       id: uid(),
-      board: activeBoard,
+      board: "lounge",
       author: pick(ANON_NAMES),
       title: title.trim(),
       body: body.trim(),
@@ -1334,6 +1361,7 @@
         emoji: result.list[i].emoji,
         text: result.list[i].text,
         kind: result.list[i].kind || "공감",
+        style: result.list[i].style || "",
         createdAt: Date.now()
       });
       save();
@@ -1351,8 +1379,6 @@
   /* ══════════════════════════════════════════════
      렌더
   ══════════════════════════════════════════════ */
-  function boardMeta(id) { return BOARDS[id] || BOARDS.blind; }
-
   function commentHTML(c) {
     const anim = seenComments[c.id] ? "" : " anim";
     seenComments[c.id] = true;
@@ -1370,7 +1396,6 @@
   }
 
   function postHTML(p) {
-    const b = boardMeta(p.board);
     const typing = !!busyPosts[p.id];
     let commentsHtml = "";
     if (p.comments && p.comments.length) {
@@ -1381,8 +1406,8 @@
     }
     return '<article class="post card' + (seenPosts[p.id] ? "" : " anim") + '" data-id="' + p.id + '">' +
       '<div class="post-head">' +
-        '<span class="badge">' + b.emoji + " " + esc(b.label) + "</span>" +
         '<span class="post-author">' + esc(p.author || "익명") + "</span>" +
+        '<span class="sep" aria-hidden="true">·</span>' +
         '<span class="post-time">' + timeAgo(p.createdAt) + "</span>" +
         '<button class="del" type="button" data-act="del" aria-label="글 삭제" title="글 삭제">🗑</button>' +
       "</div>" +
@@ -1402,8 +1427,7 @@
 
   function renderFeed() {
     const feed = document.getElementById("feed");
-    const posts = state.posts
-      .filter(function (p) { return p.board === activeBoard; })
+    const posts = state.posts.slice()
       .sort(function (a, b) { return b.createdAt - a.createdAt; });
 
     if (!posts.length) {
@@ -1418,13 +1442,6 @@
   }
 
   function updateCounts() {
-    Object.keys(BOARDS).forEach(function (k) {
-      const el = document.querySelector('[data-count="' + k + '"]');
-      if (el) {
-        const n = state.posts.filter(function (p) { return p.board === k; }).length;
-        el.textContent = n ? n : "";
-      }
-    });
     const statPosts = document.getElementById("statPosts");
     const statComments = document.getElementById("statComments");
     if (statPosts) statPosts.textContent = state.posts.length;
@@ -1433,17 +1450,8 @@
     }
   }
 
-  function setBoard(id) {
-    activeBoard = id;
-    document.body.setAttribute("data-board", id);
-    document.querySelectorAll(".tab").forEach(function (t) {
-      t.setAttribute("aria-selected", t.getAttribute("data-board") === id ? "true" : "false");
-    });
-    document.getElementById("logo").textContent = boardMeta(id).emoji;
-    document.getElementById("boardHint").textContent = boardMeta(id).hint;
-    document.getElementById("bodyInput").placeholder = boardMeta(id).placeholder;
+  function setComposerDefaults() {
     document.getElementById("anonName").textContent = pick(ANON_NAMES);
-    renderFeed();
   }
 
   /* ══════════════════════════════════════════════
@@ -1531,11 +1539,11 @@
         const parsed = JSON.parse(String(reader.result));
         const posts = Array.isArray(parsed) ? parsed : parsed.posts;
         if (!Array.isArray(posts)) throw new Error("형식이 맞지 않아요");
-        const clean = posts.filter(function (p) { return p && p.id && p.board && typeof p.body === "string"; })
+        const clean = posts.filter(function (p) { return p && p.id && typeof p.body === "string"; })
           .map(function (p) {
             return {
               id: String(p.id),
-              board: BOARDS[p.board] ? p.board : "blind",
+              board: "lounge",
               author: String(p.author || "익명"),
               title: String(p.title || ""),
               body: String(p.body || ""),
@@ -1544,11 +1552,14 @@
               hearts: Number(p.hearts) || 0,
               hearted: !!p.hearted,
               comments: Array.isArray(p.comments) ? p.comments.map(function (c) {
+                const k = String(c.kind || "").trim();
                 return {
                   id: String(c.id || uid()),
                   name: String(c.name || "익명"),
                   emoji: String(c.emoji || "🙂"),
                   text: String(c.text || ""),
+                  kind: (k === "꿀팁" || k === "관점" || k === "칭찬") ? k : "공감",
+                  style: String(c.style || ""),
                   createdAt: Number(c.createdAt) || Date.now()
                 };
               }) : []
@@ -1575,21 +1586,18 @@
     const now = Date.now();
     const seeds = [
       {
-        board: "blind",
         title: "퇴근 30분 전에 또 회의가 잡혔다",
         body: "하루 종일 보고서 쓰고 겨우 끝냈는데 퇴근 30분 전에 회의 잡혔어요. 웃으면서 들어갔다 나왔는데 집에 오는 길에 갑자기 눈물이 났네요. 별거 아닌데 왜 이러는지 모르겠어요.",
         createdAt: now - 1000 * 60 * 118,
         views: 42, hearts: 12, hearted: false
       },
       {
-        board: "thread",
         title: "오늘 하루 중 제일 좋았던 순간",
         body: "퇴근길에 편의점 앞에서 고양이가 저한테 인사해 줬어요. 그거 하나로 하루가 다 괜찮아졌어요. 여러분은 오늘 어떤 순간이 좋았나요?",
         createdAt: now - 1000 * 60 * 47,
         views: 28, hearts: 19, hearted: false
       },
       {
-        board: "dc",
         title: "월요일인데 이미 지침 ㅋㅋ",
         body: "아침에 눈 뜨자마자 '아 오늘도인가' 싶었음 ㅋㅋ 출근길에 커피 사 들고 갔는데 그거 하나로 버팀. 다들 오늘 어떻게 버텼음?",
         createdAt: now - 1000 * 60 * 13,
@@ -1602,17 +1610,17 @@
         author: pick(ANON_NAMES),
         title: s.title,
         body: s.body,
-        board: s.board,
+        board: "lounge",
         createdAt: s.createdAt,
         views: s.views,
         hearts: s.hearts,
         hearted: false,
         comments: []
       };
-      const list = buildOfflineComments(post, randInt(3, 5), []);
+      const list = buildOfflineComments(post, randInt(4, 6), []);
       post.comments = list.map(function (c) {
         return {
-          id: uid(), name: c.name, emoji: c.emoji, text: c.text, kind: c.kind,
+          id: uid(), name: c.name, emoji: c.emoji, text: c.text, kind: c.kind, style: c.style || "",
           createdAt: s.createdAt + randInt(60000, 600000)
         };
       });
@@ -1632,14 +1640,9 @@
     state.posts.forEach(function (p) { p.views = (p.views || 0) + 1; });
     save();
 
-    setBoard("blind");
+    setComposerDefaults();
     updateModeUI();
     renderFeed();
-
-    // 탭
-    document.querySelectorAll(".tab").forEach(function (tab) {
-      tab.addEventListener("click", function () { setBoard(tab.getAttribute("data-board")); });
-    });
 
     // 글쓰기
     const bodyInput = document.getElementById("bodyInput");
