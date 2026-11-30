@@ -288,6 +288,58 @@
   @keyframes blink { 0%, 70%, 100% { opacity: .35; transform: translateY(0); } 35% { opacity: 1; transform: translateY(-2px); } }
   .typing span { font-size: 11.5px; color: #a3988a; }
 
+  /* ── 대댓글(답글) ── */
+  .c-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .c-reply-btn {
+    appearance: none; border: 0; background: transparent; cursor: pointer; font: inherit;
+    font-size: 11.5px; font-weight: 800; color: #8d8273; letter-spacing: -.2px;
+    padding: 3px 7px; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .c-reply-btn:hover { background: #f3ede3; color: var(--ink-soft); }
+  .c-reply-btn.on { background: #f3ede3; color: var(--ink-soft); }
+  .c-reply-btn .r-cnt { font-size: 10px; font-weight: 800; color: #a3988a; }
+  .replies {
+    list-style: none; margin: 7px 0 0; padding: 1px 0 1px 10px;
+    border-left: 2px solid rgba(160, 140, 115, .16);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .reply { display: flex; gap: 7px; }
+  .reply.anim { animation: slideIn .34s cubic-bezier(.2, .7, .3, 1) both; }
+  .r-avatar {
+    flex: none; width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 11px;
+    background: #f2ede5; border: 1px solid rgba(160, 140, 115, .14);
+  }
+  .r-main { min-width: 0; flex: 1; }
+  .r-top { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+  .r-name { font-size: 11.5px; font-weight: 800; color: #453d35; letter-spacing: -.2px; }
+  .r-tag { font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; color: #45566b; background: #edf1f7; border: 1px solid #dbe3ee; }
+  .r-time { font-size: 10px; color: #aaa092; font-variant-numeric: tabular-nums; }
+  .r-text { margin: 2px 0 0; font-size: 13px; line-height: 1.58; color: #3b352f; white-space: pre-wrap; }
+  .r-del {
+    margin-left: auto; appearance: none; border: 0; background: transparent; cursor: pointer;
+    color: #c4b9aa; font-size: 10px; padding: 1px 3px; line-height: 1; border-radius: 5px;
+  }
+  .r-del:hover { color: var(--heart); background: #fdf0f0; }
+  .reply-form { display: flex; gap: 6px; margin: 8px 0 2px 10px; animation: fadeIn .2s ease both; }
+  .reply-form input {
+    flex: 1; min-width: 0; font: inherit; font-size: 12.6px; color: var(--ink);
+    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
+    background: #fdfaf5; outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .reply-form input::placeholder { color: #b3a897; }
+  .reply-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .reply-form .r-send {
+    appearance: none; font: inherit; font-size: 11.8px; font-weight: 800; color: var(--accent);
+    background: var(--accent-soft); border: 1px solid rgba(120, 110, 95, .16);
+    border-radius: 10px; padding: 0 12px; cursor: pointer;
+  }
+  .reply-form .r-send:active { transform: scale(.98); }
+  .reply-form .r-cancel {
+    appearance: none; font: inherit; font-size: 11.5px; font-weight: 700; color: #9c9082;
+    background: transparent; border: 0; border-radius: 10px; padding: 0 6px; cursor: pointer;
+  }
+
   /* ── empty ── */
   .empty {
     text-align: center; padding: 40px 20px 44px; color: var(--sub);
@@ -517,6 +569,12 @@
     .post-title { font-size: 15.5px; }
     .post-body { font-size: 14px; }
     .c-text { font-size: 13.5px; }
+    .replies { padding-left: 8px; }
+    .reply-form { margin-left: 8px; gap: 5px; }
+    .reply-form input { font-size: 12.4px; padding: 8px 9px; }
+    .reply-form .r-send { padding: 0 10px; }
+    .reply-form .r-cancel { padding: 0 4px; }
+    .r-text { font-size: 12.8px; }
     .more-btn { margin-left: 0; }
     .mode-chip { display: none; }
     .feed-tools { gap: 7px; }
@@ -550,7 +608,7 @@
 </header>
 
 <main class="wrap">
-  <p class="intro"><span class="dot" aria-hidden="true"></span>오늘의 순간을 사진·영상과 함께 남기는 곳. 회사 일, 연애, 다이어트, 그냥 푸념까지 — 여기 한 곳에 기록하고 털어놓으세요. 댓글엔 🫂 공감러, 😂 유머러, 📈 자기계발러가 섞여서 와요. 🎲 버튼을 누르면 다른 사람이 올린 정보글도 한 편씩 구경할 수 있어요.</p>
+  <p class="intro"><span class="dot" aria-hidden="true"></span>오늘의 순간을 사진·영상과 함께 남기는 곳. 회사 일, 연애, 다이어트, 그냥 푸념까지 — 여기 한 곳에 기록하고 털어놓으세요. 댓글엔 🫂 공감러, 😂 유머러, 📈 자기계발러가 섞여서 와요. 💬 댓글에 <b>답글</b>을 달면 그 캐릭터가 이어서 대답해요. 🎲 버튼을 누르면 다른 사람이 올린 정보글도 한 편씩 구경할 수 있어요.</p>
 
   <div class="ai-notice" id="aiNotice" hidden role="alert">
     <b id="aiNoticeTitle">AI 댓글을 달지 못했어요</b>
@@ -705,6 +763,10 @@
   let revealQueue = {};      // postId -> 타이핑 여부
   let seenPosts = {};
   let seenComments = {};
+  let replyDrafts = {};      // commentId -> 아직 보내지 않은 답글 초안
+  let openReply = null;      // { postId, cid } — 지금 열려 있는 답글 입력창
+  let replyBusy = {};        // commentId -> { name, emoji, ai, startedAt } (그 캐릭터가 답글 쓰는 중)
+  let seenReplies = {};
   let toastTimer = null;
 
   function uid() {
@@ -3281,6 +3343,8 @@
         text: result.list[i].text,
         kind: result.list[i].kind || "공감",
         style: result.list[i].style || "",
+        voice: result.list[i].role || "",
+        replies: [],
         createdAt: Date.now()
       });
       save();
@@ -3323,7 +3387,24 @@
   /* ══════════════════════════════════════════════
      렌더
   ══════════════════════════════════════════════ */
-  function commentHTML(c) {
+  function replyHTML(r, parentId) {
+    const mine = !!r.mine;
+    const anim = seenReplies[r.id] ? "" : " anim";
+    seenReplies[r.id] = true;
+    const tag = mine ? '<span class="r-tag">✍️ 내 답글</span>' : "";
+    const del = mine
+      ? '<button class="r-del" type="button" data-act="rdel" data-cid="' + esc(parentId) + '" data-rid="' + esc(r.id || "") + '" aria-label="내 답글 삭제" title="내 답글 삭제">✕</button>'
+      : "";
+    return '<li class="reply' + anim + '">' +
+      '<div class="r-avatar" aria-hidden="true">' + esc(r.emoji || "🙂") + "</div>" +
+      '<div class="r-main">' +
+        '<div class="r-top"><span class="r-name">' + esc(r.name || "익명") + "</span>" + tag +
+          '<span class="r-time">' + timeAgo(r.createdAt) + "</span>" + del + "</div>" +
+        '<p class="r-text">' + esc(r.text) + "</p>" +
+      "</div></li>";
+  }
+
+  function commentHTML(c, postId) {
     const anim = seenComments[c.id] ? "" : " anim";
     seenComments[c.id] = true;
     let tag = "";
@@ -3337,12 +3418,42 @@
     const del = c.mine
       ? '<button class="c-del" type="button" data-act="delc" data-cid="' + esc(c.id || "") + '" aria-label="내 댓글 삭제" title="내 댓글 삭제">✕</button>'
       : "";
-    return '<li class="comment' + anim + '">' +
+    const replies = Array.isArray(c.replies) ? c.replies : [];
+    const busy = replyBusy[c.id];
+    let repliesHtml = "";
+    if (replies.length || busy) {
+      repliesHtml = '<ul class="replies">' +
+        replies.map(function (r) { return replyHTML(r, c.id); }).join("") +
+        (busy
+          ? '<li class="reply typing reply-busy"><div class="r-avatar" aria-hidden="true">' + esc(busy.emoji || "🙂") + '</div>' +
+            '<span class="dots"><i></i><i></i><i></i></span>' +
+            '<span class="t-label">' + esc(busy.name || "그 캐릭터") + "님이 답글 작성 중…</span></li>"
+          : "") +
+        "</ul>";
+    }
+    const isOpen = !!(openReply && openReply.postId === postId && openReply.cid === c.id);
+    const formHtml = isOpen
+      ? '<form class="reply-form" data-pid="' + esc(postId) + '" data-cid="' + esc(c.id || "") + '">' +
+          '<input type="text" maxlength="200" value="' + esc(replyDrafts[c.id] || "") + '" placeholder="' +
+            esc((c.name || "이 댓글") + "님에게 답글…") + '" aria-label="답글" autocomplete="off" />' +
+          '<button class="r-send" type="submit">등록</button>' +
+          '<button class="r-cancel" type="button" data-act="rcancel" data-cid="' + esc(c.id || "") + '">취소</button>' +
+        "</form>"
+      : "";
+    const cnt = replies.length;
+    const acts = '<div class="c-acts">' +
+      '<button class="c-reply-btn' + (isOpen ? " on" : "") + '" type="button" data-act="reply" data-cid="' + esc(c.id || "") + '" aria-expanded="' + (isOpen ? "true" : "false") + '">💬 답글' +
+        (cnt ? '<span class="r-cnt">' + cnt + "</span>" : "") + "</button>" +
+      "</div>";
+    return '<li class="comment' + anim + '" data-cid="' + esc(c.id || "") + '">' +
       '<div class="c-avatar" aria-hidden="true">' + esc(c.emoji || "🙂") + "</div>" +
       '<div class="c-main">' +
         '<div class="c-top"><span class="c-name">' + esc(c.name) + "</span>" + tag +
           '<span class="c-time">' + timeAgo(c.createdAt) + "</span>" + del + "</div>" +
         '<p class="c-text">' + esc(c.text) + "</p>" +
+        acts +
+        formHtml +
+        repliesHtml +
       "</div></li>";
   }
 
@@ -3369,7 +3480,7 @@
     const isMine = p.authorType === "me";
     let commentsHtml = "";
     if (p.comments && p.comments.length) {
-      commentsHtml = '<ul class="comments">' + p.comments.map(commentHTML).join("") + "</ul>";
+      commentsHtml = '<ul class="comments">' + p.comments.map(function (c) { return commentHTML(c, p.id); }).join("") + "</ul>";
     }
     if (typing) {
       commentsHtml += '<div class="typing"><span class="dots"><i></i><i></i><i></i></span><span class="t-label">' + esc(typingLabel(busyPosts[p.id])) + "</span></div>";
@@ -3600,6 +3711,516 @@
     save();
     renderFeed();
     showToast("댓글을 지웠어요");
+  }
+
+  /* ══════════════════════════════════════════════
+     대댓글(답글) — 입력·저장·그 캐릭터의 이어지는 답
+  ══════════════════════════════════════════════ */
+  function commentById(post, cid) {
+    if (!post || !Array.isArray(post.comments)) return null;
+    for (let i = 0; i < post.comments.length; i++) {
+      if (post.comments[i].id === cid) return post.comments[i];
+    }
+    return null;
+  }
+
+  function focusReplyInput(cid) {
+    requestAnimationFrame(function () {
+      if (!openReply) return;
+      if (cid && openReply.cid !== cid) return;
+      const sel = cid ? '.reply-form[data-cid="' + cid + '"] input' : ".reply-form input";
+      const el = document.querySelector(sel) || document.querySelector(".reply-form input");
+      if (!el) return;
+      el.focus();
+      const v = el.value || "";
+      try { el.setSelectionRange(v.length, v.length); } catch (e) {}
+    });
+  }
+
+  function toggleReplyForm(postId, cid) {
+    if (openReply && openReply.postId === postId && openReply.cid === cid) {
+      openReply = null;
+      renderFeed();
+      return;
+    }
+    openReply = { postId: postId, cid: cid };
+    renderFeed();
+    focusReplyInput(cid);
+  }
+
+  function closeReplyForm(cid) {
+    if (cid) delete replyDrafts[cid];
+    openReply = null;
+    renderFeed();
+  }
+
+  function deleteReply(postId, cid, rid) {
+    const post = postById(postId);
+    const parent = commentById(post, cid);
+    if (!parent || !Array.isArray(parent.replies)) return;
+    const found = parent.replies.find(function (r) { return r.id === rid && r.mine; });
+    if (!found) return;
+    if (!confirm("내 답글을 지울까요?")) return;
+    parent.replies = parent.replies.filter(function (r) { return r.id !== rid; });
+    save();
+    renderFeed();
+    showToast("답글을 지웠어요");
+  }
+
+  async function sendReply(postId, cid, text) {
+    const post = postById(postId);
+    const parent = commentById(post, cid);
+    if (!post || !parent) return;
+    if (replyBusy[cid]) { showToast("답글을 쓰는 중이에요…"); return; }
+    const t = String(text || "").replace(/\s+/g, " ").trim().slice(0, 200);
+    if (!t) { showToast("답글을 먼저 적어 주세요"); return; }
+    if (!Array.isArray(parent.replies)) parent.replies = [];
+    parent.replies.push({
+      id: uid(), name: "나", emoji: "🙂", text: t, mine: true, createdAt: Date.now()
+    });
+    replyDrafts[cid] = "";
+    save();
+    renderFeed();
+    focusReplyInput(cid);
+    // 내 댓글에는 캐릭터가 답하지 않는다
+    if (parent.mine) { showToast("답글을 남겼어요 ✍️"); return; }
+
+    const startedAt = Date.now();
+    replyBusy[cid] = { name: parent.name, emoji: parent.emoji, ai: !!settings.apiKey, startedAt: startedAt };
+    renderFeed();
+    focusReplyInput(cid);
+
+    let reply = null;
+    if (settings.apiKey) {
+      try {
+        reply = await makeReply(post, parent, t);
+      } catch (e) {
+        console.warn("[reply] AI 답글 실패 — 내장 답글로 넘어감:", e);
+        reply = null;
+      }
+    }
+    // 키가 없거나 AI가 막혀도(429·타임아웃 등) 막힘 없이 그 캐릭터 말투로 답한다
+    if (!reply || !reply.text) reply = buildOfflineReply(post, parent, t);
+
+    // "답글 작성 중…"이 눈에 보이도록 최소 잠깐은 기다린다
+    const wait = 900 - (Date.now() - startedAt);
+    if (wait > 0) await sleep(wait + randInt(0, 260));
+
+    const post2 = postById(postId);
+    const parent2 = commentById(post2, cid);
+    delete replyBusy[cid];
+    if (!parent2) { renderFeed(); return; }
+    if (!Array.isArray(parent2.replies)) parent2.replies = [];
+    parent2.replies.push({
+      id: uid(),
+      name: parent2.name,
+      emoji: parent2.emoji || "🙂",
+      text: String(reply.text).replace(/\s+/g, " ").trim().slice(0, 240),
+      ai: true,
+      createdAt: Date.now()
+    });
+    save();
+    renderFeed();
+    focusReplyInput(cid);
+  }
+
+  /* ── 그 캐릭터의 말투로 이어서 답하기 (Gemini) ── */
+  function styleKeyOfComment(c) {
+    const t = String((c && c.text) || "");
+    const st = (c && STYLES[c.style]) ? c.style : "";
+    const k = (c && c.kind) || "";
+    // 말투는 장르(style)보다 그 댓글이 실제로 쓰인 문장에 맞춰 이어 가는 게 자연스럽다
+    if (/(ㅋㅋ|ㅎㅎ|ㅇㅇ|드립|웃기)/.test(t)) return "dc";
+    if (/(요|니다|세요|어요|해요)[.!?]?$/.test(t.trim())) return "thread";
+    if (/(셈|거임|맞음|하셈|버팀|좋음|임\.|음\.|함\.)/.test(t)) return "blind";
+    if (st) return st;
+    if (k === "유머") return "dc";
+    if (k === "자기계발" || k === "꿀팁") return "blind";
+    return "thread";
+  }
+
+  function buildReplyPrompt(post, parent, question) {
+    const styleKey = styleKeyOfComment(parent);
+    const persona = STYLES[styleKey].persona;
+    const mediaList = (post && post.media) || [];
+    const mediaText = mediaList.length
+      ? "- 이 원글에는 사진 " + mediaList.filter(function (m) { return m.kind !== "video"; }).length +
+        "장, 영상 " + mediaList.filter(function (m) { return m.kind === "video"; }).length +
+        "개가 붙어 있다. 필요하면 그 장면을 짚어도 된다(없는 것은 지어내지 마라)."
+      : "";
+    const prior = (parent.replies || []).filter(function (r) {
+      return !(r && r.mine && r.text === question);
+    }).slice(-6).map(function (r) {
+      return "- " + ((r && r.mine) ? "글쓴이" : String((r && r.name) || "댓글러")) + ": " +
+        String((r && r.text) || "").replace(/\s+/g, " ").slice(0, 120);
+    }).join("\n");
+    return [
+      "너는 한국의 익명 게시판 '" + FEED.label + "'에서 방금 자기 댓글에 대댓글(답글)을 받은 댓글러다.",
+      "아래 글쓴이가 방금 남긴 말에, 네 원래 성격과 말투 그대로 짧게 답해라.",
+      "",
+      "[너는 누구인가]",
+      "- 닉네임: " + (parent.name || "익명") + " (이 닉네임과 이모지 " + (parent.emoji || "🙂") + "를 그대로 유지해라. 다른 사람이 되지 마라)",
+      "- 말투·성격: " + persona,
+      "- 댓글 유형: " + ((parent.kind || "공감") + " · 커뮤니티 반응"),
+      (parent.voice ? "- 말하는 결: " + parent.voice : ""),
+      "- 절대 AI·모델이라고 밝히지 말고, '좋은 질문이네요' 같은 상담 챗봇 말투도 쓰지 마라. 익명 커뮤니티 사람처럼.",
+      "",
+      "[원글]",
+      "제목: " + ((post && post.title) || "(없음)"),
+      "본문: " + String((post && post.body) || "").slice(0, 1200),
+      mediaText,
+      "",
+      "[네가 원글에 달았던 댓글]",
+      '"' + String(parent.text || "").replace(/\s+/g, " ").slice(0, 250) + '"',
+      "",
+      prior ? "[지금까지 오간 대댓글]" : "",
+      prior ? prior : "",
+      "",
+      "[지금 답할 대댓글 — 글쓴이가 방금 남긴 말]",
+      '"' + String(question).slice(0, 300) + '"',
+      "",
+      "[규칙]",
+      "- 글쓴이의 말에서 구체적인 단어 하나를 그대로 받아 반응해라. 양념처럼 '그거' '그거요'로만 답하지 마라.",
+      "- 질문이면 그 질문에 실제로 답해라. 모르는 것은 솔직히 모른다고 하고, 아는 선에서만 말해라. 숫자·통계·제품명·책 제목·가격은 확실한 것만 쓰고 지어내지 마라.",
+      "- 원글과 네 댓글의 맥락에서 벗어나지 마라. 갑자기 다른 주제를 꺼내지 마라.",
+      "- 의학적 진단·투자 권유·법률 단정은 하지 마라.",
+      "- 길이: 1~3문장, 150자 이내. 이모지 0~2개.",
+      "- 출력은 답글 본문 한 개만. JSON·따옴표·설명·'답글:' 같은 머리말 없이."
+    ].filter(function (s) { return s !== ""; }).join("\n");
+  }
+
+  function parseReplyText(text) {
+    let t = String(text || "").trim();
+    if (!t) return "";
+    const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/);
+    if (fence) t = fence[1].trim();
+    if (t.charAt(0) === "{") {
+      try {
+        const obj = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+        t = String(obj.text || obj.reply || obj.answer || "").trim();
+      } catch (e) {}
+    }
+    t = t.replace(/^(답글|답변|댓글|reply)\s*[:：]\s*/i, "").trim();
+    t = t.replace(/^["'“”‘’]+|["'“”‘’]+$/g, "").trim();
+    if (t.length > 240) t = t.slice(0, 239).trim() + "…";
+    return t;
+  }
+
+  // 기존 댓글과 같은 모델 fallback 규칙을 그대로 쓴다 — 실패하면 null을 돌려 내장 답글로 넘긴다
+  async function makeReply(post, parent, question) {
+    if (!settings.apiKey) return null;
+    const prompt = buildReplyPrompt(post, parent, question);
+    const mediaParts = await buildMediaParts(post);
+    const tried = [];
+
+    async function tryModel(model) {
+      tried.push(model);
+      const text = await geminiRequest(prompt, model, settings.apiKey, {
+        temperature: 1.05, maxOutputTokens: 512, json: false, parts: mediaParts
+      });
+      const clean = parseReplyText(text);
+      if (!clean) throw new Error("답글 형식이 아닌 응답을 받았어요");
+      workingModel = model;
+      return { text: clean, model: model };
+    }
+
+    const known = preferredModels();
+    let canDiscover = false;
+    for (let i = 0; i < known.length; i++) {
+      const model = known[i];
+      if (tried.indexOf(model) !== -1) continue;
+      try {
+        return await tryModel(model);
+      } catch (e) {
+        console.warn("[gemini reply] " + model + " 실패:", e);
+        if (!canFallBack(e)) return null;
+        canDiscover = true;
+      }
+    }
+    if (canDiscover) {
+      try {
+        const found = await discoverModels(settings.apiKey, true);
+        const queue = found.filter(function (m) { return tried.indexOf(m) === -1; }).slice(0, 3);
+        for (let i = 0; i < queue.length; i++) {
+          try {
+            return await tryModel(queue[i]);
+          } catch (e) {
+            console.warn("[gemini reply] " + queue[i] + " 실패:", e);
+            if (!canFallBack(e)) return null;
+          }
+        }
+      } catch (e) {
+        console.warn("[gemini reply] 모델 탐색 실패:", e);
+      }
+    }
+    return null;
+  }
+
+  /* ── 내장 답글 — 키가 없거나 AI가 막혀도 그 캐릭터 말투로 답한다 ── */
+  const REPLY_STOP = /^(그|저|이|것|거|좀|너|나|내|네|제|더|또|왜|어떻게|어케|뭐|무엇|언제|어디|누구|그리고|근데|그럼|그러면|혹시|진짜|정말|너무|완전|많이|조금|하면|하는|해서|했어|했음|같아|같아요|같은|다른|모든|인가|인가요|인데|는데|그냥|다|수|때|거야|거임|나요|해요|하나|한|번|그게|이게|저게|그거|이거|저거|있어|있나|없어|있을까|알려|줘|주세요|해주세요|넵|네|예|응|아|어|음|오|와|헐|대박|최고|좋다|좋아|좋아요|생각|기분|느낌|얘기|이야기|말씀|방법|질문|오늘|내일|어제|요즘|지금|생각해|생각해요|같네|그렇구나|그렇군요|그렇게|이렇게|저렇게|이런|그런|저런|어떤|무슨|요런|조런|별로|자꾸|계속|맨날|항상|되게|엄청|그때|이때|이제|아직|다시|먼저|제일|나는|너는|저는|나도|너도|저도|제가|우리는|저희|님은|님도|우리)$/;
+  function replyKeywords(q) {
+    const out = [];
+    String(q || "")
+      .replace(/[?!.,~"'“”‘’()[\]{}]/g, " ")
+      .split(/\s+/)
+      .forEach(function (w) {
+        if (!w || w.length < 2) return;
+        if (/^[ㄱ-ㅎㅏ-ㅣ]+$/.test(w)) return;
+        if (/^\d+$/.test(w)) return;
+        // 서술어·연결어미로 끝나는 말은 핵심어로 쓰지 않는다 ("정리해", "재미없어지더라", "있는데")
+        if (/(다|라|네|지|해|어|아|데|서|며|고|니|까|죠|요|워|와|줘|봐)$/.test(w)) return;
+        // "배운", "하던"처럼 관형형으로 끝나는 말도 핵심어가 아니다
+        if (w.length === 2 && /(운|온|던|한|된|린)$/.test(w)) return;
+        const stripped = w.replace(/(은|는|이|가|을|를|도|만|에|과|와|랑)$/, "");
+        const core = stripped.length >= 2 ? stripped : w;
+        if (core.length < 2) return;
+        if (REPLY_STOP.test(core) || REPLY_STOP.test(w)) return;
+        if (out.indexOf(core) === -1) out.push(core);
+      });
+    // 더 긴 말을 핵심어로 쓴다 ("밤에"보다 "10분"처럼 구체적인 쪽)
+    for (let i = 0; i < out.length - 1; i++) {
+      for (let j = i + 1; j < out.length; j++) {
+        if (out[j].length > out[i].length) {
+          const t = out[i]; out[i] = out[j]; out[j] = t;
+        }
+      }
+    }
+    return out.slice(0, 2);
+  }
+
+  function replyIntent(q) {
+    const t = String(q || "").replace(/\s+/g, " ").trim();
+    if (!t) return "talk";
+    if (/(고마|감사|땡큐|thank)/i.test(t)) return "react";
+    if (/(안녕|하이|반가|ㅎㅇ)/.test(t)) return "greet";
+    if (/(왜|어째서|어쩌다)/.test(t)) return "why";
+    if (/(어디|어디서|어느 곳|어느 데)/.test(t)) return "where";
+    if (/(어떻게|어케|방법|노하우|어떤 식|요령)/.test(t)) return "how";
+    if (/(언제|몇 시|며칠)/.test(t)) return "when";
+    if (/(추천|뭐가 좋|어떤 게 좋|골라|뭘 사)/.test(t)) return "what";
+    if (/(뭐|무엇|뭔|무슨|어떤)/.test(t)) return "what";
+    if (/(맞아|맞나|맞죠|맞음|그런가|인가요|인가|일까|을까|ㄹ까|나요|죠|야\?|음\?)/.test(t) || /\?$/.test(t)) return "yesno";
+    if (/(ㅋㅋ|ㅇㅇ|인정|공감|그렇|완전|진짜|대박|최고|좋아|짱)/.test(t)) return "react";
+    return "talk";
+  }
+
+  function hasBatchim(word) {
+    const s = String(word || "").trim();
+    if (!s) return false;
+    const code = s.charCodeAt(s.length - 1);
+    if (code < 0xac00 || code > 0xd7a3) return false;
+    return (code - 0xac00) % 28 !== 0;
+  }
+  function fillReplyLine(line, kw, kw2, topic) {
+    return String(line)
+      .replace(/\{kw2:([가-힣])\/([가-힣])\}/g, function (_, a, b) { return josa(kw2 || topic, a, b); })
+      .replace(/\{kw:([가-힣])\/([가-힣])\}/g, function (_, a, b) { return josa(kw || topic, a, b); })
+      .replace(/\{topic:([가-힣])\/([가-힣])\}/g, function (_, a, b) { return josa(topic || "그 일", a, b); })
+      .replace(/\{kw2\}/g, kw2 || topic || "")
+      .replace(/\{kw\}/g, kw || topic || "")
+      .replace(/\{topic\}/g, topic || "그 일")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function josa(word, withFinal, withoutFinal) {
+    return String(word || "") + (hasBatchim(word) ? withFinal : withoutFinal);
+  }
+
+  const REPLY_LINES = {
+    blind: {
+      why: [
+        "솔직히 {kw:은/는} 이유가 하나가 아님. 몇 개가 겹쳐서 그렇게 된 거라 님만 이상한 게 아님.",
+        "왜 그러냐면 그 자리가 원래 그런 자리라서임. 사람 탓으로 몰면 자책만 남음.",
+        "그걸 계속 파고들면 더 피곤해짐. 원인 하나만 꼽자면 {kw} 쪽 습관이었던 거임.",
+        "내 경험으론 그런 건 참다가 한 번에 터짐. 결론은 미리 말해 두는 쪽이 편함."
+      ],
+      how: [
+        "방법은 별거 없음. {kw:은/는} 오늘 10분만 해보셈.",
+        "{kw:은/는} 처음부터 완벽하게 정하지 마셈. 일단 적고 나중에 정리하는 게 오래 감.",
+        "큰 걸 바꾸려 하지 말고 하나만 정해 두셈. {kw:도/도} 그거 하나면 충분함.",
+        "내가 쓰는 방식은, {kw} 전에 딱 하나만 정해 두는 거임."
+      ],
+      what: [
+        "그건 솔직히 사람마다 다름. 나는 {kw} 쪽은 확실한 것만 믿는 편임.",
+        "정답부터 찾으면 못 함. {kw:이/가} 니 상황에서 되는지부터 확인해 보셈.",
+        "내가 아는 선에선 {kw:은/는} 무난한 쪽이 나음. 튀는 선택은 나중에 해도 됨.",
+        "궁금하면 하나만 해보고 판단하셈. {topic:은/는} 해봐야 아는 부분이 큼."
+      ],
+      when: [
+        "지금 하기 싫으면 내일 아침에 하셈. 대신 미루는 핑계는 안 만들기.",
+        "{kw:은/는} 보통 주 초에 몰아서 하는 게 나음. 주말엔 손대지 마셈.",
+        "타이밍은 딱 하나임. 더는 못 버티겠다 싶을 때. 그 전에 하면 효과 없음.",
+        "언제냐고 물으면 답은 오늘 10분임. 그게 제일 정확한 답임."
+      ],
+      where: [
+        "굳이 어디라 정하지 않아도 됨. 지금 있는 자리에서 하나만 해보셈.",
+        "어디서 배웠다기보다 하다 보면 늘더라. 처음엔 다 어설픔.",
+        "내 경우엔 {kw} 쪽 글을 좀 찾아봤음. 광고만 많은 데는 거르고."
+      ],
+      yesno: [
+        "ㅇㅇ 답부터 말하면 {kw:은/는} 해볼 만함. 근데 기대치는 낮게 잡으셈.",
+        "반은 맞고 반은 아님. {kw} 쪽은 사람마다 결과가 다르게 나옴.",
+        "내 기준으론 맞음. 단, {kw:을/를} 무리해서 하는 건 아님.",
+        "그건 해보기 전엔 모름. 한 번 해보고 판단하는 게 제일 빠름."
+      ],
+      react: [
+        "고맙긴. 별말 아님 ㅋㅋ 님이 잘 버틴 거임.",
+        "그렇게 받아 주면 나도 좀 낫네. 오늘 {topic:은/는} 그걸로 충분함.",
+        "ㅇㅇ 나도 그런 날 있음. 굳이 애써 웃지 않아도 됨.",
+        "인정. 근데 결국은 님이 해낸 거니까 나한테 고맙다 하지 말고 님한테 하셈."
+      ],
+      greet: [
+        "ㅇㅇ 반가움. 여기선 편하게 말하면 됨.",
+        "안녕하셈 ㅋㅋ 오늘 하루는 어땠음?"
+      ],
+      talk: [
+        "그 얘기 들으니 {kw} 쪽이 좀 이해됨. 나도 비슷한 적 있음.",
+        "그건 함부로 정리하지 않겠음. 대신 {kw:은/는} 님 속도대로 가면 됨.",
+        "말해 줘서 고맙고. {topic:은/는} 오래 끌면 안 좋으니 오늘은 여기까지 해두자.",
+        "그렇게 말하면 나도 할 말 없네 ㅋㅋ {kw} 하나만 챙기고 오늘은 접으셈."
+      ]
+    },
+    thread: {
+      why: [
+        "그럴 만한 이유가 분명 있었을 거예요. {kw:은/는} 갑자기 생기는 게 아니더라고요.",
+        "왜 그런지 설명이 안 되면 더 답답하죠. 그 자리가 원래 마음대로 안 되는 부분이 있어요.",
+        "그걸 꼭 이해하려고 애쓰지 않아도 괜찮아요. {kw} 하나만 알아도 충분해요.",
+        "제가 보기엔 조금씩 쌓여서 그런 것 같아요. 지금은 원인보다 쉬는 게 먼저예요."
+      ],
+      how: [
+        "{kw}부터 하나씩 해보시면 돼요. 오늘은 딱 하나만요.",
+        "저는 정해진 형식 없이 세 줄만 적어요. {kw:은/는} 그 안에 넣고요.",
+        "10분만 해보는 걸로 해요. {kw:은/는} 짧게 하는 게 오래 가더라고요.",
+        "혼자 다 하려고 하지 마시고 주변에 물어보세요. {kw:은/는} 말해 두면 반쯤 풀려요."
+      ],
+      what: [
+        "저는 {kw:을/를} 무난한 쪽으로 골랐어요. 너무 특별한 건 오래 못 가더라고요.",
+        "정답이 하나는 아닌 것 같아요. {topic:은/는} 마음에 맞는 걸 고르면 돼요.",
+        "그건 해보셔야 알아요. 대신 부담 없는 것부터 해보세요.",
+        "제가 아는 건 여기까지예요. 더 궁금하면 같이 찾아봐요."
+      ],
+      when: [
+        "지금은 아니어도 돼요. 마음이 좀 내킬 때 해보세요.",
+        "저는 보통 주말 오전에 해요. 그때가 제일 급하지 않더라고요.",
+        "서두르지 않아도 돼요. {kw:은/는} 늦게 해도 충분한 일이에요.",
+        "타이밍이 고민되시면 오늘 밤에 5분만 정리해 보세요."
+      ],
+      where: [
+        "저는 여기저기 조금씩 찾아봤어요. 한 곳만 믿지 않는 게 좋더라고요.",
+        "굳이 한 곳을 정하지 않아도 돼요. 마음 가는 데서 시작해 보세요.",
+        "{kw}로 검색해 보시면 비슷한 걸 찾으실 수 있을 거예요."
+      ],
+      yesno: [
+        "네, {kw:도/도} 해볼 만해요. 다만 무리하지는 마세요.",
+        "반은 맞는 것 같아요. {kw:은/는} 사람마다 조금씩 다르더라고요.",
+        "저는 맞다고 생각해요. {kw} 하나만 기억하시면 돼요.",
+        "모르겠으면 해봐도 돼요. 안 좋으면 바로 멈추시면 되고요."
+      ],
+      react: [
+        "고맙다고 하니 제가 더 고마워요. 오늘도 애쓰셨어요.",
+        "그 말 들으니 저도 든든해요. {kw} 하나는 해내신 거예요.",
+        "같은 마음이라 반가워요. 서두르지 말고 같이 가요.",
+        "제가 더 감사하죠. 그 마음은 제가 잘 보관할게요."
+      ],
+      greet: [
+        "안녕하세요 :) 오늘 하루는 어떠셨어요?",
+        "반가워요. 여기선 천천히 말해도 돼요."
+      ],
+      talk: [
+        "그렇군요. 말 안 해도 알 것 같아요. {kw} 이야기 더 들려주세요.",
+        "그런 마음이었을 줄은 몰랐어요. {topic:은/는} 천천히 풀어도 돼요.",
+        "들어 주는 것밖에 못 해서 미안해요. 대신 여기서는 편하게 쓰세요.",
+        "잘 견디고 계세요. 오늘은 {kw} 하나만 챙기고 일찍 쉬세요."
+      ]
+    },
+    dc: {
+      why: [
+        "이유? 딱히 없음 ㅋㅋ 그냥 그렇게 생겨먹은 거임.",
+        "왜냐면 그 자리가 원래 그렇게 생겨먹음. 나만 그런 거 아님 ㅇㅇ",
+        "그건 위에서 정한 거임 ㅋㅋ 우리가 이해하면 오히려 큰일 남.",
+        "이유 찾으면 '그럴 만했음'만 남음. 오늘은 그걸로 합의하자."
+      ],
+      how: [
+        "방법? {kw:은/는} 일단 3분만 해보고 안 되면 포기 ㅋㅋ 그게 제일 효율적임.",
+        "{kw:은/는} 한 번에 하나만. 욕심내면 3일 컷임 ㅇㅇ 경험담임.",
+        "순서 딱 이거임. 물 한 잔, 손 씻고, {kw} 하나. 끝 ㅋㅋ",
+        "10분만 해보고 잘되면 20분. 이게 갓생의 진짜 룰임."
+      ],
+      what: [
+        "그건 닭이 먼저냐 달걀이 먼저냐임 ㅋㅋ {kw}부터 해보고 판단하자.",
+        "정답은 니 마음에 있음. 다만 {topic:은/는} 확인해 보는 게 덜 아픔.",
+        "뭐가 좋냐면, 안 해도 후회 근처 안 가는 것 ㅋㅋ 그거면 됨.",
+        "나도 몰라서 방금 검색함 ㅋㅋ 대신 {kw} 하나만 검색해 봐."
+      ],
+      when: [
+        "언제? 오늘 살짝, 내일 조금. 이게 정석 ㅋㅋ",
+        "지금 하면 힘드니까 오늘은 넘기고, 내일 아침엔 진짜 해야 함.",
+        "주말에 몰아서 하면 주말이 사라짐 ㅋㅋ 하루 5분씩 하자.",
+        "타이밍은 커피 마시고 5분 뒤. 그때가 제일 용감해짐."
+      ],
+      where: [
+        "어디긴 어디 ㅋㅋ 인터넷에 다 있음.",
+        "어디서 배웠냐면, 실패하면서 ㅇㅇ 그게 제일 좋은 스승임.",
+        "딱히 비밀은 없음 ㅋㅋ {kw} 하나만 검색해 봐."
+      ],
+      yesno: [
+        "ㅇㅇ {kw:도/도} 됨. 대신 매일은 말고 ㅋㅋ",
+        "반 맞고 반 아님. {kw} 자체보다 꾸준히가 문제임 ㅋㅋ",
+        "그렇게 하면 됨. 단, 다음 날도 할 수 있는 선에서 ㅋㅋ",
+        "정답은 해보면 앎 ㅇㅇ 안 맞으면 바로 손 떼면 되고."
+      ],
+      react: [
+        "ㅋㅋㅋ 고맙긴. 이 정도는 국룰임.",
+        "칭찬 받으니까 어깨 펴짐 ㅋㅋ {kw} 하나는 내가 지켜봄.",
+        "그 말 들으면 나도 신남. 오늘 라운지 분위기 좋네 ㅋㅋ",
+        "감사 ㅇㅇ 근데 진짜 고마운 건 니가 아침에 일어난 거임."
+      ],
+      greet: [
+        "ㅎㅇ ㅋㅋ 처음 봐도 아닌 척해서 죄송함.",
+        "안녕 ㅋㅋ 오늘 라운지 첫 출근임?"
+      ],
+      talk: [
+        "ㅋㅋ 그건 좀 웃프다. {kw:은/는} 오늘 쉬어 주자.",
+        "말해 줘서 고맙고, {topic:은/는} 내일의 나에게 넘기자 ㅋㅋ",
+        "그거 나도 겪어봄. 결론은 잘 버틴 니가 짱임 ㅇㅇ",
+        "그렇게 말하니까 할 말이 없어지잖아 ㅋㅋ {kw} 하나만 챙기고 자자."
+      ]
+    }
+  };
+
+  const REPLY_ECHO = {
+    blind: ["{kw} 얘기면 ", "{kw}? 그건 ", "{kw:은/는} 말이지. "],
+    thread: ["‘{kw}’ 말씀이시죠. ", "{kw} 얘기군요. ", "아, {kw}요. "],
+    dc: ["{kw} 얘기 나왔네 ㅋㅋ ", "오 {kw}. ", "{kw:은/는} ㅇㅇ. "]
+  };
+
+  function buildOfflineReply(post, parent, question) {
+    const analysis = analyzePost(post || {});
+    const topicNoun = (analysis.topic && analysis.topic.noun) || "그 일";
+    const keys = replyKeywords(question);
+    const kw = keys[0] || topicNoun;
+    const kw2 = keys[1] || topicNoun;
+    const styleKey = styleKeyOfComment(parent);
+    const intent = replyIntent(question);
+    const bank = REPLY_LINES[styleKey] || REPLY_LINES.thread;
+    const pool = (bank[intent] && bank[intent].length) ? bank[intent] : bank.talk;
+    const used = {};
+    (parent.replies || []).forEach(function (r) { if (r && r.text) used[String(r.text)] = true; });
+    // 인사·감사·감상에는 질문 낱말을 우겨 넣지 않고 글 주제로 말한다
+    const lineKw = (intent === "react" || intent === "greet") ? topicNoun : kw;
+    const fresh = pool.map(function (l) { return fillReplyLine(l, lineKw, kw2, topicNoun); })
+      .filter(function (t) { return !used[t]; });
+    let text = fresh.length
+      ? pick(fresh)
+      : fillReplyLine(pick(bank.talk), lineKw, kw2, topicNoun);
+    // 질문이면 그 말의 핵심 단어를 한 번 짚어 주어 "내 말에 대한 대답"으로 읽히게 한다
+    const askish = intent === "why" || intent === "how" || intent === "what" || intent === "when" || intent === "yesno";
+    if (askish && keys.length && text.indexOf(kw) === -1 && Math.random() < 0.8) {
+      const echo = fillReplyLine(pick(REPLY_ECHO[styleKey] || REPLY_ECHO.thread), kw, kw2, topicNoun).trim();
+      text = echo + " " + text;
+    }
+    if (text.length > 220) text = text.slice(0, 219).trim() + "…";
+    return { text: text };
   }
 
   function setComposerDefaults() {
@@ -3857,7 +4478,19 @@
                 text: String(c.text || ""),
                 kind: (ALL_KINDS.indexOf(k) !== -1) ? k : "",
                 style: String(c.style || ""),
+                voice: String(c.voice || ""),
                 mine: !!c.mine,
+                replies: Array.isArray(c.replies) ? c.replies.map(function (r) {
+                  return {
+                    id: String((r && r.id) || uid()),
+                    name: String((r && r.name) || "익명"),
+                    emoji: String((r && r.emoji) || "🙂"),
+                    text: String((r && r.text) || ""),
+                    mine: !!(r && r.mine),
+                    ai: !!(r && r.ai),
+                    createdAt: Number(r && r.createdAt) || Date.now()
+                  };
+                }).filter(function (r) { return !!r.text; }) : [],
                 createdAt: Number(c.createdAt) || Date.now()
               };
             }) : []
@@ -3938,6 +4571,7 @@
       post.comments = list.map(function (c) {
         return {
           id: uid(), name: c.name, emoji: c.emoji, text: c.text, kind: c.kind, style: c.style || "",
+          voice: c.role || "", replies: [],
           createdAt: post.createdAt + randInt(60000, 600000)
         };
       });
@@ -4082,13 +4716,27 @@
         }
       } else if (act === "delc") {
         deleteMyComment(id, btn.getAttribute("data-cid"));
+      } else if (act === "reply") {
+        toggleReplyForm(id, btn.getAttribute("data-cid"));
+      } else if (act === "rcancel") {
+        closeReplyForm(btn.getAttribute("data-cid"));
+      } else if (act === "rdel") {
+        deleteReply(id, btn.getAttribute("data-cid"), btn.getAttribute("data-rid"));
       } else if (act === "more") {
         runCommentFlow(id, { extra: true });
       }
     });
 
-    // 내 댓글 입력 — 쓰다 만 글은 다시 그려도 남겨 둔다
+    // 내 댓글·답글 입력 — 쓰다 만 글은 다시 그려도 남겨 둔다
     feedEl.addEventListener("submit", function (e) {
+      const rform = e.target.closest ? e.target.closest(".reply-form") : null;
+      if (rform) {
+        e.preventDefault();
+        if (replyBusy[rform.getAttribute("data-cid")]) { showToast("답글을 쓰는 중이에요…"); return; }
+        const rinput = rform.querySelector("input");
+        sendReply(rform.getAttribute("data-pid"), rform.getAttribute("data-cid"), rinput ? rinput.value : "");
+        return;
+      }
       const form = e.target.closest ? e.target.closest(".my-comment") : null;
       if (!form) return;
       e.preventDefault();
@@ -4096,6 +4744,12 @@
       addMyComment(form.getAttribute("data-pid"), input ? input.value : "");
     });
     feedEl.addEventListener("input", function (e) {
+      const rinput = e.target.closest ? e.target.closest(".reply-form input") : null;
+      if (rinput) {
+        const rform = rinput.closest(".reply-form");
+        if (rform) replyDrafts[rform.getAttribute("data-cid")] = rinput.value;
+        return;
+      }
       const input = e.target.closest ? e.target.closest(".my-comment input") : null;
       if (!input) return;
       const form = input.closest(".my-comment");
@@ -4203,7 +4857,7 @@
     setInterval(function () {
       if (document.hidden) return;
       const ae = document.activeElement;
-      if (ae && ae.closest && ae.closest(".my-comment")) return;
+      if (ae && ae.closest && ae.closest(".my-comment, .reply-form")) return;
       renderFeed();
     }, 60000);
   }
