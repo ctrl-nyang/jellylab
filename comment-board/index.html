@@ -721,6 +721,10 @@
   /* 무한 대기 차단 — 이 시간이 지나면 요청을 끊고 안내 배너로 넘긴다 */
   const CALL_TIMEOUT_MS = 20000;
   const DISCOVER_TIMEOUT_MS = 10000;
+  /* 연결 테스트 — 한 모델에만 매달리지 않게 넉넉히 기다리고, 느리면 다음 후보로 넘어간다 */
+  const TEST_TIMEOUT_MS = 15000;
+  const TEST_TIMEOUT_FALLBACK_MAX = 3;   // 테스트에서 타임아웃으로 넘어가 볼 모델 수 상한 (최대 4개 모델까지)
+  const TIMEOUT_FALLBACK_MAX = 1;        // 일반 AI 호출에서 타임아웃 폴백 상한
   let modelDiscovery = { key: "", list: [] };
   let workingModel = "";
   let discoveryPromise = null;
@@ -2630,21 +2634,43 @@
     if (e.status === 404) return true;
     return /no longer available|not found|not supported|does not exist/i.test(e.detail || e.message || "");
   }
+  // 타임아웃 폴백 예산 — 한 번의 사용자 요청 안에서 타임아웃 때문에 다른 모델을 몇 번 더 볼지 센다.
+  // 예산을 넘기지 않으면 예전처럼 타임아웃은 곧바로 멈춘다.
+  function timeoutBudget(limit) {
+    return { timeouts: 0, limit: limit == null ? TIMEOUT_FALLBACK_MAX : limit };
+  }
   // 다음 후보 모델로 넘어가 볼 만한 실패인지 판단한다.
   // 404(모델 사라짐)와 500/503/429는 서버가 바로 거절한 것이라 기다릴 필요 없이 다른 모델로 넘어가면 살 수 있다.
-  // 타임아웃(20초 초과)과 네트워크 단절은 또 기다리면 오래 걸리므로, 키 오류는 키를 고쳐야 하므로 즉시 멈춘다.
-  function canFallBack(e) {
+  // 타임아웃도 그 모델이 잠시 느린 것뿐일 수 있어 넘어가 보되, 연달아 기다리면 사용자가 너무 오래 기다리므로
+  // 넘겨받은 예산(fb) 안에서만 넘어간다. 네트워크 단절과 키 오류는 다시 해도 같은 결과라 즉시 멈춘다.
+  function canFallBack(e, fb) {
     if (!e) return false;
     if (isKeyError(e)) return false;
-    if (e.timeout || e.network) return false;
+    if (e.network) return false;
+    if (e.timeout) {
+      if (!fb) return false;
+      fb.timeouts = (fb.timeouts || 0) + 1;
+      return fb.timeouts <= fb.limit;
+    }
     if (isModelMissing(e)) return true;
     return e.status === 500 || e.status === 503 || e.status === 429;
+  }
+  // 타임아웃이 난 뒤에는 같은 세대의 무거운 모델을 또 기다리지 않고, 응답이 빠른 lite 모델을 다음 순서로 당긴다.
+  function promoteLiteNext(list, index, tried) {
+    for (let k = index + 1; k < list.length; k++) {
+      if (/lite/i.test(list[k]) && tried.indexOf(list[k]) === -1) {
+        const picked = list.splice(k, 1)[0];
+        list.splice(index + 1, 0, picked);
+        return picked;
+      }
+    }
+    return "";
   }
 
   function describeApiError(e, tried) {
     const triedText = (tried && tried.length) ? " (시도한 모델: " + tried.join(", ") + ")" : "";
     if (!e) return "알 수 없는 오류가 났어요.";
-    if (e.timeout) return "응답 시간이 너무 오래 걸려요 (" + Math.round((e.timeoutMs || CALL_TIMEOUT_MS) / 1000) + "초). 네트워크가 느리거나 잠시 응답이 막혔을 수 있어요. 다시 시도해 주세요.";
+    if (e.timeout) return "응답 시간이 너무 오래 걸려요 (" + Math.round((e.timeoutMs || CALL_TIMEOUT_MS) / 1000) + "초). 네트워크가 느리거나 잠시 응답이 막혔을 수 있어요. 다시 시도해 주세요." + triedText;
     if (e.network) return "네트워크에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.";
     if (isKeyError(e)) return "API 키가 거부됐어요 (HTTP " + e.status + "). 키를 다시 확인해 주세요." + (e.detail ? " · " + e.detail : "");
     if (e.status === 404) return "쓸 수 있는 Gemini 모델을 찾지 못했어요 (HTTP 404)" + triedText + ". " + (e.detail || "");
@@ -2902,9 +2928,11 @@
       return list;
     }
 
-    // 1) 알려진 후보 모델부터. 404(모델 사라짐)와 500/503/429(서버 혼잡·한도)면 다음 후보로 넘어가고,
-    //    타임아웃·네트워크·키 오류는 곧바로 멈춰 안내 배너로 넘긴다(연속 지연·무한 대기 방지).
+    // 1) 알려진 후보 모델부터. 404(모델 사라짐)와 500/503/429(서버 혼잡·한도)면 다음 후보로 넘어간다.
+    //    타임아웃도 예산(TIMEOUT_FALLBACK_MAX) 안에서 다음 후보(응답이 빠른 lite 모델)로 넘어가 보고,
+    //    네트워크 단절·키 오류는 같은 결과라 바로 멈춰 안내 배너로 넘긴다(연속 지연·무한 대기 방지).
     const known = preferredModels();
+    const fb = timeoutBudget(TIMEOUT_FALLBACK_MAX);
     let canDiscover = false;
     for (let i = 0; i < known.length; i++) {
       const model = known[i];
@@ -2914,10 +2942,11 @@
       } catch (e) {
         console.warn("[gemini] " + model + " 실패:", e);
         lastErr = e;
-        if (!canFallBack(e)) {
+        if (!canFallBack(e, fb)) {
           return { mode: "ai_error", error: e, tried: tried.slice() };
         }
         canDiscover = true;
+        if (e.timeout) promoteLiteNext(known, i, tried);
       }
     }
 
@@ -2933,7 +2962,7 @@
           } catch (e) {
             console.warn("[gemini] " + model + " 실패:", e);
             lastErr = e;
-            if (!canFallBack(e)) {
+            if (!canFallBack(e, fb)) {
               return { mode: "ai_error", error: e, tried: tried.slice() };
             }
           }
@@ -3011,10 +3040,12 @@
   }
 
   // 후보 모델을 차례로 시도하고, 후보가 모두 실패하면 모델 목록을 새로 받아 본다
-  // (404·500·503·429는 다음 후보로 넘어가고, 타임아웃·네트워크·키 오류는 즉시 멈춘다)
+  // (404·500·503·429는 다음 후보로 넘어가고, 타임아웃은 예산 안에서 lite 모델 우선으로 넘어가며,
+  //  네트워크 단절·키 오류는 즉시 멈춘다)
   async function callModelChain(task) {
     const tried = [];
     let lastErr = null;
+    const fb = timeoutBudget(TIMEOUT_FALLBACK_MAX);
     const known = preferredModels();
     for (let i = 0; i < known.length; i++) {
       const model = known[i];
@@ -3025,7 +3056,8 @@
       } catch (e) {
         console.warn("[gemini] " + model + " 실패:", e);
         lastErr = e;
-        if (!canFallBack(e)) return { ok: false, error: e, tried: tried.slice() };
+        if (!canFallBack(e, fb)) return { ok: false, error: e, tried: tried.slice() };
+        if (e.timeout) promoteLiteNext(known, i, tried);
       }
     }
     try {
@@ -3039,7 +3071,7 @@
         } catch (e) {
           console.warn("[gemini] " + model + " 실패:", e);
           lastErr = e;
-          if (!canFallBack(e)) return { ok: false, error: e, tried: tried.slice() };
+          if (!canFallBack(e, fb)) return { ok: false, error: e, tried: tried.slice() };
         }
       }
     } catch (e) {
@@ -3925,6 +3957,7 @@
     }
 
     const known = preferredModels();
+    const fb = timeoutBudget(TIMEOUT_FALLBACK_MAX);
     let canDiscover = false;
     for (let i = 0; i < known.length; i++) {
       const model = known[i];
@@ -3933,8 +3966,9 @@
         return await tryModel(model);
       } catch (e) {
         console.warn("[gemini reply] " + model + " 실패:", e);
-        if (!canFallBack(e)) return null;
+        if (!canFallBack(e, fb)) return null;
         canDiscover = true;
+        if (e.timeout) promoteLiteNext(known, i, tried);
       }
     }
     if (canDiscover) {
@@ -3946,7 +3980,7 @@
             return await tryModel(queue[i]);
           } catch (e) {
             console.warn("[gemini reply] " + queue[i] + " 실패:", e);
-            if (!canFallBack(e)) return null;
+            if (!canFallBack(e, fb)) return null;
           }
         }
       } catch (e) {
@@ -4270,6 +4304,8 @@
     const tried = [];
     let lastErr = null;
     let candidates = preferredModels();
+    // 첫 모델이 느리다고 바로 실패하지 않고, 다음 후보(lite 모델 우선)로 이어서 확인한다
+    const fb = timeoutBudget(TEST_TIMEOUT_FALLBACK_MAX);
     let stop = false;
     let canDiscover = false;
 
@@ -4278,8 +4314,11 @@
         const model = candidates[i];
         if (tried.indexOf(model) !== -1) continue;
         tried.push(model);
+        // 지금 어떤 모델을 확인 중인지 보이게 (느린 모델에서 멈춘 것처럼 보이지 않게)
+        status.className = "status";
+        status.textContent = model + " 연결 확인 중… (" + tried.length + "번째 모델)";
         try {
-          await geminiRequest(prompt, model, key, { json: false, maxOutputTokens: 12, temperature: 0, timeoutMs: 10000 });
+          await geminiRequest(prompt, model, key, { json: false, maxOutputTokens: 12, temperature: 0, timeoutMs: TEST_TIMEOUT_MS });
           workingModel = model;
           status.className = "status ok";
           status.innerHTML = "<b>연결 성공!</b> " + esc(model) + " 모델로 댓글을 만들 수 있어요.";
@@ -4292,10 +4331,11 @@
             status.textContent = "연결 실패: " + describeApiError(e, tried);
             return false;
           }
-          // 타임아웃·네트워크 단절만 바로 멈춘다 (또 기다리면 오래 걸린다)
-          if (!canFallBack(e)) { stop = true; break; }
-          // 404·500·503·429는 다음 후보 모델에서 살릴 수 있다 → 계속 시도
+          // 네트워크 단절은 다시 해도 같으니 바로 멈춘다. 타임아웃은 예산 안에서 다음 모델로 넘어가 살려 본다
+          if (!canFallBack(e, fb)) { stop = true; break; }
+          // 404·500·503·429·타임아웃은 다음 후보 모델에서 살릴 수 있다 → 계속 시도
           canDiscover = true;
+          if (e.timeout) promoteLiteNext(candidates, i, tried);
         }
       }
       if (stop) break;
