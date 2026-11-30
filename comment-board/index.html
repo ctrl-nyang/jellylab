@@ -656,8 +656,9 @@
   const SETTINGS_KEY = "anon-lounge.settings.v1";
   /* 최신 flash를 1순위로 호출하고, 404가 나면 사용 가능한 flash 모델을 자동 탐색한다 */
   const PRIMARY_MODEL = "gemini-3.8-flash";
-  /* 후보는 2개 — 첫 모델이 404(모델 사라짐)뿐 아니라 500/503/429(서버 혼잡·한도)일 때도 다음 후보·모델 목록 탐색으로 넘어간다 */
-  const MODEL_PREFERENCE = [PRIMARY_MODEL, "gemini-2.5-flash"];
+  /* 후보는 4개 — 최신 세대 flash부터 순서대로 시도한다. 2.5 세대는 지원이 끝나(2026-11-02) 후보에서 빼고,
+     각 모델의 무료 쿼터가 따로 잡혀 있으므로 404·500·503·429면 다음 후보·모델 목록 탐색으로 넘어간다 */
+  const MODEL_PREFERENCE = [PRIMARY_MODEL, "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
   const MODELS_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
   /* 무한 대기 차단 — 이 시간이 지나면 요청을 끊고 안내 배너로 넘긴다 */
   const CALL_TIMEOUT_MS = 20000;
@@ -2585,7 +2586,7 @@
     if (e.network) return "네트워크에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.";
     if (isKeyError(e)) return "API 키가 거부됐어요 (HTTP " + e.status + "). 키를 다시 확인해 주세요." + (e.detail ? " · " + e.detail : "");
     if (e.status === 404) return "쓸 수 있는 Gemini 모델을 찾지 못했어요 (HTTP 404)" + triedText + ". " + (e.detail || "");
-    if (e.status === 429) return "요청 한도(할당량)를 넘었어요 (HTTP 429). 잠시 뒤 다시 시도해 주세요." + (e.detail ? " · " + e.detail : "");
+    if (e.status === 429) return "오늘 무료 AI 사용 한도를 다 썼어요. 잠시 뒤(보통 오후 5시경 초기화) 다시 시도하거나, 그전에는 내장 댓글·정보글 모드로 바로 쓰실 수 있어요.";
     if (e.status === 400) return "요청이 거부됐어요 (HTTP 400). " + (e.detail || e.message || "");
     if (e.status === 500 || e.status === 503) return "Gemini 서버가 잠시 응답하지 못해요 (HTTP " + e.status + "). 잠시 뒤 다시 시도해 주세요." + (e.detail ? " · " + e.detail : "");
     if (e.status) return "Gemini 응답 오류 (HTTP " + e.status + "). " + (e.detail || e.message || "");
@@ -3051,7 +3052,9 @@
         } else {
           // AI가 혼잡(500/503/429)하거나 모델을 못 찾아도 빈손으로 끝내지 않고 내장 정보글을 올린다
           post = nextLocalInfoPost();
-          notice = "AI 서버가 혼잡해 준비된 추천 글을 가져왔어요";
+          notice = (res.error && res.error.status === 429)
+            ? "오늘 무료 AI 한도를 다 써서 준비된 추천 글을 가져왔어요"
+            : "AI 서버가 혼잡해 준비된 추천 글을 가져왔어요";
         }
       } else {
         post = nextLocalInfoPost();
@@ -3299,9 +3302,15 @@
     const title = document.getElementById("aiNoticeTitle");
     const text = document.getElementById("aiNoticeText");
     if (!box || !title || !text) { showToast("AI 댓글을 달지 못했어요"); return; }
-    title.textContent = isKeyError(error) ? "AI 키가 거부됐어요" : "AI 댓글을 달지 못했어요";
-    text.textContent = describeApiError(error, tried) +
-      " 이 글에는 엉뚱한 내장 댓글을 달지 않고 멈췄어요. 잠시 뒤 다시 시도하거나, 내장 캐릭터로 받을 수 있어요.";
+    const quota = !!(error && error.status === 429);
+    title.textContent = isKeyError(error)
+      ? "AI 키가 거부됐어요"
+      : (quota ? "오늘 무료 AI 한도를 다 썼어요" : "AI 댓글을 달지 못했어요");
+    // 한도 초과(429)는 원문 영어 에러를 붙이지 않고, 내장 모드로 바로 쓸 수 있다는 안내만 보여 준다
+    text.textContent = quota
+      ? describeApiError(error, tried)
+      : describeApiError(error, tried) +
+        " 이 글에는 엉뚱한 내장 댓글을 달지 않고 멈췄어요. 잠시 뒤 다시 시도하거나, 내장 캐릭터로 받을 수 있어요.";
     box.hidden = false;
     showToast("AI 댓글을 달지 못했어요 · 위쪽 안내를 확인해 주세요");
   }
@@ -3641,9 +3650,9 @@
     let lastErr = null;
     let candidates = preferredModels();
     let stop = false;
+    let canDiscover = false;
 
     for (let round = 0; round < 2; round++) {
-      let sawModelMissing = false;
       for (let i = 0; i < candidates.length; i++) {
         const model = candidates[i];
         if (tried.indexOf(model) !== -1) continue;
@@ -3662,17 +3671,19 @@
             status.textContent = "연결 실패: " + describeApiError(e, tried);
             return false;
           }
-          if (isModelMissing(e)) sawModelMissing = true;
-          else { stop = true; break; }  // 429·500·타임아웃·네트워크는 다른 모델로 또 돌지 않고 바로 안내
+          // 타임아웃·네트워크 단절만 바로 멈춘다 (또 기다리면 오래 걸린다)
+          if (!canFallBack(e)) { stop = true; break; }
+          // 404·500·503·429는 다음 후보 모델에서 살릴 수 있다 → 계속 시도
+          canDiscover = true;
         }
       }
       if (stop) break;
-      // 404면 모델이 바뀌었을 수 있으니 목록에서 사용 가능한 모델을 자동 선택해 한 번 더
-      if (round === 0 && sawModelMissing) {
-        status.textContent = "모델이 바뀌었나 봐요. 사용 가능한 모델을 찾는 중…";
+      // 후보가 모두 막히면(모델 사라짐·한도·혼잡) 목록에서 지금 살아 있는 모델을 자동 선택해 한 번 더
+      if (round === 0 && canDiscover) {
+        status.textContent = "다른 모델로 다시 확인하는 중…";
         try {
           const found = await discoverModels(key, true);
-          candidates = found.filter(function (m) { return tried.indexOf(m) === -1; });
+          candidates = found.filter(function (m) { return tried.indexOf(m) === -1; }).slice(0, 3);
           if (candidates.length) continue;
         } catch (e) {
           if (!lastErr) lastErr = e;
