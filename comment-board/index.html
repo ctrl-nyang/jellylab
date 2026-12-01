@@ -3612,7 +3612,6 @@
       (p.body ? '<p class="post-body">' + esc(p.body) + "</p>" : "") +
       mediaBlock(p) +
       '<div class="post-foot">' +
-        '<span class="meta" title="조회수">👁 ' + (p.views || 0) + "</span>" +
         '<button class="heart-btn' + (p.hearted ? " on" : "") + '" type="button" data-act="heart" aria-pressed="' + (p.hearted ? "true" : "false") + '">' +
           '<span class="h-ico">' + (p.hearted ? "❤️" : "🤍") + "</span>" + (p.hearts || 0) +
         "</button>" +
