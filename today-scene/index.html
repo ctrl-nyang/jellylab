@@ -235,7 +235,7 @@
     color:#96631f;font-size:.7rem;letter-spacing:.08em;font-weight:600;
   }
   .tk-no{
-    font-family:var(--latin);font-size:.86rem;letter-spacing:.16em;color:#9b7a45;
+    font-family:var(--latin);font-size:.86rem;letter-spacing:.06em;color:#9b7a45;
     font-weight:600;white-space:nowrap;
   }
   .tk-date{
@@ -258,7 +258,7 @@
   }
   .filmframe::before{top:2px}
   .filmframe::after{bottom:2px}
-  .filmframe img{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:2px;background:#15130f}
+  .filmframe img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:2px;background:#15130f}
 
   .perf{position:relative;height:17px;margin:15px 0 3px}
   .perf .line{position:absolute;left:0;right:0;top:50%;border-top:1px dashed #d3bf98}
@@ -357,7 +357,7 @@
   .roll-meta{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px}
   .roll-line1{display:flex;align-items:center;gap:6px;font-size:.63rem;letter-spacing:.06em;color:#a08a63}
   .roll-line1 .g{color:#96631f;font-weight:600}
-  .roll-line1 .n{font-family:var(--latin);letter-spacing:.12em}
+  .roll-line1 .n{font-family:var(--latin);letter-spacing:.04em}
   .roll-line1 .d{margin-left:auto;font-family:var(--latin);letter-spacing:.1em}
   .roll-title{margin:1px 0 0;font-size:.88rem;font-weight:600;color:#332c22;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .roll-quote{margin:0;font-size:.73rem;color:#8b7d67;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1007,7 +1007,7 @@
     { re: /우산|비가|비를|비도|빗소리|소나기|장맛비|눈이|눈을/, short: "우산" },
     { re: /커피|라떼|아메리카노|에스프레소|카페/, short: "커피잔" },
     { re: /녹차|홍차|티백|차를|차 한|보리차|유자차/, short: "차" },
-    { re: /라면|국수|찌개|국밥|밥을|밥을|점심|저녁|아침을|식탁|반찬/, short: "식탁 위의 그릇" },
+    { re: /라면|국수|찌개|국밥|밥을|점심|저녁|아침을|식탁|반찬/, short: "그릇" },
     { re: /빵|과자|케이크|초콜릿|간식|디저트|마카롱/, short: "간식" },
     { re: /책|소설|문장|페이지|독서|읽었|읽다/, short: "책" },
     { re: /노래|음악|플레이리스트|멜로디|가사/, short: "노래" },
@@ -1040,7 +1040,7 @@
     movie: {
       p1: [
         "{date} {slot}, 창밖의 빛이 {season}의 색으로 천천히 기울고 있었다. {input} 오늘의 첫 장면은 이렇게 시작된다.",
-        "화면이 천천히 열린다. {season}의 {slot}, {input} 카메라는 서두르지 않는다.",
+        "화면이 천천히 열린다. {season}의 공기가 한 번 머문다. {input} 카메라는 서두르지 않는다.",
         "{date}, {slot}. {input} 그 문장 하나가 오늘 하루의 오프닝 신이다.",
         "필름이 돌아가기 시작한다. {season}의 공기가 화면을 한 번 채운다. {input} 그다음에야 장면이 열린다."
       ],
