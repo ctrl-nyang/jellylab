@@ -200,10 +200,10 @@
   }
   .bless-label{font-size:.62rem;letter-spacing:.24em;color:var(--gold-3);margin-bottom:9px}
   .bless-orig{font-family:var(--latin);font-style:italic;font-size:1.16rem;line-height:1.5;color:#f7e7be;letter-spacing:.01em}
-  .bless-meaning{margin-top:7px;font-size:.9rem;line-height:1.7;color:#ecdcb9}
+  .bless-meaning{margin-top:7px;font-size:.9rem;line-height:1.7;color:#ecdcb9;word-break:keep-all}
   .bless-origin{
     margin-top:9px;padding-top:9px;border-top:1px dashed rgba(201,169,97,.35);
-    font-size:.72rem;line-height:1.75;color:#a6b1c3;
+    font-size:.72rem;line-height:1.75;color:#a6b1c3;word-break:keep-all;
   }
   .bless-origin b{color:#c8b98f;font-weight:500}
 
@@ -240,7 +240,7 @@
   }
   .chron-main{flex:1;min-width:0;padding:12px 12px 12px 13px}
   .chron-title{display:block;font-size:.93rem;font-weight:600;color:#2e2418;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .chron-meta{display:block;margin-top:4px;font-size:.66rem;color:#887454;letter-spacing:.03em}
+  .chron-meta{display:block;margin-top:4px;font-size:.66rem;color:#887454;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .chron-ex{display:block;margin-top:5px;font-size:.74rem;line-height:1.55;color:#6b5940;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .chron-go{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:#a98f5b;font-size:1rem;padding-right:6px}
   .chron-thumb{flex:0 0 56px;margin:9px 10px 9px 0;border:1px solid #c2a469;border-radius:2px;overflow:hidden;background:#fffdf6}
@@ -300,7 +300,7 @@
 
   /* ── 상세 시트 ── */
   #detailSheet{padding:0 0 22px}
-  #detailSheet .detail-top{padding:14px 18px 0;display:flex;justify-content:space-between;align-items:center}
+  #detailSheet .detail-top{padding:14px 18px 0;display:flex;justify-content:flex-end;align-items:center}
   #detailSheet .detail-ch{font-size:.66rem;letter-spacing:.22em;color:#96702f}
   #detailSheet .case{margin-top:8px;box-shadow:none;border:none;background:none;padding-top:6px}
   #detailSheet .case::before{display:none}
@@ -719,8 +719,28 @@
     return null;
   }
 
+  var SOLO_KEYS = [
+    "Pax intrantibus, salus exeuntibus",
+    "Lux in tenebris",
+    "In omnibus requiem quaesivi",
+    "Solvitur ambulando",
+    "Suaimhneas",
+    "Omnia tempus habent",
+    "Vade in pace",
+    "Festina lente",
+    "Ne quid nimis",
+    "Dum spiro, spero",
+    "Gutta cavat lapidem",
+    "Sit tibi terra levis",
+    "Fiat lux",
+    "Per aspera ad astra",
+    "Medicus curat, natura sanat",
+    "Mens sana in corpore sano"
+  ];
+
   function pickBlessing(tags, seed) {
-    var ranked = BLESSINGS.map(function (b) {
+    var base = tags.length ? BLESSINGS : BLESSINGS.filter(function (b) { return SOLO_KEYS.indexOf(b.o) !== -1; });
+    var ranked = base.map(function (b) {
       var score = 0;
       b.tags.forEach(function (t) { if (tags.indexOf(t) !== -1) score += 2; });
       return { b: b, score: score };
@@ -886,6 +906,29 @@
     });
   }
 
+  /* 상징을 고르지 않았을 때, 문장에서 분위기를 조용히 읽어 낸다 (저장되는 태그는 아님) */
+  var INFER_RULES = [
+    { tag: "비", re: /(비가|비를|비는|비도|빗소리|빗방울|우산|소나기|장마)/ },
+    { tag: "차 한 잔", re: /(커피|녹차|홍차|찻잔|차를 마|차 한 잔|따뜻한 차)/ },
+    { tag: "고요함", re: /(조용|고요|적막|아무 소리)/ },
+    { tag: "피곤함", re: /(피곤|지치|지쳤|졸려|무거운 하루|버텼)/ },
+    { tag: "산책", re: /(산책|걸었|걸어|걷|산길)/ },
+    { tag: "달빛", re: /(달빛|달이|보름달|밤하늘)/ },
+    { tag: "아침", re: /(아침|출근|눈을 떠|일어나)/ },
+    { tag: "설렘", re: /(설레|기뻤|신나|두근|행복)/ },
+    { tag: "걱정", re: /(걱정|불안|근심|초조|긴장)/ },
+    { tag: "감사", re: /(고마|감사|다행)/ },
+    { tag: "다짐", re: /(다짐|결심|내일은|해야지|마음먹)/ },
+    { tag: "사람", re: /(친구|동료|가족|사람|엄마|아빠|동생)/ }
+  ];
+  function inferTags(text) {
+    var out = [];
+    INFER_RULES.forEach(function (r) {
+      if (out.indexOf(r.tag) === -1 && r.re.test(text)) out.push(r.tag);
+    });
+    return out.slice(0, 3);
+  }
+
   /* ══════════════════════════════════════════════
      오프라인 각색 (검증 문구 내장)
   ══════════════════════════════════════════════ */
@@ -946,10 +989,10 @@
   };
 
   var CLOSINGS = [
-    "이 사례의 끝에 마법서는 이렇게 덧붙인다. — '{meaning}'. {season}의 {slot}, 그 문장 하나면 오늘을 덮기에 충분하다.",
-    "페이지를 넘기며 기록자는 조용히 중얼거린다. '{meaning}'. {season}의 공기가 그 문장을 한 번 더 감싸 준다.",
+    "이 사례의 끝에 마법서는 이렇게 덧붙인다. — {original}, '{meaning}'. {season}의 {slot}, 그 문장 하나면 오늘을 덮기에 충분하다.",
+    "페이지를 넘기며 기록자는 조용히 중얼거린다. {original} — '{meaning}'. {season}의 공기가 그 문장을 한 번 더 감싸 준다.",
     "그러니 오늘은 이 정도로 충분하다. '{meaning}' — 오래된 책이 {slot}에 건네는 인사다.",
-    "마법서는 오늘의 사례를 이 문장으로 봉인한다. '{meaning}'. {season}의 하루가 그 안에 접혀 있다."
+    "마법서는 오늘의 사례를 이 문장으로 봉인한다. {original}, '{meaning}'. {season}의 하루가 그 안에 접혀 있다."
   ];
 
   var TITLES = {
@@ -995,6 +1038,7 @@
     var p1 = "기록자는 이날의 장면을 이렇게 남겼다. 「" + input + "」";
     var p2 = pick(OPENINGS[primary] || OPENINGS._default, rnd);
     var p3 = pick(CLOSINGS, rnd)
+      .replace("{original}", bless.o)
       .replace("{meaning}", bless.m)
       .replace("{season}", info.season)
       .replace("{slot}", info.slot);
@@ -1334,7 +1378,6 @@
     var sheet = $("detailSheet");
     sheet.innerHTML =
       '<div class="detail-top">' +
-        '<span class="detail-ch">제' + ch + "장</span>" +
         '<button class="x" id="detailClose" aria-label="닫기">✕</button>' +
       "</div>" +
       caseHtml(entry, { actions: true });
@@ -1378,6 +1421,7 @@
       if (saveEntries()) {
         toast(before !== entries.length ? "사례를 지웠어요" : "이미 없는 사례예요");
         renderArchive();
+        updateStorageInfo();
         if ($("resultArea").querySelector('[data-case="' + id + '"]')) $("resultArea").innerHTML = "";
         if (!$("detailModal").classList.contains("hidden")) closeDetail();
       }
@@ -1433,7 +1477,8 @@
     btn.disabled = true;
     showWeaving("마법서를 펼치는 중…");
     try {
-      var result = await generateCase(input, selectedTags.slice(), currentPhoto);
+      var genTags = selectedTags.length ? selectedTags.slice() : inferTags(input);
+      var result = await generateCase(input, genTags, currentPhoto);
       var info = dateInfo(new Date());
       var maxNo = 0;
       entries.forEach(function (e) { if (e.no > maxNo) maxNo = e.no; });
@@ -1445,6 +1490,7 @@
         blessing: { o: result.blessing.o, m: result.blessing.m, u: result.blessing.u },
         ritual: result.ritual,
         tags: selectedTags.slice(),
+        genTags: genTags,
         input: input,
         photo: currentPhoto || "",
         source: result.source,
@@ -1495,7 +1541,8 @@
     var detailOpen = !$("detailModal").classList.contains("hidden") && $("detailSheet").querySelector('[data-case="' + id + '"]');
     if (!detailOpen) showWeaving("같은 장면을 새로 엮는 중…");
     try {
-      var result = await generateCase(entry.input || entry.body[0] || "", entry.tags || [], entry.photo || null);
+      var rTags = (entry.genTags && entry.genTags.length) ? entry.genTags : (entry.tags || []);
+      var result = await generateCase(entry.input || entry.body[0] || "", rTags, entry.photo || null);
       var info = dateInfo(new Date());
       entry.title = result.title;
       entry.body = result.body;
@@ -1623,6 +1670,7 @@
             } : pickBlessing(e.tags || [], hashSeed(String(e.title))),
             ritual: String(e.ritual || ""),
             tags: Array.isArray(e.tags) ? e.tags.filter(function (t) { return typeof t === "string"; }) : [],
+            genTags: Array.isArray(e.genTags) ? e.genTags.filter(function (t) { return typeof t === "string"; }) : [],
             input: String(e.input || ""),
             photo: typeof e.photo === "string" ? e.photo : "",
             source: e.source === "ai" ? "ai" : "offline",
@@ -1639,6 +1687,7 @@
         if (!added) { toast("이미 모두 들어 있는 사례예요"); return; }
         saveEntries();
         renderArchive();
+        updateStorageInfo();
         toast(added + "편을 마법서에 더했어요", 3200);
       } catch (e) {
         toast("가져오지 못했어요 (" + (e.message || "파일 오류") + ")", 4000);
