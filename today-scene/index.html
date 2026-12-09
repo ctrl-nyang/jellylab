@@ -701,7 +701,7 @@
       slot: slot,
       season: season,
       short: m + "월 " + d.getDate() + "일",
-      dotted: d.getFullYear() + "." + pad2(m) + "." + pad2(d),
+      dotted: d.getFullYear() + "." + pad2(m) + "." + pad2(d.getDate()),
       timeLabel: ampm + " " + h12 + "시 " + (mi < 10 ? "0" + mi : mi) + "분",
       prompt: dateLabel + " " + days[d.getDay()] + ", " + ampm + " " + h12 + "시 " + mi + "분 무렵, " + season
     };
