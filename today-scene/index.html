@@ -283,7 +283,8 @@
     line-height:1;color:var(--amber);opacity:.75;
   }
   .quote p{margin:0;font-size:1.02rem;line-height:1.78;color:#3a3126;font-weight:500;letter-spacing:.005em;word-break:keep-all}
-  .quote .qsub{margin:7px 0 0;font-size:.66rem;letter-spacing:.16em;color:#ab9169;font-family:var(--latin)}
+  .quote .qsub{margin:7px 0 0;font-size:.66rem;letter-spacing:.08em;color:#ab9169;font-family:var(--latin);display:flex;align-items:center;gap:7px}
+  .quote .qsub .ko{font-family:var(--serif);font-size:.68rem;letter-spacing:.02em;color:#a4895f}
 
   .notes{display:grid;gap:8px;margin-top:14px}
   .note{padding:10px 11px 11px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.5)}
@@ -1371,7 +1372,7 @@
       photoHtml +
       '<div class="perf"><span class="line"></span><i class="l"></i><i class="r"></i></div>' +
       '<div class="scene-body">' + bodyHtml + "</div>" +
-      '<blockquote class="quote"><span class="qmark">“</span><p>' + esc(entry.quote) + "</p><p class=\"qsub\">ONE LINE</p></blockquote>" +
+      '<blockquote class="quote"><span class="qmark">“</span><p>' + esc(entry.quote) + "</p><p class=\"qsub\">ONE LINE<span class=\"ko\">오늘의 한 줄 명대사</span></p></blockquote>" +
       '<div class="notes">' +
         '<div class="note"><div class="note-label">✦ 오늘의 특이점</div><p>' + esc(entry.peculiar) + "</p></div>" +
         '<div class="note alt"><div class="note-label">☕ 일상에서 특별해진 것</div><p>' + esc(entry.special) + "</p></div>" +
