@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>오늘의 명장면</title>
-<meta name="description" content="사소한 하루를 인생의 한 장면으로 남기는 기록. 오늘의 한 줄을 영화·드라마·소설의 명장면으로 각색해 필름 롤에 모아 둡니다.">
+<title>오늘의 명장면 · 추억 에세이</title>
+<meta name="description" content="사소한 하루를 한 편의 추억 에세이로 남기는 기록. 오늘의 한 줄을 따뜻하고 담백한 에세이로 써서 모아 둡니다.">
 <meta name="theme-color" content="#f8f2e5">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%2326231e'/%3E%3Crect x='10' y='24' width='44' height='26' rx='3' fill='%23f8f2e5'/%3E%3Cpath d='M10 24l6-10 9 4-6 10z' fill='%23e0a84a'/%3E%3Cpath d='M25 18l6-10 9 4-6 10z' fill='%23f8f2e5'/%3E%3Cpath d='M40 12l6-10 9 4-6 10z' fill='%23e0a84a'/%3E%3Crect x='14' y='30' width='12' height='5' rx='1' fill='%2326231e'/%3E%3Crect x='30' y='30' width='12' height='5' rx='1' fill='%2326231e'/%3E%3C/svg%3E">
@@ -116,6 +116,21 @@
     background:var(--amber);border-radius:2px;
   }
 
+  /* ── 연결 상태 바 ── */
+  .mode-bar{
+    display:flex;align-items:center;gap:7px;width:100%;margin:14px 0 0;
+    padding:8px 12px;border:1px solid var(--line);border-radius:22px;
+    background:rgba(255,252,244,.72);color:#7c6d57;font-size:.71rem;line-height:1.45;
+    letter-spacing:.005em;text-align:left;cursor:pointer;
+    transition:background .15s ease;
+  }
+  .mode-bar:hover{background:#fbf3e2}
+  .mode-bar .txt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .mode-bar .go{
+    margin-left:auto;flex:none;font-size:.67rem;letter-spacing:.02em;color:#96631f;
+    border-bottom:1px solid rgba(193,132,44,.42);padding-bottom:1px;
+  }
+
   /* ── 카드 · 패널 ── */
   .card{
     position:relative;background:linear-gradient(172deg,#fffdf7 0%,#fbf3e2 100%);
@@ -145,21 +160,19 @@
   .sub-label{display:flex;align-items:baseline;gap:6px;margin:0 1px 7px;font-size:.78rem;color:#4f4535;font-weight:600}
   .sub-label small{font-weight:400;font-size:.68rem;color:#a0906f}
 
-  /* 장르 */
-  .genres{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
-  .genre{
-    appearance:none;cursor:pointer;border:1px solid #ddceb0;background:#fffdf8;
-    border-radius:9px;padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;
-    color:#7c6d57;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .1s ease;
+  /* 추억 에세이 단일 모드 안내 */
+  .essay-mode{
+    display:flex;align-items:center;gap:9px;margin:0 0 14px;padding:10px 12px;
+    border:1px dashed #ddceb0;border-radius:8px;background:rgba(255,253,247,.72);
   }
-  .genre .ico{font-size:1.08rem;line-height:1.2}
-  .genre .nm{font-size:.8rem;letter-spacing:.02em}
-  .genre:active{transform:scale(.985)}
-  .genre[aria-pressed="true"]{
-    background:linear-gradient(180deg,#34302a,#25221d);border-color:#25221d;color:#f7ecd4;
-    box-shadow:0 5px 14px rgba(38,35,30,.22);
+  .essay-mode .mark{
+    flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:rgba(193,132,44,.12);border:1px solid rgba(193,132,44,.30);
+    color:#96631f;font-size:.86rem;line-height:1;
   }
-  .genre[aria-pressed="true"] .nm{color:var(--amber-2);font-weight:600}
+  .essay-mode .t{font-size:.81rem;color:#6b5d47;letter-spacing:.005em;line-height:1.5}
+  .essay-mode .t b{color:#3c342a;font-weight:600}
+  .essay-mode .t small{display:block;font-size:.69rem;color:#a0906f;margin-top:1px;letter-spacing:0}
 
   /* 사진 */
   .photo-add{
@@ -318,19 +331,18 @@
   .btn.ghost{background:transparent;color:#9a5b2a;border-color:rgba(154,91,42,.34)}
   .btn:disabled{opacity:.55;cursor:default;transform:none}
 
-  /* ── 필름 롤 ── */
+  /* ── 추억 기록 ── */
   .roll-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 3px 10px}
   .roll-head h2{
     margin:0;font-family:var(--latin);font-size:.84rem;letter-spacing:.24em;
     color:#8d7a58;font-weight:600;
   }
   .roll-head .sum{font-size:.68rem;color:#a2937b;letter-spacing:.02em}
-  .filters{display:flex;gap:5px;margin:0 0 11px}
-  .filter{
-    appearance:none;border:1px solid #ddceb0;background:rgba(255,253,247,.65);color:#8a7a60;
-    border-radius:20px;padding:5px 11px;font-size:.72rem;cursor:pointer;
+  .ai-link{
+    appearance:none;background:none;border:none;padding:0;font:inherit;cursor:pointer;
+    color:#a06a22;text-decoration:underline;text-decoration-color:rgba(160,106,34,.38);
+    text-underline-offset:2px;
   }
-  .filter[aria-pressed="true"]{background:#2b2721;border-color:#2b2721;color:#f6e8cb}
 
   .roll-list{display:grid;gap:9px}
   .roll-item{
@@ -392,7 +404,9 @@
   .sheet section{padding:11px 1px;border-top:1px solid var(--line)}
   .sheet section:first-of-type{border-top:none;padding-top:2px}
   .sheet h3{margin:0 0 7px;font-family:var(--latin);font-size:.7rem;letter-spacing:.22em;color:#a0804a;font-weight:600}
-  .status-line{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:.78rem;color:#5b5142;line-height:1.5}
+  .status-line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 9px;font-size:.78rem;color:#5b5142;line-height:1.5}
+  .status-line b{font-weight:600;color:#8a5a1e}
+  .status-line .err{flex-basis:100%;font-size:.71rem;color:#a2562f;line-height:1.5;margin-top:1px}
   .keyrow{display:flex;gap:6px;margin-bottom:8px}
   .keyrow input{
     flex:1;min-width:0;padding:9px 10px;border:1px solid #d8c6a4;border-radius:7px;
@@ -441,19 +455,24 @@
   </div>
 
   <header class="masthead">
-    <div class="strip"><span class="strip-label">A SMALL CINEMA FOR ORDINARY DAYS</span></div>
+    <div class="strip"><span class="strip-label">A WARM ESSAY FOR ORDINARY DAYS</span></div>
     <h1 class="title">오늘의 명장면<span class="dot">.</span></h1>
-    <p class="subtitle">사소한 하루를 인생의 한 장면으로 남기는 기록</p>
+    <p class="subtitle">사소한 하루를 한 편의 추억 에세이로 남기는 기록</p>
     <p class="dateline" id="dateline">2026. 12. 9. 수요일 · 밤</p>
+    <button class="mode-bar" id="modeBar" type="button" aria-label="AI 연결 상태 확인 및 설정 열기">
+      <span class="dot-live" id="modeDotTop"></span>
+      <span class="txt" id="modeBarText">연결 상태를 확인하는 중…</span>
+      <span class="go" id="modeBarGo">설정</span>
+    </button>
   </header>
 
   <nav class="tabs" role="tablist">
-    <button class="tab active" id="tabCompose" role="tab" aria-selected="true">오늘 찍기</button>
-    <button class="tab" id="tabRoll" role="tab" aria-selected="false">필름 롤 <span class="cnt" id="tabCount">0</span></button>
+    <button class="tab active" id="tabCompose" role="tab" aria-selected="true">오늘 쓰기</button>
+    <button class="tab" id="tabRoll" role="tab" aria-selected="false">추억 기록 <span class="cnt" id="tabCount">0</span></button>
   </nav>
 
   <main>
-    <!-- 오늘 찍기 -->
+    <!-- 오늘 쓰기 -->
     <section id="view-compose" role="tabpanel" aria-labelledby="tabCompose">
       <div class="card" id="composeCard">
         <div class="field-head">
@@ -462,11 +481,9 @@
         <textarea id="sceneInput" maxlength="300" placeholder="오늘 있었던 일을 한두 줄로. 거창하지 않아도 괜찮아요." aria-label="오늘의 하루 한두 줄"></textarea>
         <div class="counter"><span id="countNow">0</span> / 300</div>
 
-        <div class="sub-label">어떤 결로 각색할까요 <small>장르는 언제든 바꿀 수 있어요</small></div>
-        <div class="genres" id="genreChips" role="group" aria-label="장르 선택">
-          <button class="genre" type="button" data-genre="movie" aria-pressed="true"><span class="ico">🎬</span><span class="nm">영화</span></button>
-          <button class="genre" type="button" data-genre="drama" aria-pressed="false"><span class="ico">📺</span><span class="nm">드라마</span></button>
-          <button class="genre" type="button" data-genre="novel" aria-pressed="false"><span class="ico">📖</span><span class="nm">소설</span></button>
+        <div class="essay-mode">
+          <span class="mark">✒</span>
+          <span class="t"><b>추억 에세이</b> 한 편으로 씁니다<small>장르 선택 없이, 오늘을 따뜻하고 담백한 에세이로 남겨요</small></span>
         </div>
 
         <button class="photo-add" id="photoAdd" type="button"><span class="plus">＋</span> 사진 한 장 곁들이기 <span style="opacity:.6">(선택)</span></button>
@@ -476,32 +493,26 @@
           <button class="photo-x" id="photoRemove" type="button" aria-label="사진 빼기">✕</button>
         </div>
 
-        <button class="shoot" id="shootBtn" type="button"><span class="rec"></span> 명장면 찍기</button>
-        <p class="mode-line" id="modeLine"><span class="dot-live" id="modeDot"></span><span id="modeText">내장 각색 엔진으로 동작해요</span></p>
+        <button class="shoot" id="shootBtn" type="button"><span class="rec"></span> 오늘의 추억 쓰기</button>
+        <p class="mode-line" id="modeLine"><span class="dot-live" id="modeDot"></span><span id="modeText">연결 상태를 확인하는 중…</span></p>
       </div>
 
       <div id="resultArea" aria-live="polite"></div>
     </section>
 
-    <!-- 필름 롤 -->
+    <!-- 추억 기록 -->
     <section id="view-roll" class="hidden" role="tabpanel" aria-labelledby="tabRoll">
       <div class="roll-head">
-        <h2>FILM ROLL</h2>
-        <span class="sum" id="rollSummary">아직 장면이 없어요</span>
-      </div>
-      <div class="filters" id="rollFilters" role="group" aria-label="장르별 보기">
-        <button class="filter" type="button" data-filter="all" aria-pressed="true">전체</button>
-        <button class="filter" type="button" data-filter="movie" aria-pressed="false">🎬 영화</button>
-        <button class="filter" type="button" data-filter="drama" aria-pressed="false">📺 드라마</button>
-        <button class="filter" type="button" data-filter="novel" aria-pressed="false">📖 소설</button>
+        <h2>ESSAY ARCHIVE</h2>
+        <span class="sum" id="rollSummary">아직 남긴 추억이 없어요</span>
       </div>
       <div class="roll-list" id="rollList"></div>
     </section>
   </main>
 
   <footer>
-    장면은 이 브라우저에만 저장됩니다.<br>
-    설정에서 JSON으로 내보내 두면 기기를 옮겨도 필름을 이어 볼 수 있어요.
+    추억은 이 브라우저에만 저장됩니다.<br>
+    설정에서 JSON으로 내보내 두면 기기를 옮겨도 그대로 이어 쓸 수 있어요.
   </footer>
 </div>
 
@@ -525,7 +536,7 @@
         <button id="keyTest" class="btn" type="button">연결 테스트</button>
         <button id="keyClear" class="btn ghost" type="button">키 지우기</button>
       </div>
-      <p class="small">키는 이 브라우저에만 저장되고 어디로도 보내지 않아요. 무료 키는 Google AI Studio에서 발급받을 수 있습니다. 같은 사이트의 다른 기록 앱에 넣어 둔 키가 있으면 자동으로 이어받습니다. 키가 없어도 내장 각색 엔진으로 장면이 만들어집니다.</p>
+      <p class="small">키는 이 브라우저에만 저장되고 어디로도 보내지 않아요. 무료 키는 Google AI Studio(aistudio.google.com/apikey)에서 발급받을 수 있습니다. 같은 사이트의 다른 기록 앱에 넣어 둔 키가 있으면 자동으로 이어받습니다. 키가 없거나 연결이 어긋나면 <b>내장 각색 모드</b>로 추억 에세이를 씁니다.</p>
     </section>
 
     <section>
@@ -540,16 +551,16 @@
 
     <section>
       <h3>ABOUT</h3>
-      <p class="small">하루 한 줄과 사진 한 장이면 한 편의 장면이 됩니다. 영화는 씬, 드라마는 회차, 소설은 단편의 장으로 이어 적히고, 장면·명대사·오늘의 특이점·일상에서 특별해진 것이 함께 남습니다. 사진은 기기에 맞게 줄여 저장하며, 모든 기록은 이 브라우저의 저장 공간에만 남습니다. 시크릿 모드나 앱 안의 브라우저에서는 사라질 수 있어요.</p>
+      <p class="small">하루 한 줄과 사진 한 장이면 한 편의 추억 에세이가 됩니다. 담백하고 따뜻한 에세이 본문에 <b>오늘의 한 줄</b>, <b>오늘의 특이점</b>, <b>일상에서 특별해진 것</b>이 함께 남습니다. 사진은 기기에 맞게 줄여 저장하며, 모든 기록은 이 브라우저의 저장 공간에만 남습니다. 시크릿 모드나 앱 안의 브라우저에서는 사라질 수 있어요.</p>
     </section>
   </div>
 </div>
 
-<!-- 장면 상세 -->
-<div class="modal hidden" id="detailModal" role="dialog" aria-modal="true" aria-label="장면 상세">
+<!-- 추억 상세 -->
+<div class="modal hidden" id="detailModal" role="dialog" aria-modal="true" aria-label="추억 상세">
   <div class="sheet" id="detailSheet">
     <div class="sheet-head">
-      <h2>장면 상세 <span class="en">SCENE</span></h2>
+      <h2>추억 상세 <span class="en">ESSAY</span></h2>
       <button class="x" id="detailClose" type="button" aria-label="닫기">✕</button>
     </div>
     <div id="detailBody"></div>
@@ -557,14 +568,14 @@
       <button class="btn solid" id="againBtn" type="button">다시 각색</button>
       <button class="btn ghost" id="deleteBtn" type="button">삭제</button>
     </div>
-    <p class="detail-note">다시 각색하면 이 장면을 같은 하루로 새로 씁니다.</p>
+    <p class="detail-note">다시 각색하면 이 추억을 같은 하루로 새로 씁니다.</p>
   </div>
 </div>
 
 <!-- 확인 -->
 <div class="modal hidden" id="confirmModal" role="dialog" aria-modal="true" aria-label="확인">
   <div class="dialog">
-    <p id="confirmText">이 장면을 필름 롤에서 지울까요?<br><span style="font-size:.76rem;color:#95866e">지운 장면은 되돌릴 수 없어요.</span></p>
+    <p id="confirmText">이 추억을 기록에서 지울까요?<br><span style="font-size:.76rem;color:#95866e">지운 추억은 되돌릴 수 없어요.</span></p>
     <div class="btnrow">
       <button id="confirmCancel" class="btn" type="button">취소</button>
       <button id="confirmOk" class="btn ghost" type="button">지우기</button>
@@ -590,36 +601,24 @@
   var MODEL_TIMEOUT_MS = 15000;
   var API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
-  var GENRES = {
-    movie: {
-      label: "영화", ico: "🎬", unit: "씬",
-      noLabel: function (n) { return "씬 #" + n; },
-      style: "영화 시나리오의 내레이션처럼. 짧은 장면 지문과 회상하는 목소리가 섞인 문체."
-    },
-    drama: {
-      label: "드라마", ico: "📺", unit: "화",
-      noLabel: function (n) { return "제" + n + "화"; },
-      style: "드라마 회차 줄거리처럼. 한 사람의 하루를 따라가는 다정하고 담백한 문체."
-    },
-    novel: {
-      label: "소설", ico: "📖", unit: "장",
-      noLabel: function (n) { return "단편 제" + n + "장"; },
-      style: "단편 소설의 한 장처럼. 담담한 서술과 작은 감각 묘사가 살아 있는 문체."
-    }
+  /* 하나의 결 — 추억 에세이 */
+  var ESSAY = {
+    label: "추억 에세이",
+    noLabel: function (n) { return "장면 #" + n; }
   };
+  /* 예전 버전(영화·드라마·소설)의 기록도 이 한 가지 결로 읽는다 */
+  var GENRES = { essay: ESSAY, movie: ESSAY, drama: ESSAY, novel: ESSAY };
 
   /* ══════════════════════════════════════════════
      상태
   ══════════════════════════════════════════════ */
   var settings = { apiKey: "", keySource: "" };
   var entries = [];
-  var selectedGenre = "movie";
   var currentPhoto = null;
   var busy = false;
   var lastAiError = null;
   var lastModelUsed = "";
   var draftTimer = null;
-  var rollFilter = "all";
   var activeEntryId = null;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -727,10 +726,24 @@
         if (Array.isArray(arr)) entries = arr.filter(validEntry);
       }
     } catch (e) {}
+    migrateEntries();
   }
   function validEntry(e) {
-    return !!(e && typeof e === "object" && e.id && GENRES[e.genre] &&
+    return !!(e && typeof e === "object" && e.id &&
       typeof e.title === "string" && Array.isArray(e.body) && e.body.length);
+  }
+  /* 예전 기록(영화·드라마·소설)을 추억 에세이 한 가지 결로 이어 붙인다 */
+  function migrateEntries() {
+    var legacy = false;
+    entries.forEach(function (e) {
+      if (e.genre !== "essay") { e.genre = "essay"; legacy = true; }
+    });
+    if (!legacy) return;
+    /* 장르별로 따로 매기던 번호를 쓴 순서대로 다시 이어 붙인다 */
+    entries.slice()
+      .sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); })
+      .forEach(function (e, i) { e.sceneNo = i + 1; });
+    saveEntries(true);
   }
   function saveSettings() {
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
@@ -750,10 +763,7 @@
   }
   function saveDraft() {
     try {
-      localStorage.setItem(DRAFT_KEY, JSON.stringify({
-        text: $("sceneInput").value,
-        genre: selectedGenre
-      }));
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ text: $("sceneInput").value }));
     } catch (e) {}
   }
   function restoreDraft() {
@@ -764,10 +774,6 @@
       if (d && typeof d.text === "string") {
         $("sceneInput").value = d.text;
         updateCount();
-      }
-      if (d && d.genre && GENRES[d.genre]) {
-        selectedGenre = d.genre;
-        renderGenreChips();
       }
     } catch (e) {}
   }
@@ -812,26 +818,25 @@
     required: ["title", "body", "quote", "peculiar", "special"]
   };
 
-  function buildPrompt(input, genre, info) {
-    var g = GENRES[genre];
+  function buildPrompt(input, info) {
     var lines = [
-      "너는 작은 영화관 《오늘의 명장면》의 각색가다.",
-      "누군가 적어 보낸 오늘 하루 한두 줄을, 고른 장르의 한 장면으로 정성껏 각색한다.",
+      "너는 작은 기록장 《오늘의 명장면》의 에세이 작가다.",
+      "누군가 적어 보낸 오늘 하루 한두 줄을, 인생의 소중한 추억을 되새기는 한 편의 '추억 에세이'로 정성껏 쓴다.",
       "",
       "[오늘]",
       info.prompt,
       "",
-      "[장르]",
-      g.label + " — " + g.style,
+      "[문체]",
+      "담백하고 따뜻한 한국어 에세이. 1인칭으로 조용히 되짚는 회고의 목소리. 과장된 감탄이나 상투적인 위로 대신, 구체적인 장면과 감각(빛·온도·소리·냄새)으로 마음을 드러낸다. 읽고 나면 잔잔한 여운이 남도록 쓴다.",
       "",
       "[적어 보낸 하루]",
       input,
       "",
       "[쓰기 규칙]",
-      "1. title: 10~22자의 한국어 장면 제목. 따옴표 없이.",
-      "2. body: 2~3문단. 모두 합쳐 300~430자. 문단은 자연스럽게 이어지고, 첫 문단에 적어 보낸 하루의 결이 드러나게.",
-      "3. quote: 오늘의 여운을 압축한 한 줄 명대사. 25~45자. 따옴표 없이 문장만.",
-      "4. peculiar: '오늘의 특이점'. 평범한 흐름 속에서 오늘만 유독 달랐던 포인트 1~2문장, 60~120자.",
+      "1. title: 10~22자의 한국어 제목. 따옴표 없이, 에세이 제목처럼 담백하게.",
+      "2. body: 3문단. 모두 합쳐 340~460자. 첫 문단은 날짜·시간대와 함께 적어 보낸 하루로 자연스럽게 들어가고, 둘째 문단은 그날 눈에 들어온 사물·장면 하나를 구체적으로, 셋째 문단은 그 하루가 오늘의 나에게 남긴 마음으로 조용히 닫는다.",
+      "3. quote: 오늘의 여운을 압축한 '오늘의 한 줄'. 25~45자, 따옴표 없이 문장만. 에세이의 마지막 문장처럼.",
+      "4. peculiar: '오늘의 특이점'. 평범한 흐름 속에서 오늘만 유독 달랐던 점 1~2문장, 60~120자.",
       "5. special: '일상에서 특별해진 것'. 가장 흔한 사물·음식·순간 하나를 골라, 그것이 오늘 나에게 특별한 추억이 된 이유 1~2문장, 60~120자.",
       "6. 적어 보낸 문장의 사건과 감정을 존중한다. 없던 사건·인물·대화·사실을 지어내지 않는다. 장소·직업·관계를 추측해 단정하지 않는다.",
       "7. 사진이 함께 왔다면 그 안의 빛·색·사물만 조용히 곁들인다. 사람의 신원이나 표정을 추측하지 않는다.",
@@ -979,7 +984,7 @@
   /* ══════════════════════════════════════════════
      AI 응답 다듬기
   ══════════════════════════════════════════════ */
-  function normalizeAi(obj, genre, seed, info, input) {
+  function normalizeAi(obj) {
     if (!obj || typeof obj !== "object") throw new Error("형식을 읽지 못했어요");
     var body = (Array.isArray(obj.body) ? obj.body : [obj.body])
       .map(function (s) { return String(s == null ? "" : s).trim(); })
@@ -1013,7 +1018,7 @@
     { re: /책|소설|문장|페이지|독서|읽었|읽다/, short: "책" },
     { re: /노래|음악|플레이리스트|멜로디|가사/, short: "노래" },
     { re: /산책|걸었|걷|걸음|골목|거리|동네/, short: "골목" },
-    { re: /지하철|버스|출근|퇴근|환승|정류장/, short: "창" },
+    { re: /지하철|버스|출근|퇴근|환승|정류장/, short: "차창" },
     { re: /어항|구피|물고기|수초|수족관/, short: "물고기" },
     { re: /강아지|고양이|반려|동물/, short: "동물" },
     { re: /하늘|노을|구름|별|달|해가|햇살/, short: "하늘" },
@@ -1038,80 +1043,30 @@
   }
 
   var OFFLINE = {
-    movie: {
-      p1: [
-        "{date} {slot}, 창밖의 빛이 {season}의 색으로 천천히 기울고 있었다. {input} 오늘의 첫 장면은 이렇게 시작된다.",
-        "화면이 천천히 열린다. {season}의 공기가 한 번 머문다. {input} 카메라는 서두르지 않는다.",
-        "{date}, {slot}. {input} 그 문장 하나가 오늘 하루의 오프닝 신이다.",
-        "필름이 돌아가기 시작한다. {season}의 공기가 화면을 한 번 채운다. {input} 그다음에야 장면이 열린다."
-      ],
-      p2: [
-        "{objI} 프레임 한쪽에 놓인다. 클로즈업도 설명도 없다. 다만 그 위로 지나가는 공기의 결이 오래 남는다.",
-        "카메라가 {objEul} 잠깐 비춘다. 특별한 사건은 없다. 그래서 더 오래 기억되는 장면이다.",
-        "{objI} 이 장면의 소품이 된다. 배경음은 없고, {slot}의 소리만 남는다.",
-        "초점이 {obj}에 맞춰졌다가 천천히 풀린다. 초점이 풀린 자리에도 오늘의 공기가 남아 있었다."
-      ],
-      p3: [
-        "이 장면에 자막은 필요 없다. 오늘 하루가 여기 있었다는 사실만으로 충분하다. 화면이 어두워지고, 관객석의 나는 조용히 박수를 보낸다.",
-        "엔딩 크레딧 대신 {day}의 공기가 남는다. 평범한 하루도 이렇게 길게 보면 한 편의 영화가 된다.",
-        "다음 장면은 아직 찍히지 않았다. 그것으로 충분하다. 오늘의 필름에는 이 장면 하나가 또렷하게 남았다.",
-        "조명이 꺼지고, 화면 가장자리에 {season}의 어둠이 번진다. 오늘은 이 한 장면으로 개봉을 마친다."
-      ],
-      q: [
-        "오늘은 {obj} 앞에서 오래 서 있었다. 그게 이 장면의 전부였다.",
-        "잘 찍히지 않아도 괜찮아. 오늘은 오늘로 필름에 남으니까.",
-        "특별할 것 없는 하루도, 이렇게 길게 보면 한 편의 영화가 된다.",
-        "카메라가 멈춘 자리에 {objI} 있었다. 그래서 다행이었다."
-      ]
-    },
-    drama: {
-      p1: [
-        "제{n}화. {date} {slot}, {day}의 하루가 천천히 막을 올린다. {input}",
-        "{ep}. {season}의 {slot}이었다. {input} 이번 화는 이 문장에서 출발한다.",
-        "{ep}. 큰 사건은 없다. {input} 그런데 이상하게 다음 장면이 궁금해진다."
-      ],
-      p2: [
-        "이번 화의 중심에는 {objI} 있다. 사건 대신 그 앞에 서 있던 시간이 길게 잡힌다. 대사는 짧고, 여백은 길다.",
-        "카메라가 {objEul} 따라 천천히 움직인다. 누군가의 하루가 그 위에 겹쳐 보인다. 설명은 다음 화로 미뤄 둔다.",
-        "{objUn} 이번 화의 복선이다. 별일 아닌 것처럼 지나가지만, 보고 나면 계속 생각나는 장면이 된다.",
-        "배경에는 {slot}의 소리가 깔린다. {obj} 하나가 이 회차의 작은 표지가 된다."
-      ],
-      p3: [
-        "예고편이 궁금해지는 건 오늘이 그런 하루였기 때문이다. 다음 화도 크게 다르지 않겠지만, 그래서 계속 보게 된다.",
-        "오늘 회차는 이렇게 끝난다. 다음 화 예고에 특별한 사건은 없다. 그래도 채널은 돌아오게 되어 있다.",
-        "엔딩 음악이 흐르고, {day}의 하루가 천천히 자리를 잡는다. 이 정도면 오늘 회차는 성공이다.",
-        "다음 화는 아직 쓰이지 않았다. 오늘만큼은 이 장면에서 잠시 쉬어 가도 좋겠다."
-      ],
-      q: [
-        "다음 화가 궁금한 건, 오늘이 그런 하루였기 때문이야.",
-        "{objI} 오늘의 복선이었던 걸까. 별일 없던 하루가 계속 생각난다.",
-        "이 정도면 오늘 회차는 성공이야. 다음 주에 또 보자.",
-        "대사는 짧았는데, 이상하게 오래 남는 장면이었다."
-      ]
-    },
-    novel: {
-      p1: [
-        "{season}의 {slot}이었다. {input} 문장으로 적으니 조금 낯설고, 그래서 조금 더 정확한 하루였다.",
-        "그날은 {day}이었다. {input} 그 문장을 노트에 옮겨 적자, 하루가 처음으로 또렷해졌다.",
-        "{date}. {slot}의 공기는 {season}의 냄새를 품고 있었다. {input} 이야기는 그렇게 시작된다."
-      ],
-      p2: [
-        "{objI} 거기 있었다. 아무 일도 일어나지 않았고, 아무 일도 일어나지 않은 채로 마음 한쪽이 조용히 움직였다.",
-        "창가에 {objI} 놓여 있었다. 오래 바라보았지만 아무 말도 하지 않았다. 그 침묵이 오히려 오래 남았다.",
-        "{objEul} 손끝으로 한 번 스쳤다. 차갑지도 따뜻하지도 않았다. 그 온도가 이상하게 정확하게 기억된다."
-      ],
-      p3: [
-        "이야기는 늘 이런 자리에서 시작된다. 사건이 아니라, 사건이 없던 시간을 오래 바라보는 마음에서.",
-        "그날의 하루는 이렇게 접힌다. 페이지 사이에 {season}의 냄새 하나를 끼워 둔 채로.",
-        "별일 없었다는 말로 끝내기에는 조금 아쉬운 하루였다. 그래서 이렇게 적어 둔다. 적어 두면 남으니까."
-      ],
-      q: [
-        "그날의 {objUn} 오래도록 마음에 남았다.",
-        "별일 없던 하루가, 이상하게 오래 기억될 것 같았다.",
-        "문장이 되지 못한 하루도, 이렇게 적으면 이야기가 된다.",
-        "{objI} 거기 있었다. 그것으로 오늘은 충분했다."
-      ]
-    }
+    p1: [
+      "{date} {slot}, {season}의 공기가 창가에 오래 머물렀다. {input} 그 한 문장이 오늘 하루의 첫 줄이 되었다.",
+      "그날은 {day}이었다. {input} 이렇게 적어 두고 나니, 그냥 지나갈 뻔한 하루가 조금 다르게 보인다.",
+      "{season}의 {slot}. {input} 별일 아니라고 생각했는데, 막상 적어 보니 오늘만의 결이 남아 있다.",
+      "하루를 되짚는 일은 늘 같은 자리에서 시작된다. {input} 오늘도 그런 문장 하나가 남았다."
+    ],
+    p2: [
+      "{objI} 그 자리에 있었다. 오래 바라보지도, 특별히 만지지도 않았다. 그런데 지금 떠올려 보면 그 장면만 유독 또렷하다.",
+      "창가에 놓인 {objEul} 한참 동안 그냥 두었다. 아무 일도 일어나지 않았지만, 아무 일도 일어나지 않은 그 시간이 오히려 오래 남았다.",
+      "{objUn} 평소와 다를 것 없이 그 자리에 있었다. 다만 오늘의 내가 그 앞에서 조금 오래 머물렀을 뿐이다.",
+      "{objEul} 한 번 더 바라봤다. 특별한 감정이 일어난 건 아니었다. 그런데 그 장면이 이상하게 오늘의 표지처럼 남았다."
+    ],
+    p3: [
+      "기억은 늘 큰일에서 시작되지 않는다. 이런 작은 장면들이 모여 한 사람의 하루가 되고, 그 하루가 모여 인생이 된다.",
+      "이렇게 적어 두면 잊지 않을 것 같아서, 오늘의 하루를 한 편의 추억으로 접어 둔다. 다음에 펼쳐 볼 때도 이 마음이 그대로 남아 있기를.",
+      "별일 없었다는 말로 끝내기에는 조금 아쉬운 하루였다. 그래서 이렇게 남긴다. 남겨 두면, 언젠가 나를 웃게 할 문장이 되니까.",
+      "오늘의 나는 이 장면 하나로 충분히 다정한 하루를 보냈다. 내일의 나에게도 이런 문장이 하나쯤 생기기를 바라며, 조용히 덮어 둔다."
+    ],
+    q: [
+      "별일 없던 하루가, 이상하게 오래 기억될 것 같다.",
+      "{objI} 있던 자리에서, 오늘은 조금 오래 서 있었다.",
+      "잊지 않으려고 적어 두는 하루. 그 마음 하나로 오늘은 충분했다.",
+      "하루가 조용히 지나갔고, 나는 그 조용함을 오래 기억할 것 같다."
+    ]
   };
 
   var PECULIAR = [
@@ -1122,7 +1077,7 @@
   ];
   var SPECIAL = [
     "{objUn} 어제까지 그냥 {objI}었다. 오늘은 그 앞에서 잠깐 멈춘 시간 덕분에, 손에 잡히는 기억 하나가 되었다.",
-    "가장 흔한 {objI} 오늘의 좌표가 되었다. 특별한 일이 아니라, 특별하게 바라본 시간이 남은 것이다.",
+    "가장 흔한 {objI} 오늘의 좌표가 되었다. 큰일이 아니라, 그 앞에 잠깐 멈춘 시간이 남은 것이다.",
     "{objUn} 오늘따라 낯설게 반짝였다. 일상은 늘 그 자리에 있었고, 오늘의 내가 그 앞에 조금 오래 머물렀을 뿐이다.",
     "{obj} 하나로 하루의 온도가 달라졌다. 흔한 것이 흔하지 않게 보이는 날이 있다. 오늘이 그런 날이었다."
   ];
@@ -1134,7 +1089,7 @@
     return t;
   }
 
-  function offlineCompose(input, genre, info, seed, sceneNo) {
+  function offlineCompose(input, info, seed, sceneNo) {
     var rnd = makeRnd(seed);
     var no = Number(sceneNo) > 0 ? Number(sceneNo) : 1;
     var found = findObject(input);
@@ -1155,32 +1110,34 @@
       objI: josa(obj, "이", "가"),
       objEul: josa(obj, "을", "를"),
       objUn: josa(obj, "은", "는"),
-      n: no,
-      ep: "제" + no + "화"
+      n: no
     };
-    var src = OFFLINE[genre] || OFFLINE.movie;
     var bodyParas = [
-      pick(src.p1, rnd),
-      pick(src.p2, rnd),
-      pick(src.p3, rnd)
+      pick(OFFLINE.p1, rnd),
+      pick(OFFLINE.p2, rnd),
+      pick(OFFLINE.p3, rnd)
     ].map(function (t) { return fill(t, vars); });
 
-    var quote = "";
-    var bodyJoined = bodyParas.join(" ");
-    var qStart = Math.floor(rnd() * src.q.length) % src.q.length;
-    for (var qi = 0; qi < src.q.length; qi++) {
-      var cand = fill(src.q[(qStart + qi) % src.q.length], vars);
-      if (bodyJoined.indexOf(cand) === -1) { quote = cand; break; }
-    }
-    if (!quote) quote = fill(src.q[qStart], vars);
     var peculiar = fill(pick(PECULIAR, rnd), vars);
     var special = fill(pick(SPECIAL, rnd), vars);
+    /* 같은 문장이 여러 자리에 겹치지 않도록 본문·특이점·특별해진 것과 대조한다 */
+    var hay = bodyParas.join(" ") + " " + peculiar + " " + special;
+    var quote = "";
+    var qStart = Math.floor(rnd() * OFFLINE.q.length) % OFFLINE.q.length;
+    for (var qi = 0; qi < OFFLINE.q.length; qi++) {
+      var cand = fill(OFFLINE.q[(qStart + qi) % OFFLINE.q.length], vars);
+      if (hay.indexOf(cand) === -1) { quote = cand; break; }
+    }
+    if (!quote) quote = fill(OFFLINE.q[qStart], vars);
 
-    var titles = genre === "movie"
-      ? ["{slot}의 한 장면", "{objI} 있던 자리", "오늘의 오프닝 신", "카메라가 멈춘 곳"]
-      : genre === "drama"
-        ? ["{day}의 한 회", "{obj}라는 복선", "다음 화를 기다리며", "오늘의 엔딩 장면"]
-        : ["{obj}에 대한 짧은 기록", "{season}의 한 페이지", "사건이 없던 시간", "접힌 하루의 문장"];
+    var titles = [
+      "{slot}의 작은 기억",
+      "{obj} 곁에 있던 하루",
+      "{season}의 한 페이지",
+      "별일 없던 날의 기록",
+      "접어 둔 하루의 문장",
+      "{obj}에 대한 짧은 기억"
+    ];
     var title = fill(pick(titles, rnd), vars);
     title = title.length > 24 ? title.slice(0, 24) : title;
 
@@ -1199,19 +1156,18 @@
   /* ══════════════════════════════════════════════
      각색 실행
   ══════════════════════════════════════════════ */
-  function nextSceneNo(genre) {
+  function nextSceneNo() {
     var max = 0;
-    entries.forEach(function (e) { if (e.genre === genre && e.sceneNo > max) max = e.sceneNo; });
+    entries.forEach(function (e) { if (e.sceneNo > max) max = e.sceneNo; });
     return max + 1;
   }
 
-  async function compose(input, genre, photo, info, seed, onProgress, sceneNo) {
+  async function compose(input, photo, info, seed, onProgress, sceneNo) {
     lastAiError = null;
     if (settings.apiKey) {
       try {
-        var text = await callWithFallback(buildPrompt(input, genre, info), settings.apiKey, photo, onProgress);
-        var obj = parseJsonLoose(text);
-        var norm = normalizeAi(obj, genre, seed, info, input);
+        var text = await callWithFallback(buildPrompt(input, info), settings.apiKey, photo, onProgress);
+        var norm = normalizeAi(parseJsonLoose(text));
         norm.source = "ai";
         norm.model = lastModelUsed || "";
         norm.note = "";
@@ -1220,16 +1176,16 @@
         lastAiError = e;
       }
     }
-    var off = offlineCompose(input, genre, info, seed, sceneNo);
+    var off = offlineCompose(input, info, seed, sceneNo);
     off.note = lastAiError ? friendlyAiError(lastAiError) : "";
     return off;
   }
 
-  function makeEntry(input, genre, photo, info, result, sceneNo) {
+  function makeEntry(input, photo, info, result, sceneNo) {
     return {
       id: uid(),
-      genre: genre,
-      sceneNo: Number(sceneNo) > 0 ? Number(sceneNo) : nextSceneNo(genre),
+      genre: "essay",
+      sceneNo: Number(sceneNo) > 0 ? Number(sceneNo) : nextSceneNo(),
       title: result.title,
       body: result.body,
       quote: result.quote,
@@ -1257,22 +1213,21 @@
       $("sceneInput").focus();
       return;
     }
-    var genre = selectedGenre;
     var info = dateInfo(new Date());
-    var seed = hashSeed(input + "|" + genre + "|" + Date.now());
-    var sceneNo = nextSceneNo(genre);
+    var seed = hashSeed(input + "|" + Date.now());
+    var sceneNo = nextSceneNo();
     busy = true;
-    setShooting(true, "필름을 감는 중…");
+    setShooting(true, "추억을 쓰는 중…");
     var result;
     try {
-      result = await compose(input, genre, currentPhoto, info, seed, function (model, i) {
-        setShooting(true, "「" + model + "」로 각색하는 중… (" + (i + 1) + "/" + MODELS.length + ")");
+      result = await compose(input, currentPhoto, info, seed, function (model, i) {
+        setShooting(true, "「" + model + "」로 추억을 쓰는 중… (" + (i + 1) + "/" + MODELS.length + ")");
       }, sceneNo);
     } catch (e) {
-      result = offlineCompose(input, genre, info, seed, sceneNo);
+      result = offlineCompose(input, info, seed, sceneNo);
       result.note = friendlyAiError(lastAiError || e);
     }
-    var entry = makeEntry(input, genre, currentPhoto, info, result, sceneNo);
+    var entry = makeEntry(input, currentPhoto, info, result, sceneNo);
     entries.push(entry);
     saveEntries();
     busy = false;
@@ -1281,12 +1236,14 @@
     renderArchive();
     updateRollCount();
     updateStorageInfo();
+    renderKeyStatus();
+    updateModeLine();
     if (result.source === "offline" && result.note) {
-      toast("내장 각색으로 장면을 남겼어요 · " + result.note, 4200);
+      toast("내장 각색으로 추억을 남겼어요 · " + result.note, 4400);
     } else if (result.source === "offline") {
-      toast("장면을 남겼어요 · 내장 각색 엔진", 2800);
+      toast("추억 한 편을 남겼어요 · 내장 각색 모드", 3000);
     } else {
-      toast("장면 한 편을 필름에 남겼어요", 2600);
+      toast("추억 에세이 한 편을 남겼어요", 2600);
     }
     try {
       $("resultArea").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1297,16 +1254,16 @@
     if (busy) return;
     busy = true;
     var btn = $("againBtn");
-    if (btn) { btn.disabled = true; btn.textContent = "각색 중…"; }
+    if (btn) { btn.disabled = true; btn.textContent = "쓰는 중…"; }
     var info = dateInfo(new Date());
-    var seed = hashSeed(entry.input + "|" + entry.genre + "|" + Date.now());
+    var seed = hashSeed(entry.input + "|" + Date.now());
     var result;
     try {
-      result = await compose(entry.input, entry.genre, entry.photo, info, seed, function (model, i) {
-        if (btn) btn.textContent = "각색 중 (" + (i + 1) + "/" + MODELS.length + ")";
+      result = await compose(entry.input, entry.photo, info, seed, function (model, i) {
+        if (btn) btn.textContent = "쓰는 중 (" + (i + 1) + "/" + MODELS.length + ")";
       }, entry.sceneNo);
     } catch (e) {
-      result = offlineCompose(entry.input, entry.genre, info, seed, entry.sceneNo);
+      result = offlineCompose(entry.input, info, seed, entry.sceneNo);
       result.note = friendlyAiError(lastAiError || e);
     }
     entry.title = result.title;
@@ -1325,20 +1282,21 @@
     renderArchive();
     var cur = entries[entries.length - 1];
     if (cur && cur.id === entry.id) renderResult(entry);
-    toast(result.source === "offline" ? "내장 각색으로 새로 썼어요" : "같은 하루를 새로 각색했어요", 2600);
+    renderKeyStatus();
+    toast(result.source === "offline" ? "내장 각색으로 새로 썼어요" : "같은 하루를 새 추억 에세이로 썼어요", 2600);
   }
 
   function setShooting(on, text) {
     var btn = $("shootBtn");
     if (on) {
       btn.disabled = true;
-      btn.innerHTML = '<span class="rec"></span> 각색 중…';
+      btn.innerHTML = '<span class="rec"></span> 추억을 쓰는 중…';
       var area = $("resultArea");
       area.innerHTML = '<div class="shooting"><div class="reel"></div><p class="shoot-text" id="shootText">' +
-        esc(text || "필름을 감는 중…") + '</p><p class="shoot-sub">보통 5~15초 걸려요 · 잠시만 기다려 주세요</p></div>';
+        esc(text || "추억을 쓰는 중…") + '</p><p class="shoot-sub">보통 5~15초 걸려요 · 잠시만 기다려 주세요</p></div>';
     } else {
       btn.disabled = false;
-      btn.innerHTML = '<span class="rec"></span> 명장면 찍기';
+      btn.innerHTML = '<span class="rec"></span> 오늘의 추억 쓰기';
       var sh = document.querySelector(".shooting");
       if (sh) sh.remove();
     }
@@ -1347,37 +1305,38 @@
   /* ══════════════════════════════════════════════
      렌더링
   ══════════════════════════════════════════════ */
-  function genreBadge(genre) {
-    var g = GENRES[genre] || GENRES.movie;
-    return '<span class="tk-genre">' + g.ico + " " + esc(g.label) + "</span>";
+  function essayBadge() {
+    return '<span class="tk-genre">✒ ' + esc(ESSAY.label) + "</span>";
   }
 
   function entryHtml(entry) {
-    var g = GENRES[entry.genre] || GENRES.movie;
     var bodyHtml = (entry.body || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
     var photoHtml = entry.photo
       ? '<div class="filmframe"><img src="' + entry.photo + '" alt="함께 남긴 사진" loading="lazy"></div>'
       : "";
     var srcText = entry.source === "ai"
-      ? "AI가 각색함" + (entry.model ? " · " + esc(entry.model) : "")
-      : "내장 각색 엔진";
-    var noteHtml = (entry.source === "offline" && entry.note)
-      ? '<span class="ai-note">AI 연결이 어긋나 내장 각색으로 남김 · ' + esc(entry.note) + "</span>"
-      : "";
+      ? "AI가 쓴 추억 에세이" + (entry.model ? " · " + esc(entry.model) : "")
+      : "내장 각색으로 쓴 추억 에세이";
+    var noteHtml = "";
+    if (entry.source === "offline" && entry.note) {
+      noteHtml = '<span class="ai-note">Gemini 응답이 없어 내장 각색으로 남겼어요 · ' + esc(entry.note) + "</span>";
+    } else if (entry.source === "offline") {
+      noteHtml = '<span class="ai-note">지금은 내장 각색 모드예요. <button class="ai-link" type="button" data-open-settings>설정에서 API 키 연결</button>하면 AI가 씁니다.</span>';
+    }
     return '<article class="ticket">' +
-      '<div class="tk-top">' + genreBadge(entry.genre) +
-        '<span class="tk-no">' + esc(g.noLabel(entry.sceneNo || 1)) + "</span></div>" +
+      '<div class="tk-top">' + essayBadge() +
+        '<span class="tk-no">' + esc(ESSAY.noLabel(entry.sceneNo || 1)) + "</span></div>" +
       '<p class="tk-date">' + esc(entry.dotted || "") + " · " + esc(entry.dayLabel || "") + " · " + esc(entry.slot || "") + "</p>" +
       "<h2 class=\"tk-title\">" + esc(entry.title) + "</h2>" +
       photoHtml +
       '<div class="perf"><span class="line"></span><i class="l"></i><i class="r"></i></div>' +
       '<div class="scene-body">' + bodyHtml + "</div>" +
-      '<blockquote class="quote"><span class="qmark">“</span><p>' + esc(entry.quote) + "</p><p class=\"qsub\">ONE LINE<span class=\"ko\">오늘의 한 줄 명대사</span></p></blockquote>" +
+      '<blockquote class="quote"><span class="qmark">“</span><p>' + esc(entry.quote) + "</p><p class=\"qsub\">ONE LINE<span class=\"ko\">오늘의 한 줄</span></p></blockquote>" +
       '<div class="notes">' +
         '<div class="note"><div class="note-label">✦ 오늘의 특이점</div><p>' + esc(entry.peculiar) + "</p></div>" +
         '<div class="note alt"><div class="note-label">☕ 일상에서 특별해진 것</div><p>' + esc(entry.special) + "</p></div>" +
       "</div>" +
-      '<div class="tk-foot"><span class="tk-src">' + srcText + noteHtml + '</span><span class="stamp">FILM ROLL</span></div>' +
+      '<div class="tk-foot"><span class="tk-src">' + srcText + noteHtml + '</span><span class="stamp">MEMORY</span></div>' +
       "</article>";
   }
 
@@ -1385,38 +1344,36 @@
     $("resultArea").innerHTML = entryHtml(entry) +
       '<div class="result-actions">' +
         '<button class="btn solid" type="button" data-act="again" data-id="' + entry.id + '">다시 각색</button>' +
-        '<button class="btn" type="button" data-act="roll">필름 롤에서 보기</button>' +
+        '<button class="btn" type="button" data-act="roll">추억 기록에서 보기</button>' +
         '<button class="btn ghost" type="button" data-act="delete" data-id="' + entry.id + '">삭제</button>' +
       "</div>";
   }
 
   function renderArchive() {
     var list = $("rollList");
-    var shown = entries.filter(function (e) { return rollFilter === "all" || e.genre === rollFilter; })
-      .slice()
+    var shown = entries.slice()
       .sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
 
     var photos = entries.filter(function (e) { return e.photo; }).length;
     $("rollSummary").textContent = entries.length
-      ? entries.length + "장면 · 사진 " + photos + "장"
-      : "아직 장면이 없어요";
+      ? entries.length + "편 · 사진 " + photos + "장"
+      : "아직 남긴 추억이 없어요";
 
     if (!shown.length) {
-      list.innerHTML = '<div class="empty"><span class="reel-ico">🎞</span><p>' +
-        (entries.length ? "이 장르의 장면은 아직 없어요." : "아직 필름이 비어 있어요.<br>오늘의 하루를 한 줄 적으면 첫 장면이 남습니다.") +
+      list.innerHTML = '<div class="empty"><span class="reel-ico">✒</span><p>' +
+        "아직 남긴 추억이 없어요.<br>오늘의 하루를 한 줄 적으면 첫 번째 추억 에세이가 남습니다." +
         "</p></div>";
       return;
     }
     list.innerHTML = shown.map(function (e) {
-      var g = GENRES[e.genre] || GENRES.movie;
       var thumb = e.photo
         ? '<img src="' + e.photo + '" alt="" loading="lazy">'
-        : '<span class="ph">' + g.ico + "</span>";
+        : '<span class="ph">✒</span>';
       return '<button class="roll-item" type="button" data-id="' + e.id + '">' +
         '<span class="thumb">' + thumb + "</span>" +
         '<span class="roll-meta">' +
-          '<span class="roll-line1"><span class="g">' + g.ico + " " + esc(g.label) + "</span>" +
-            '<span class="n">' + esc(g.noLabel(e.sceneNo || 1)) + "</span>" +
+          '<span class="roll-line1"><span class="g">' + esc(ESSAY.label) + "</span>" +
+            '<span class="n">' + esc(ESSAY.noLabel(e.sceneNo || 1)) + "</span>" +
             '<span class="d">' + esc((e.dotted || "").replace(/^\d{4}\./, "")) + "</span></span>" +
           '<span class="roll-title">' + esc(e.title) + "</span>" +
           '<span class="roll-quote">“' + esc(e.quote) + "”</span>" +
@@ -1432,38 +1389,38 @@
     $("countNow").textContent = $("sceneInput").value.length;
   }
 
-  function renderGenreChips() {
-    Array.prototype.forEach.call(document.querySelectorAll("#genreChips .genre"), function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-genre") === selectedGenre ? "true" : "false");
-    });
-  }
-
-  function renderFilters() {
-    Array.prototype.forEach.call(document.querySelectorAll("#rollFilters .filter"), function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-filter") === rollFilter ? "true" : "false");
-    });
-  }
-
   function updateModeLine() {
-    var dot = $("modeDot");
-    var txt = $("modeText");
-    if (settings.apiKey) {
-      dot.classList.add("on");
-      txt.textContent = "Gemini 연결됨 · " + keySourceLabel();
-    } else {
-      dot.classList.remove("on");
-      txt.textContent = "키 없이 내장 각색 엔진으로 동작해요";
+    var live = !!settings.apiKey;
+    ["modeDot", "modeDotTop"].forEach(function (id) {
+      var d = $(id);
+      if (d) d.classList.toggle("on", live);
+    });
+    if ($("modeText")) {
+      $("modeText").textContent = live
+        ? "Gemini AI 연결됨 · " + keySourceLabel()
+        : "내장 각색 모드예요 · 설정에서 API 키를 연결하면 AI가 씁니다";
     }
+    if ($("modeBarText")) {
+      $("modeBarText").textContent = live
+        ? "Gemini AI 연결됨" + (settings.keySource === "manual" ? " · 직접 넣은 키" : "")
+        : "내장 각색 모드로 쓰고 있어요";
+    }
+    if ($("modeBarGo")) $("modeBarGo").textContent = live ? "설정" : "AI 키 연결";
   }
 
   function renderKeyStatus() {
     var el = $("keyStatus");
     if (!el) return;
+    var html;
     if (settings.apiKey) {
-      el.innerHTML = '<span class="dot-live on"></span><span>연결되어 있어요 · ' + esc(keySourceLabel()) + "</span>";
+      html = '<span class="dot-live on"></span><span>Gemini AI <b>연결됨</b> · ' + esc(keySourceLabel()) + "</span>";
     } else {
-      el.innerHTML = '<span class="dot-live"></span><span>키가 없어 내장 각색 엔진으로 동작합니다</span>';
+      html = '<span class="dot-live"></span><span>아직 API 키가 없어 <b>내장 각색 모드</b>로 동작합니다</span>';
     }
+    if (lastAiError) {
+      html += '<span class="err">마지막 AI 각색 실패 · ' + esc(friendlyAiError(lastAiError)) + "</span>";
+    }
+    el.innerHTML = html;
   }
 
   /* ══════════════════════════════════════════════
@@ -1507,8 +1464,8 @@
     var entry = findEntry(id);
     if (!entry) return;
     pendingDelete = id;
-    $("confirmText").innerHTML = "이 장면을 필름 롤에서 지울까요?<br><span style=\"font-size:.76rem;color:#95866e\">" +
-      esc(entry.title) + " · 지운 장면은 되돌릴 수 없어요.</span>";
+    $("confirmText").innerHTML = "이 추억을 기록에서 지울까요?<br><span style=\"font-size:.76rem;color:#95866e\">" +
+      esc(entry.title) + " · 지운 추억은 되돌릴 수 없어요.</span>";
     $("confirmModal").classList.remove("hidden");
   }
   var pendingDelete = null;
@@ -1526,7 +1483,7 @@
     renderArchive();
     updateRollCount();
     updateStorageInfo();
-    toast("장면을 지웠어요", 2400);
+    toast("추억을 지웠어요", 2400);
   }
 
   /* ══════════════════════════════════════════════
@@ -1585,7 +1542,7 @@
      백업
   ══════════════════════════════════════════════ */
   function exportJson() {
-    if (!entries.length) { toast("내보낼 장면이 아직 없어요"); return; }
+    if (!entries.length) { toast("내보낼 추억이 아직 없어요"); return; }
     var payload = {
       app: "today-scene",
       version: 1,
@@ -1605,7 +1562,7 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }, 400);
-    toast(entries.length + "장면을 " + name + "(으)로 내보냈어요", 3600);
+    toast(entries.length + "편을 " + name + "(으)로 내보냈어요", 3600);
   }
 
   function importJson(file) {
@@ -1615,20 +1572,19 @@
       try {
         var data = JSON.parse(String(r.result || ""));
         var arr = Array.isArray(data) ? data : (data && Array.isArray(data.entries) ? data.entries : null);
-        if (!arr) throw new Error("필름 롤 백업 파일이 아니에요");
+        if (!arr) throw new Error("추억 기록 백업 파일이 아니에요");
         var valid = arr.filter(validEntry);
-        if (!valid.length) throw new Error("가져올 장면이 없어요");
+        if (!valid.length) throw new Error("가져올 추억이 없어요");
         var existing = {};
         entries.forEach(function (e) { existing[e.id] = true; });
         var added = 0;
         valid.forEach(function (e) {
           if (existing[e.id]) return;
-          var genre = GENRES[e.genre] ? e.genre : "movie";
           var copy = {
             id: uid(),
-            genre: genre,
-            sceneNo: Number(e.sceneNo) || nextSceneNo(genre),
-            title: String(e.title || "제목 없는 장면"),
+            genre: "essay",
+            sceneNo: Number(e.sceneNo) || nextSceneNo(),
+            title: String(e.title || "제목 없는 추억"),
             body: (Array.isArray(e.body) ? e.body : []).map(function (p) { return String(p || ""); }).filter(Boolean),
             quote: String(e.quote || ""),
             peculiar: String(e.peculiar || ""),
@@ -1653,12 +1609,12 @@
           entries.push(copy);
           added++;
         });
-        if (!added) { toast("이미 모두 들어 있는 장면이에요"); return; }
+        if (!added) { toast("이미 모두 들어 있는 추억이에요"); return; }
         saveEntries();
         renderArchive();
         updateRollCount();
         updateStorageInfo();
-        toast(added + "장면을 필름 롤에 더했어요", 3200);
+        toast(added + "편의 추억을 기록에 더했어요", 3200);
       } catch (e) {
         toast("가져오지 못했어요 (" + (e.message || "파일 오류") + ")", 4200);
       }
@@ -1672,7 +1628,7 @@
     try { size = (localStorage.getItem(ENTRIES_KEY) || "").length; } catch (e) {}
     var kb = (size / 1024).toFixed(1);
     var photos = entries.filter(function (e) { return e.photo; }).length;
-    $("storageInfo").textContent = entries.length + "장면 · 사진 " + photos + "장 · 약 " + kb + "KB 사용 중";
+    $("storageInfo").textContent = entries.length + "편 · 사진 " + photos + "장 · 약 " + kb + "KB 사용 중";
   }
 
   /* ══════════════════════════════════════════════
@@ -1720,21 +1676,23 @@
   ══════════════════════════════════════════════ */
   function bind() {
     $("gearBtn").addEventListener("click", openSettings);
+    $("modeBar").addEventListener("click", openSettings);
     $("settingsClose").addEventListener("click", closeSettings);
     $("settingsModal").addEventListener("click", function (e) {
       if (e.target === $("settingsModal")) closeSettings();
     });
 
+    /* 결과 카드·상세 안의 '설정에서 API 키 연결' 안내 */
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest && e.target.closest("[data-open-settings]");
+      if (!link) return;
+      e.preventDefault();
+      if (!$("detailModal").classList.contains("hidden")) closeDetail();
+      openSettings();
+    });
+
     $("tabCompose").addEventListener("click", function () { switchView("compose"); });
     $("tabRoll").addEventListener("click", function () { switchView("roll"); });
-
-    $("genreChips").addEventListener("click", function (e) {
-      var btn = e.target.closest(".genre");
-      if (!btn) return;
-      selectedGenre = btn.getAttribute("data-genre");
-      renderGenreChips();
-      saveDraft();
-    });
 
     $("sceneInput").addEventListener("input", function () {
       updateCount();
@@ -1775,14 +1733,6 @@
           if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
         }
       }
-    });
-
-    $("rollFilters").addEventListener("click", function (e) {
-      var btn = e.target.closest(".filter");
-      if (!btn) return;
-      rollFilter = btn.getAttribute("data-filter");
-      renderFilters();
-      renderArchive();
     });
 
     $("rollList").addEventListener("click", function (e) {
@@ -1870,10 +1820,9 @@
       return info.dotted + "  " + info.dayLabel + "  ·  " + info.slot;
     })();
     restoreDraft();
-    renderGenreChips();
-    renderFilters();
     updateCount();
     updateModeLine();
+    renderKeyStatus();
     updateRollCount();
     renderArchive();
     bind();
