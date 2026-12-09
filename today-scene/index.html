@@ -1139,13 +1139,17 @@
     var found = findObject(input);
     var obj = found ? found.short : FALLBACK_OBJECTS[Math.floor(rnd() * FALLBACK_OBJECTS.length) % FALLBACK_OBJECTS.length];
     var text = normalizeInputText(input);
+    var firstMatch = text.match(/^[^.?!]*[.?!]?/);
+    var firstSentence = (firstMatch ? firstMatch[0] : text).replace(/[.?!…\s]+$/, "").trim();
+    if (!firstSentence) firstSentence = text.replace(/[.?!…\s]+$/, "");
+    if (firstSentence.length > 50) firstSentence = firstSentence.slice(0, 48) + "…";
     var vars = {
       date: info.short,
       slot: info.slot,
       season: info.season,
       day: info.dayLabel,
       input: text,
-      inputShort: text.length > 48 ? text.slice(0, 46) + "…" : text,
+      inputShort: firstSentence,
       obj: obj,
       objI: josa(obj, "이", "가"),
       objEul: josa(obj, "을", "를"),
@@ -1160,7 +1164,14 @@
       pick(src.p3, rnd)
     ].map(function (t) { return fill(t, vars); });
 
-    var quote = fill(pick(src.q, rnd), vars);
+    var quote = "";
+    var bodyJoined = bodyParas.join(" ");
+    var qStart = Math.floor(rnd() * src.q.length) % src.q.length;
+    for (var qi = 0; qi < src.q.length; qi++) {
+      var cand = fill(src.q[(qStart + qi) % src.q.length], vars);
+      if (bodyJoined.indexOf(cand) === -1) { quote = cand; break; }
+    }
+    if (!quote) quote = fill(src.q[qStart], vars);
     var peculiar = fill(pick(PECULIAR, rnd), vars);
     var special = fill(pick(SPECIAL, rnd), vars);
 
