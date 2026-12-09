@@ -200,6 +200,9 @@
   }
   .bless-label{font-size:.62rem;letter-spacing:.24em;color:var(--gold-3);margin-bottom:9px}
   .bless-orig{font-family:var(--latin);font-style:italic;font-size:1.16rem;line-height:1.5;color:#f7e7be;letter-spacing:.01em}
+  .bless-pron{margin-top:5px;font-size:.84rem;line-height:1.65;color:#bda879;letter-spacing:.02em;word-break:keep-all}
+  .bless-pron::before{content:"[";margin-right:3px;opacity:.75}
+  .bless-pron::after{content:"]";margin-left:3px;opacity:.75}
   .bless-meaning{margin-top:7px;font-size:.9rem;line-height:1.7;color:#ecdcb9;word-break:keep-all}
   .bless-origin{
     margin-top:9px;padding-top:9px;border-top:1px dashed rgba(201,169,97,.35);
@@ -474,162 +477,189 @@
   var BLESSINGS = [
     {
       o: "Pax intrantibus, salus exeuntibus",
+      p: "팍스 인트란티부스, 살루스 엑세운티부스",
       m: "들어오는 이에게 평화를, 나가는 이에게 건강을",
       u: "베네딕토회 수도원과 여관, 성문 입구에 새겨지던 라틴어 인사. 14세기 로텐부르크 병원 문에 남아 있고, 도쿄 하네다 공항도 이 문구를 표어로 씁니다.",
       tags: ["비", "고요함", "감사", "사람"]
     },
     {
       o: "Lux in tenebris",
+      p: "룩스 인 테네브리스",
       m: "어둠 속의 빛",
       u: "라틴어 성경 요한복음 1장 5절 'et lux in tenebris lucet'(빛이 어둠에 비치되)의 구절.",
       tags: ["달빛", "걱정", "고요함"]
     },
     {
       o: "Fiat lux",
+      p: "피아트 룩스",
       m: "빛이 있으라",
       u: "라틴어 성경 창세기 1장 3절. 서양의 서사에서 빛의 시작을 여는 문장으로 오래 인용되었습니다.",
       tags: ["아침", "설렘", "다짐"]
     },
     {
       o: "Per aspera ad astra",
+      p: "페르 아스페라 아드 아스트라",
       m: "고난을 지나 별에 이르기를",
       u: "19세기부터 널리 쓰인 라틴어 표어. 세네카가 비극 《헤라클레스의 광기》에서 '땅에서 별에 이르는 길은 순탄하지 않다'고 쓴 구절과 함께 자주 인용됩니다.",
       tags: ["다짐", "걱정", "피곤함"]
     },
     {
       o: "Amor fati",
+      p: "아모르 파티",
       m: "운명을 사랑하라",
       u: "니체가 《즐거운 학문》 등에서 쓴 라틴어 표어. 일어난 일을 있는 그대로 사랑하는 태도를 가리킵니다.",
       tags: ["감사", "설렘", "사람"]
     },
     {
       o: "In omnibus requiem quaesivi",
+      p: "인 옴니부스 레퀴엠 콰이시위",
       m: "모든 것에서 안식을 구했으나, 작은 구석과 작은 책에서만 찾았다",
       u: "중세 수도자 토마스 아 켐피스가 자기 책에 적어 두었다고 전해지는 표어. 성경 집회서 24장 11절의 표현에서 왔으며, 《그리스도를 본받아》 본문에 실린 문장은 아닙니다.",
       tags: ["차 한 잔", "고요함", "피곤함"]
     },
     {
       o: "Solvitur ambulando",
+      p: "솔비투르 암불란도",
       m: "걸으면 풀린다",
       u: "라틴어 격언. 제논의 역설 앞에서 디오게네스가 말없이 걸어 보였다는 일화에서 비롯했고, 아우구스티누스에게 자주 귀속됩니다.",
       tags: ["산책", "걱정"]
     },
     {
       o: "Sit tibi terra levis",
+      p: "시트 티비 테라 레비스",
       m: "그대 위에 흙이 가볍기를",
       u: "고대 로마 묘비에 새겨진 정형 문구(S·T·T·L). 에우리피데스의 비극에서 비롯해 로마 시인들이 즐겨 썼습니다.",
       tags: ["피곤함", "고요함"]
     },
     {
       o: "Medicus curat, natura sanat",
+      p: "메디쿠스 쿠라트, 나투라 사나트",
       m: "의사는 돌보고, 자연이 낫게 한다",
       u: "히포크라테스 전통에서 내려온 라틴어 의학 격언. 치료의 몫과 회복의 몫을 나누어 말합니다.",
       tags: ["피곤함", "감사"]
     },
     {
       o: "Dum spiro, spero",
+      p: "둠 스피로, 스페로",
       m: "숨 쉬는 동안, 나는 희망한다",
       u: "키케로의 편지에 나오는 표현에서 온 라틴어 표어. 미국 사우스캐롤라이나주의 표어이기도 합니다.",
       tags: ["걱정", "다짐", "피곤함"]
     },
     {
       o: "Alis volat propriis",
+      p: "알리스 볼라트 프로프리이스",
       m: "제 날개로 난다",
       u: "1854년 오리건 준주 인장에 라틴어로 옮겨 새겨진 표어. '그녀는 제 날개로 난다'로 공식 번역되며, 오리건주는 1987년 이 표어를 다시 채택했습니다.",
       tags: ["다짐", "설렘"]
     },
     {
       o: "Festina lente",
+      p: "페스티나 렌테",
       m: "서두르되, 천천히",
       u: "에라스무스가 《아다기아》에서 전한 라틴어 격언. 로마 황제 아우구스투스가 즐겨 쓴 표어로 전해집니다.",
       tags: ["산책", "다짐", "차 한 잔"]
     },
     {
       o: "Ne quid nimis",
+      p: "네 퀴드 니미스",
       m: "지나치지 않게",
       u: "로마 희극작가 테렌티우스의 작품에 나오는 말로, 델포이 아폴론 신전의 '메덴 아간(지나치지 말라)'을 라틴어로 옮긴 것.",
       tags: ["고요함", "차 한 잔", "피곤함"]
     },
     {
       o: "Mens sana in corpore sano",
+      p: "멘스 사나 인 코르포레 사노",
       m: "건강한 몸에 건강한 정신",
       u: "로마 시인 유베날리스 《풍자시》 10편의 구절. 원문에서는 '건강한 정신이 건강한 몸을 빌기를' 바라는 맥락이었습니다.",
       tags: ["산책", "다짐", "감사"]
     },
     {
       o: "Vade in pace",
+      p: "바데 인 파케",
       m: "평안히 가라",
       u: "라틴어 성경 창세기 44장 17절의 말이며, 수도원과 전례에서 보내는 이에게 주는 강복 인사로 쓰였습니다.",
       tags: ["산책", "고요함", "아침"]
     },
     {
       o: "Pax et bonum",
+      p: "팍스 에트 보눔",
       m: "평화와 선",
       u: "프란치스코회의 인사말이자 표어. 만나는 이에게 평화와 선을 빌어 주는 말로 쓰입니다.",
       tags: ["감사", "사람", "고요함"]
     },
     {
       o: "Suaviter in modo, fortiter in re",
+      p: "수아비테르 인 모도, 포르티테르 인 레",
       m: "방식은 부드럽게, 일은 단단하게",
       u: "예수회 제5대 총장 클라우디오 아콰비바가 1600년 저서 《영혼의 병을 돌보는 법》에 쓴 말.",
       tags: ["다짐", "걱정"]
     },
     {
       o: "Go n-éirí an bóthar leat",
+      p: "거 녜리 언 보허르 랴트",
       m: "그대의 길이 잘 되기를",
       u: "아일랜드어 작별 인사. 흔히 '길이 그대를 맞으러 일어나길'로 옮기지만, éirigh le가 '성공하다'라는 관용구여서 원뜻은 '길이 잘 되기를'입니다.",
       tags: ["산책", "설렘", "아침"]
     },
     {
       o: "Is fearr an tsláinte ná na táinte",
+      p: "이스 파르 언 틀란테 나 너 탄테",
       m: "건강이 재물보다 낫다",
       u: "아일랜드 속담(seanfhocal). 'táinte'는 본래 소 떼를 뜻해 재물을 가리켰습니다.",
       tags: ["감사", "피곤함"]
     },
     {
       o: "Beannacht Dé ort",
+      p: "반아흐트 제 오르트",
       m: "하느님의 축복이 그대에게",
       u: "아일랜드어의 축복 인사. 'beannacht'는 축복, 'Dé'는 하느님의라는 뜻입니다.",
       tags: ["사람", "감사", "달빛"]
     },
     {
       o: "Ní neart go cur le chéile",
+      p: "니 냐르트 구 쿠르 레 헤일러",
       m: "함께 모이지 않으면 힘이 없다",
       u: "아일랜드 속담. 사전에 '단결은 힘이다'로 풀이되며, 혼자서는 되지 않는 일을 나누어 하는 자리를 가리킵니다.",
       tags: ["사람", "감사"]
     },
     {
       o: "Wes þū hāl",
+      p: "웨스 투 할",
       m: "온전히 건강하길",
       u: "고대 영어의 인사. '건강하게 있으라'는 뜻으로, 오늘날 'wassail(건배)'의 어원이 되었습니다.",
       tags: ["아침", "감사", "사람"]
     },
     {
       o: "Sláinte",
+      p: "슬란테",
       m: "그대의 건강을 위하여",
       u: "아일랜드어와 스코틀랜드 게일어의 건배 인사. 잔을 들 때 가장 먼저 오가는 말입니다.",
       tags: ["차 한 잔", "사람", "설렘"]
     },
     {
       o: "Gutta cavat lapidem",
+      p: "구타 카바트 라피뎀",
       m: "물방울이 돌을 뚫는다",
       u: "오비디우스의 시에 나오는 라틴어 구절. 작은 것이 오래 반복될 때의 힘을 말합니다.",
       tags: ["다짐", "비"]
     },
     {
       o: "Omnia tempus habent",
+      p: "옴니아 템푸스 하벤트",
       m: "모든 것에는 저마다의 때가 있다",
       u: "라틴어 성경 전도서 3장 1절. '모든 것에는 때가 있고, 하늘 아래 모든 일에는 정한 기한이 있다'로 이어집니다.",
       tags: ["고요함", "감사", "걱정"]
     },
     {
       o: "Luctor et emergo",
+      p: "룩토르 에트 에메르고",
       m: "나는 몸부림치고, 그리고 떠오른다",
       u: "네덜란드 제일란트주의 표어. 바다와 싸워 온 땅의 역사에서 온 문장입니다.",
       tags: ["걱정", "다짐"]
     },
     {
       o: "Suaimhneas",
+      p: "수아브녀스",
       m: "고요한 쉼",
       u: "아일랜드어로 '고요'와 '쉼'을 함께 뜻하는 말. 소리가 사라진 자리에 남는 평온을 가리킵니다.",
       tags: ["고요함", "달빛", "차 한 잔"]
@@ -717,6 +747,14 @@
       if (k.length >= 10 && (k.indexOf(t) !== -1 || t.indexOf(k) !== -1)) return BLESSINGS[j];
     }
     return null;
+  }
+
+  /* 저장된 기록에는 발음이 없을 수 있다 — 원문으로 지금 문구를 다시 찾아 한글 발음을 붙인다 */
+  function blessingPronunciation(b) {
+    if (!b) return "";
+    var found = findBlessing(b.o || "");
+    if (found && found.p) return found.p;
+    return typeof b.p === "string" ? b.p : "";
   }
 
   var SOLO_KEYS = [
@@ -1291,6 +1329,8 @@
     opts = opts || {};
     var ch = chaptersMap()[entry.id] || 1;
     var b = entry.blessing || {};
+    var pron = blessingPronunciation(b);
+    var pronHtml = pron ? '<div class="bless-pron">' + esc(pron) + "</div>" : "";
     var tagLine = (entry.tags && entry.tags.length) ? " · " + entry.tags.join(" · ") : "";
     var sourceLine = entry.source === "ai"
       ? "AI가 엮음" + (entry.model ? " · " + entry.model : "")
@@ -1316,6 +1356,7 @@
       '<div class="blessing">' +
         '<div class="bless-label">오늘 곁들인 축복</div>' +
         '<div class="bless-orig">' + esc(b.o || "") + "</div>" +
+        pronHtml +
         '<div class="bless-meaning">' + esc(b.m || "") + "</div>" +
         '<div class="bless-origin"><b>유래</b> · ' + esc(b.u || "") + "</div>" +
       "</div>" +
@@ -1487,7 +1528,7 @@
         no: maxNo + 1,
         title: result.title,
         body: result.body,
-        blessing: { o: result.blessing.o, m: result.blessing.m, u: result.blessing.u },
+        blessing: { o: result.blessing.o, p: result.blessing.p || "", m: result.blessing.m, u: result.blessing.u },
         ritual: result.ritual,
         tags: selectedTags.slice(),
         genTags: genTags,
@@ -1546,7 +1587,7 @@
       var info = dateInfo(new Date());
       entry.title = result.title;
       entry.body = result.body;
-      entry.blessing = { o: result.blessing.o, m: result.blessing.m, u: result.blessing.u };
+      entry.blessing = { o: result.blessing.o, p: result.blessing.p || "", m: result.blessing.m, u: result.blessing.u };
       entry.ritual = result.ritual;
       entry.source = result.source;
       entry.model = result.model || "";
@@ -1666,7 +1707,7 @@
             title: String(e.title || "제목 없는 사례"),
             body: e.body.map(function (p) { return String(p || ""); }).filter(Boolean),
             blessing: e.blessing && e.blessing.o ? {
-              o: String(e.blessing.o), m: String(e.blessing.m || ""), u: String(e.blessing.u || "")
+              o: String(e.blessing.o), p: String(e.blessing.p || ""), m: String(e.blessing.m || ""), u: String(e.blessing.u || "")
             } : pickBlessing(e.tags || [], hashSeed(String(e.title))),
             ritual: String(e.ritual || ""),
             tags: Array.isArray(e.tags) ? e.tags.filter(function (t) { return typeof t === "string"; }) : [],
