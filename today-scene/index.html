@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 명장면</title>
+<meta name="description" content="사소한 하루를 인생의 한 장면으로 남기는 기록. 오늘의 한 줄을 영화·드라마·소설의 명장면으로 각색해 필름 롤에 모아 둡니다.">
+<meta name="theme-color" content="#f8f2e5">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%2326231e'/%3E%3Crect x='10' y='24' width='44' height='26' rx='3' fill='%23f8f2e5'/%3E%3Cpath d='M10 24l6-10 9 4-6 10z' fill='%23e0a84a'/%3E%3Cpath d='M25 18l6-10 9 4-6 10z' fill='%23f8f2e5'/%3E%3Cpath d='M40 12l6-10 9 4-6 10z' fill='%23e0a84a'/%3E%3Crect x='14' y='30' width='12' height='5' rx='1' fill='%2326231e'/%3E%3Crect x='30' y='30' width='12' height='5' rx='1' fill='%2326231e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f8f2e5;
+    --cream-2:#f2e8d5;
+    --paper:#fffbf2;
+    --paper-2:#fbf4e4;
+    --charcoal:#26231e;
+    --charcoal-2:#33302a;
+    --charcoal-3:#45403a;
+    --ink:#2b2620;
+    --ink-2:#5d5446;
+    --ink-3:#8c7f6a;
+    --amber:#c1842c;
+    --amber-2:#e0a84a;
+    --amber-3:#f6d79a;
+    --line:rgba(84,68,44,.16);
+    --line-2:rgba(84,68,44,.28);
+    --shadow:0 10px 26px rgba(64,50,30,.10);
+    --shadow-lg:0 18px 44px rgba(52,40,24,.18);
+    --serif:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo",serif;
+    --latin:"Cormorant Garamond","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    color:var(--ink);
+    font-family:var(--serif);
+    background:
+      radial-gradient(900px 470px at 50% -10%, #fffaee 0%, rgba(255,250,238,0) 62%),
+      radial-gradient(760px 460px at 104% 106%, #eeddc0 0%, rgba(238,221,192,0) 66%),
+      radial-gradient(620px 380px at -8% 88%, #f0e2c9 0%, rgba(240,226,201,0) 70%),
+      var(--cream);
+    padding-bottom:calc(30px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.30;
+    background-image:
+      radial-gradient(rgba(90,70,42,.45) .8px, transparent 1px),
+      radial-gradient(rgba(90,70,42,.22) .8px, transparent 1px);
+    background-size:131px 131px, 197px 197px;
+    background-position:0 0, 63px 88px;
+  }
+  .page{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:14px 15px 40px}
+  .hidden{display:none !important}
+  button{font-family:inherit}
+  .small{font-size:.74rem;line-height:1.72;color:var(--ink-3);letter-spacing:.005em}
+
+  /* ── 상단 바 ── */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 10px}
+  .brand{font-family:var(--latin);font-size:.62rem;letter-spacing:.3em;color:#a08d6b;text-transform:uppercase}
+  .gear{
+    width:34px;height:34px;border-radius:50%;border:1px solid rgba(84,68,44,.22);
+    background:rgba(255,252,244,.75);color:#6d604c;font-size:.95rem;line-height:1;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 8px rgba(64,50,30,.06);
+  }
+  .gear:active{transform:scale(.96)}
+
+  /* ── 머리말 ── */
+  .masthead{text-align:center;padding:2px 6px 2px}
+  .strip{
+    position:relative;background:linear-gradient(180deg,#2b2822,#211f1a);
+    border-radius:8px;padding:15px 10px;text-align:center;overflow:hidden;
+    box-shadow:0 8px 20px rgba(43,36,26,.20), inset 0 0 0 1px rgba(255,255,255,.05);
+  }
+  .strip::before,.strip::after{
+    content:"";position:absolute;left:0;right:0;height:10px;
+    background-image:radial-gradient(circle at 12px 5px, #f8f2e5 3.2px, rgba(0,0,0,0) 3.7px);
+    background-size:24px 10px;background-repeat:repeat-x;opacity:.86;
+  }
+  .strip::before{top:1px}
+  .strip::after{bottom:1px}
+  .strip-label{font-family:var(--latin);font-size:.6rem;letter-spacing:.26em;color:var(--amber-3);opacity:.92}
+  h1.title{
+    font-family:var(--serif);font-weight:700;font-size:2.06rem;line-height:1.22;
+    margin:15px 0 6px;letter-spacing:.01em;color:#28231c;
+  }
+  h1.title .dot{color:var(--amber);font-weight:600}
+  .subtitle{margin:0;font-size:.8rem;color:#7b6c55;letter-spacing:.005em;line-height:1.6}
+  .dateline{
+    margin:9px auto 0;font-family:var(--latin);font-size:.72rem;
+    letter-spacing:.16em;color:#a08b68;
+  }
+  .dateline b{font-weight:600;color:#8a6a3c}
+
+  /* ── 탭 ── */
+  .tabs{display:flex;justify-content:center;gap:2px;margin:16px 0 13px;border-bottom:1px solid var(--line)}
+  .tab{
+    appearance:none;background:none;border:none;cursor:pointer;position:relative;
+    font-size:.88rem;letter-spacing:.05em;color:#8d8069;padding:9px 15px 11px;
+  }
+  .tab .cnt{
+    display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;
+    background:rgba(193,132,44,.13);color:#a06a22;font-family:var(--latin);
+    font-size:.72rem;line-height:17px;text-align:center;letter-spacing:0;
+  }
+  .tab.active{color:#2b2620;font-weight:600}
+  .tab.active::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;
+    background:var(--amber);border-radius:2px;
+  }
+
+  /* ── 카드 · 패널 ── */
+  .card{
+    position:relative;background:linear-gradient(172deg,#fffdf7 0%,#fbf3e2 100%);
+    border:1px solid #e6d7b9;border-radius:11px;box-shadow:var(--shadow);
+    padding:16px 14px 15px;
+  }
+  .card::after{
+    content:"";position:absolute;inset:5px;border:1px solid rgba(150,120,70,.10);
+    border-radius:7px;pointer-events:none;
+  }
+  .card > *{position:relative;z-index:1}
+
+  .field-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 1px 8px}
+  .field-head .label{font-size:.8rem;letter-spacing:.04em;color:#4f4535;font-weight:600}
+  .field-head .label small{font-weight:400;color:#a0906f;letter-spacing:0;margin-left:6px;font-size:.68rem}
+  textarea#sceneInput{
+    display:block;width:100%;min-height:98px;max-height:220px;resize:vertical;
+    padding:9px 11px;border-radius:7px;border:1px solid #d8c6a4;
+    background:repeating-linear-gradient(180deg,#fffdf7 0 25px,#f6ecd8 25px 26px);
+    font-family:var(--serif);font-size:.94rem;line-height:26px;color:#332b20;
+    box-shadow:inset 0 1px 3px rgba(90,70,40,.06);
+  }
+  textarea#sceneInput::placeholder{color:#ab9b81}
+  textarea#sceneInput:focus{outline:2px solid rgba(193,132,44,.30);border-color:var(--amber)}
+  .counter{margin:4px 2px 13px;text-align:right;font-family:var(--latin);font-size:.7rem;letter-spacing:.08em;color:#a2937b}
+
+  .sub-label{display:flex;align-items:baseline;gap:6px;margin:0 1px 7px;font-size:.78rem;color:#4f4535;font-weight:600}
+  .sub-label small{font-weight:400;font-size:.68rem;color:#a0906f}
+
+  /* 장르 */
+  .genres{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+  .genre{
+    appearance:none;cursor:pointer;border:1px solid #ddceb0;background:#fffdf8;
+    border-radius:9px;padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;
+    color:#7c6d57;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .1s ease;
+  }
+  .genre .ico{font-size:1.08rem;line-height:1.2}
+  .genre .nm{font-size:.8rem;letter-spacing:.02em}
+  .genre:active{transform:scale(.985)}
+  .genre[aria-pressed="true"]{
+    background:linear-gradient(180deg,#34302a,#25221d);border-color:#25221d;color:#f7ecd4;
+    box-shadow:0 5px 14px rgba(38,35,30,.22);
+  }
+  .genre[aria-pressed="true"] .nm{color:var(--amber-2);font-weight:600}
+
+  /* 사진 */
+  .photo-add{
+    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+    padding:10px 12px;border:1px dashed #cdb98f;border-radius:8px;
+    background:rgba(255,253,247,.7);color:#93836a;font-size:.79rem;cursor:pointer;
+  }
+  .photo-add:active{background:#fbf3e2}
+  .photo-add .plus{font-family:var(--latin);font-size:1rem;line-height:1;color:var(--amber)}
+  .photo-preview{position:relative;margin-top:2px}
+  .photo-preview img{display:block;width:100%;max-height:210px;object-fit:cover;border-radius:7px;border:1px solid #d9c8a6}
+  .photo-x{
+    position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;border:none;
+    background:rgba(30,27,22,.72);color:#fff6e4;font-size:.82rem;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px);
+  }
+
+  /* 촬영 버튼 */
+  .shoot{
+    width:100%;margin-top:14px;padding:14px 12px;border:none;border-radius:10px;cursor:pointer;
+    background:linear-gradient(180deg,#35312b,#25221d);color:#fbf1da;
+    font-size:.97rem;letter-spacing:.07em;display:flex;align-items:center;justify-content:center;gap:9px;
+    box-shadow:0 8px 20px rgba(38,35,30,.20), inset 0 1px 0 rgba(255,255,255,.08);
+    transition:transform .1s ease,opacity .15s ease;
+  }
+  .shoot .rec{
+    width:8px;height:8px;border-radius:50%;background:#d9534f;
+    box-shadow:0 0 0 3px rgba(217,83,79,.16);animation:blink 1.8s ease-in-out infinite;
+  }
+  .shoot:active{transform:translateY(1px)}
+  .shoot[disabled]{opacity:.68;cursor:default;transform:none}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+  .mode-line{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    margin:10px 0 0;font-size:.69rem;color:#9a8a71;letter-spacing:.01em;text-align:center;
+  }
+  .dot-live{width:6px;height:6px;border-radius:50%;background:#9aa38a;flex:none}
+  .dot-live.on{background:#8a9a6a;box-shadow:0 0 0 2px rgba(138,154,106,.18)}
+
+  /* ── 촬영 중 ── */
+  .shooting{
+    margin-top:16px;padding:26px 16px 24px;text-align:center;
+    background:linear-gradient(172deg,#fffdf7,#f8efdb);border:1px solid #e6d7b9;border-radius:11px;
+    box-shadow:var(--shadow);
+  }
+  .reel{
+    width:34px;height:34px;border-radius:50%;border:3px solid #2b2721;position:relative;
+    margin:0 auto 12px;animation:spin 1.9s linear infinite;
+  }
+  .reel::before{content:"";position:absolute;inset:7px;border-radius:50%;border:2px solid var(--amber)}
+  .reel::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#2b2721}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .shoot-text{margin:0;font-size:.88rem;color:#4b4132;letter-spacing:.02em}
+  .shoot-sub{margin:6px 0 0;font-size:.7rem;color:#a2937b}
+
+  /* ── 티켓(결과) ── */
+  #resultArea{scroll-margin-top:12px}
+  .ticket{
+    position:relative;background:linear-gradient(170deg,#fffdf8 0%,#fdf6e7 62%,#fbf2dd 100%);
+    border:1px solid #e2d3b4;border-radius:6px;padding:16px 15px 14px;
+    box-shadow:var(--shadow-lg);
+  }
+  .ticket::before{
+    content:"";position:absolute;inset:5px;border:1px solid rgba(150,120,70,.13);
+    border-radius:3px;pointer-events:none;
+  }
+  .ticket > *{position:relative;z-index:1}
+  .tk-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .tk-genre{
+    display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:20px;
+    background:rgba(193,132,44,.11);border:1px solid rgba(193,132,44,.34);
+    color:#96631f;font-size:.7rem;letter-spacing:.08em;font-weight:600;
+  }
+  .tk-no{
+    font-family:var(--latin);font-size:.86rem;letter-spacing:.16em;color:#9b7a45;
+    font-weight:600;white-space:nowrap;
+  }
+  .tk-date{
+    margin:9px 0 0;font-family:var(--latin);font-size:.68rem;letter-spacing:.2em;color:#a9936d;
+  }
+  .tk-title{
+    margin:5px 0 0;font-size:1.3rem;line-height:1.42;font-weight:600;letter-spacing:-.005em;
+    color:#28231c;
+  }
+  .tk-title::after{
+    content:"";display:block;width:34px;height:2px;background:linear-gradient(90deg,var(--amber),rgba(193,132,44,0));
+    margin-top:9px;border-radius:2px;
+  }
+
+  .filmframe{position:relative;background:linear-gradient(180deg,#23201b,#1c1a16);border-radius:5px;padding:12px 8px;margin:14px 0 2px}
+  .filmframe::before,.filmframe::after{
+    content:"";position:absolute;left:7px;right:7px;height:8px;
+    background-image:radial-gradient(circle at 7px 4px, rgba(248,242,229,.82) 2.5px, rgba(0,0,0,0) 3px);
+    background-size:16px 8px;background-repeat:repeat-x;
+  }
+  .filmframe::before{top:2px}
+  .filmframe::after{bottom:2px}
+  .filmframe img{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:2px;background:#15130f}
+
+  .perf{position:relative;height:17px;margin:15px 0 3px}
+  .perf .line{position:absolute;left:0;right:0;top:50%;border-top:1px dashed #d3bf98}
+  .perf i{position:absolute;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;background:var(--cream);box-shadow:inset 0 0 0 1px #e0d0b1}
+  .perf i.l{left:-15px}
+  .perf i.r{right:-15px}
+
+  .scene-body{margin:4px 0 0}
+  .scene-body p{
+    margin:0 0 11px;font-size:.925rem;line-height:1.95;color:#3c342a;letter-spacing:.005em;
+    word-break:keep-all;
+  }
+  .scene-body p:last-child{margin-bottom:0}
+
+  .quote{
+    position:relative;margin:16px 0 4px;padding:12px 14px 12px 30px;
+    border-left:3px solid var(--amber);border-radius:0 7px 7px 0;
+    background:linear-gradient(90deg,rgba(224,168,74,.13),rgba(224,168,74,.02));
+  }
+  .quote .qmark{
+    position:absolute;left:9px;top:2px;font-family:var(--latin);font-size:1.9rem;
+    line-height:1;color:var(--amber);opacity:.75;
+  }
+  .quote p{margin:0;font-size:1.02rem;line-height:1.78;color:#3a3126;font-weight:500;letter-spacing:.005em;word-break:keep-all}
+  .quote .qsub{margin:7px 0 0;font-size:.66rem;letter-spacing:.16em;color:#ab9169;font-family:var(--latin)}
+
+  .notes{display:grid;gap:8px;margin-top:14px}
+  .note{padding:10px 11px 11px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.5)}
+  .note.alt{background:rgba(240,226,198,.42)}
+  .note-label{display:flex;align-items:center;gap:5px;font-size:.67rem;letter-spacing:.1em;color:#9c6a24;font-weight:600;margin-bottom:4px}
+  .note p{margin:0;font-size:.845rem;line-height:1.78;color:#4a4135;word-break:keep-all}
+
+  .tk-foot{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+    margin-top:15px;padding-top:11px;border-top:1px dashed #d9c7a4;
+  }
+  .tk-src{font-size:.66rem;line-height:1.6;color:#a08d6d;letter-spacing:.02em}
+  .tk-src .ai-note{display:block;color:#a97b4c}
+  .stamp{
+    flex:none;font-family:var(--latin);font-size:.62rem;letter-spacing:.22em;color:#b1843f;
+    border:1.5px solid rgba(177,132,63,.55);border-radius:3px;padding:4px 7px;
+    transform:rotate(-6deg);opacity:.9;
+  }
+
+  /* 결과 버튼 */
+  .result-actions{display:flex;gap:7px;margin-top:12px}
+  .result-actions .btn{flex:1}
+
+  .btn{
+    appearance:none;border:1px solid #d9c9a8;background:#fffdf8;color:#43392c;
+    border-radius:8px;padding:9px 12px;font-size:.83rem;letter-spacing:.02em;cursor:pointer;
+    transition:background .15s ease,transform .1s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.solid{background:linear-gradient(180deg,#34302a,#26231e);border-color:#26231e;color:#f7ecd4}
+  .btn.ghost{background:transparent;color:#9a5b2a;border-color:rgba(154,91,42,.34)}
+  .btn:disabled{opacity:.55;cursor:default;transform:none}
+
+  /* ── 필름 롤 ── */
+  .roll-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 3px 10px}
+  .roll-head h2{
+    margin:0;font-family:var(--latin);font-size:.84rem;letter-spacing:.24em;
+    color:#8d7a58;font-weight:600;
+  }
+  .roll-head .sum{font-size:.68rem;color:#a2937b;letter-spacing:.02em}
+  .filters{display:flex;gap:5px;margin:0 0 11px}
+  .filter{
+    appearance:none;border:1px solid #ddceb0;background:rgba(255,253,247,.65);color:#8a7a60;
+    border-radius:20px;padding:5px 11px;font-size:.72rem;cursor:pointer;
+  }
+  .filter[aria-pressed="true"]{background:#2b2721;border-color:#2b2721;color:#f6e8cb}
+
+  .roll-list{display:grid;gap:9px}
+  .roll-item{
+    display:flex;gap:11px;width:100%;text-align:left;padding:9px 10px 9px 9px;
+    background:linear-gradient(172deg,#fffdf8,#fbf3e2);border:1px solid #e7d9bc;border-radius:7px;
+    box-shadow:0 4px 12px rgba(64,50,30,.06);cursor:pointer;appearance:none;color:inherit;
+    transition:transform .1s ease,box-shadow .15s ease;
+  }
+  .roll-item:active{transform:scale(.994);box-shadow:0 2px 7px rgba(64,50,30,.09)}
+  .thumb{
+    position:relative;width:62px;height:72px;flex:none;border-radius:3px;overflow:hidden;
+    background:linear-gradient(160deg,#2b2822,#1b1916);display:flex;align-items:center;justify-content:center;
+  }
+  .thumb::before,.thumb::after{
+    content:"";position:absolute;top:4px;bottom:4px;width:7px;
+    background-image:radial-gradient(circle at 3.5px 4px, rgba(248,242,229,.55) 1.6px, rgba(0,0,0,0) 2px);
+    background-size:7px 11px;background-repeat:repeat-y;
+  }
+  .thumb::before{left:1px}
+  .thumb::after{right:1px}
+  .thumb img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;opacity:.94}
+  .thumb::before{z-index:2}
+  .thumb::after{z-index:2}
+  .thumb .ph{position:relative;z-index:1;font-size:1.15rem;opacity:.75;filter:grayscale(.15)}
+  .roll-meta{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px}
+  .roll-line1{display:flex;align-items:center;gap:6px;font-size:.63rem;letter-spacing:.06em;color:#a08a63}
+  .roll-line1 .g{color:#96631f;font-weight:600}
+  .roll-line1 .n{font-family:var(--latin);letter-spacing:.12em}
+  .roll-line1 .d{margin-left:auto;font-family:var(--latin);letter-spacing:.1em}
+  .roll-title{margin:1px 0 0;font-size:.88rem;font-weight:600;color:#332c22;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .roll-quote{margin:0;font-size:.73rem;color:#8b7d67;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .empty{
+    padding:34px 18px 30px;text-align:center;border:1px dashed #d8c6a4;border-radius:10px;
+    background:rgba(255,253,247,.5);
+  }
+  .empty .reel-ico{font-size:1.7rem;opacity:.55;display:block;margin-bottom:9px}
+  .empty p{margin:0;font-size:.82rem;line-height:1.8;color:#95866e}
+
+  footer{text-align:center;margin-top:24px;font-size:.67rem;line-height:1.8;color:#a99a80;letter-spacing:.01em}
+
+  /* ── 모달 ── */
+  .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(32,28,22,.52);backdrop-filter:blur(2px)}
+  .modal.hidden{display:none}
+  .sheet{
+    width:100%;max-width:520px;max-height:90vh;overflow:auto;-webkit-overflow-scrolling:touch;
+    background:var(--paper);border-radius:16px 16px 0 0;
+    padding:17px 15px calc(20px + env(safe-area-inset-bottom));
+    box-shadow:0 -14px 44px rgba(0,0,0,.32);animation:sheetUp .22s cubic-bezier(.2,.8,.25,1);
+  }
+  @keyframes sheetUp{from{transform:translateY(26px);opacity:.6}to{transform:translateY(0);opacity:1}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .sheet-head h2{margin:0;font-size:1rem;letter-spacing:.04em;color:#332c22}
+  .sheet-head h2 .en{font-family:var(--latin);font-size:.72rem;letter-spacing:.2em;color:#a08a63;margin-left:6px}
+  .x{
+    width:32px;height:32px;border-radius:50%;border:1px solid #e0d1b4;background:#fffdf8;
+    color:#7c6d57;font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+  .sheet section{padding:11px 1px;border-top:1px solid var(--line)}
+  .sheet section:first-of-type{border-top:none;padding-top:2px}
+  .sheet h3{margin:0 0 7px;font-family:var(--latin);font-size:.7rem;letter-spacing:.22em;color:#a0804a;font-weight:600}
+  .status-line{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:.78rem;color:#5b5142;line-height:1.5}
+  .keyrow{display:flex;gap:6px;margin-bottom:8px}
+  .keyrow input{
+    flex:1;min-width:0;padding:9px 10px;border:1px solid #d8c6a4;border-radius:7px;
+    background:#fffdf8;font-family:var(--serif);font-size:.85rem;color:#332b20;
+  }
+  .keyrow input:focus{outline:2px solid rgba(193,132,44,.28);border-color:var(--amber)}
+  .keyrow button{padding:0 11px;border:1px solid #d9c9a8;border-radius:7px;background:#f9f2e2;color:#6d5f4a;font-size:.75rem;cursor:pointer}
+  .btnrow{display:flex;flex-wrap:wrap;gap:6px}
+  .btnrow .btn{flex:1 1 auto;min-width:88px;padding:9px 8px;font-size:.79rem}
+  .sheet .small{margin:8px 0 0}
+  .store-info{margin:6px 0 0;font-size:.72rem;color:#95866e}
+
+  .dialog{
+    width:calc(100% - 44px);max-width:330px;margin:0 0 30vh;background:var(--paper);
+    border-radius:13px;padding:18px 16px 14px;box-shadow:0 16px 44px rgba(0,0,0,.34);text-align:center;
+  }
+  .dialog p{margin:0 0 14px;font-size:.87rem;line-height:1.7;color:#43392c}
+  .dialog .btnrow .btn{flex:1}
+
+  .detail-actions{display:flex;gap:7px;margin-top:12px}
+  .detail-actions .btn{flex:1}
+  .detail-note{margin:8px 0 0;text-align:center;font-size:.67rem;color:#ab9b81}
+
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:90;
+    max-width:86vw;padding:10px 15px;border-radius:22px;background:rgba(35,31,26,.94);
+    color:#faf1dd;font-size:.79rem;line-height:1.5;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+    box-shadow:0 8px 24px rgba(0,0,0,.28);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:360px){
+    h1.title{font-size:1.86rem}
+    .page{padding-left:12px;padding-right:12px}
+    .scene-body p{font-size:.9rem;line-height:1.9}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="topbar">
+    <span class="brand">Jellylab · 35mm</span>
+    <button class="gear" id="gearBtn" aria-label="설정 열기" title="설정">⚙</button>
+  </div>
+
+  <header class="masthead">
+    <div class="strip"><span class="strip-label">A SMALL CINEMA FOR ORDINARY DAYS</span></div>
+    <h1 class="title">오늘의 명장면<span class="dot">.</span></h1>
+    <p class="subtitle">사소한 하루를 인생의 한 장면으로 남기는 기록</p>
+    <p class="dateline" id="dateline">2026. 12. 9. 수요일 · 밤</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" id="tabCompose" role="tab" aria-selected="true">오늘 찍기</button>
+    <button class="tab" id="tabRoll" role="tab" aria-selected="false">필름 롤 <span class="cnt" id="tabCount">0</span></button>
+  </nav>
+
+  <main>
+    <!-- 오늘 찍기 -->
+    <section id="view-compose" role="tabpanel" aria-labelledby="tabCompose">
+      <div class="card" id="composeCard">
+        <div class="field-head">
+          <span class="label">오늘의 하루 <small>10초면 충분해요</small></span>
+        </div>
+        <textarea id="sceneInput" maxlength="300" placeholder="오늘 있었던 일을 한두 줄로. 거창하지 않아도 괜찮아요." aria-label="오늘의 하루 한두 줄"></textarea>
+        <div class="counter"><span id="countNow">0</span> / 300</div>
+
+        <div class="sub-label">어떤 결로 각색할까요 <small>장르는 언제든 바꿀 수 있어요</small></div>
+        <div class="genres" id="genreChips" role="group" aria-label="장르 선택">
+          <button class="genre" type="button" data-genre="movie" aria-pressed="true"><span class="ico">🎬</span><span class="nm">영화</span></button>
+          <button class="genre" type="button" data-genre="drama" aria-pressed="false"><span class="ico">📺</span><span class="nm">드라마</span></button>
+          <button class="genre" type="button" data-genre="novel" aria-pressed="false"><span class="ico">📖</span><span class="nm">소설</span></button>
+        </div>
+
+        <button class="photo-add" id="photoAdd" type="button"><span class="plus">＋</span> 사진 한 장 곁들이기 <span style="opacity:.6">(선택)</span></button>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+        <div class="photo-preview hidden" id="photoPreview">
+          <img id="photoImg" alt="곁들일 사진 미리보기">
+          <button class="photo-x" id="photoRemove" type="button" aria-label="사진 빼기">✕</button>
+        </div>
+
+        <button class="shoot" id="shootBtn" type="button"><span class="rec"></span> 명장면 찍기</button>
+        <p class="mode-line" id="modeLine"><span class="dot-live" id="modeDot"></span><span id="modeText">내장 각색 엔진으로 동작해요</span></p>
+      </div>
+
+      <div id="resultArea" aria-live="polite"></div>
+    </section>
+
+    <!-- 필름 롤 -->
+    <section id="view-roll" class="hidden" role="tabpanel" aria-labelledby="tabRoll">
+      <div class="roll-head">
+        <h2>FILM ROLL</h2>
+        <span class="sum" id="rollSummary">아직 장면이 없어요</span>
+      </div>
+      <div class="filters" id="rollFilters" role="group" aria-label="장르별 보기">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button class="filter" type="button" data-filter="movie" aria-pressed="false">🎬 영화</button>
+        <button class="filter" type="button" data-filter="drama" aria-pressed="false">📺 드라마</button>
+        <button class="filter" type="button" data-filter="novel" aria-pressed="false">📖 소설</button>
+      </div>
+      <div class="roll-list" id="rollList"></div>
+    </section>
+  </main>
+
+  <footer>
+    장면은 이 브라우저에만 저장됩니다.<br>
+    설정에서 JSON으로 내보내 두면 기기를 옮겨도 필름을 이어 볼 수 있어요.
+  </footer>
+</div>
+
+<!-- 설정 -->
+<div class="modal hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="sheet" id="settingsSheet">
+    <div class="sheet-head">
+      <h2 id="settingsTitle">설정 <span class="en">SETTINGS</span></h2>
+      <button class="x" id="settingsClose" type="button" aria-label="닫기">✕</button>
+    </div>
+
+    <section>
+      <h3>GEMINI 연결</h3>
+      <p class="status-line" id="keyStatus"><span class="dot-live"></span>확인 중…</p>
+      <div class="keyrow">
+        <input id="apiKeyInput" type="password" placeholder="Gemini API 키 붙여넣기" autocomplete="off" spellcheck="false" aria-label="Gemini API 키">
+        <button id="keyToggle" type="button">보기</button>
+      </div>
+      <div class="btnrow">
+        <button id="keySave" class="btn solid" type="button">저장</button>
+        <button id="keyTest" class="btn" type="button">연결 테스트</button>
+        <button id="keyClear" class="btn ghost" type="button">키 지우기</button>
+      </div>
+      <p class="small">키는 이 브라우저에만 저장되고 어디로도 보내지 않아요. 무료 키는 Google AI Studio에서 발급받을 수 있습니다. 같은 사이트의 다른 기록 앱에 넣어 둔 키가 있으면 자동으로 이어받습니다. 키가 없어도 내장 각색 엔진으로 장면이 만들어집니다.</p>
+    </section>
+
+    <section>
+      <h3>BACKUP</h3>
+      <div class="btnrow">
+        <button id="exportBtn" class="btn" type="button">JSON 내보내기</button>
+        <button id="importBtn" class="btn" type="button">JSON 가져오기</button>
+      </div>
+      <input id="importInput" type="file" accept=".json,application/json" hidden>
+      <p class="store-info" id="storageInfo"></p>
+    </section>
+
+    <section>
+      <h3>ABOUT</h3>
+      <p class="small">하루 한 줄과 사진 한 장이면 한 편의 장면이 됩니다. 영화는 씬, 드라마는 회차, 소설은 단편의 장으로 이어 적히고, 장면·명대사·오늘의 특이점·일상에서 특별해진 것이 함께 남습니다. 사진은 기기에 맞게 줄여 저장하며, 모든 기록은 이 브라우저의 저장 공간에만 남습니다. 시크릿 모드나 앱 안의 브라우저에서는 사라질 수 있어요.</p>
+    </section>
+  </div>
+</div>
+
+<!-- 장면 상세 -->
+<div class="modal hidden" id="detailModal" role="dialog" aria-modal="true" aria-label="장면 상세">
+  <div class="sheet" id="detailSheet">
+    <div class="sheet-head">
+      <h2>장면 상세 <span class="en">SCENE</span></h2>
+      <button class="x" id="detailClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div id="detailBody"></div>
+    <div class="detail-actions">
+      <button class="btn solid" id="againBtn" type="button">다시 각색</button>
+      <button class="btn ghost" id="deleteBtn" type="button">삭제</button>
+    </div>
+    <p class="detail-note">다시 각색하면 이 장면을 같은 하루로 새로 씁니다.</p>
+  </div>
+</div>
+
+<!-- 확인 -->
+<div class="modal hidden" id="confirmModal" role="dialog" aria-modal="true" aria-label="확인">
+  <div class="dialog">
+    <p id="confirmText">이 장면을 필름 롤에서 지울까요?<br><span style="font-size:.76rem;color:#95866e">지운 장면은 되돌릴 수 없어요.</span></p>
+    <div class="btnrow">
+      <button id="confirmCancel" class="btn" type="button">취소</button>
+      <button id="confirmOk" class="btn ghost" type="button">지우기</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ══════════════════════════════════════════════
+     저장 키 · 상수
+  ══════════════════════════════════════════════ */
+  var SETTINGS_KEY = "today-scene.settings.v1";
+  var DONOR_KEYS = ["secret-grimoire.settings.v1", "anon-lounge.settings.v1"];
+  var ENTRIES_KEY = "today-scene.entries.v1";
+  var DRAFT_KEY = "today-scene.draft.v1";
+
+  var MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+  var MODEL_TIMEOUT_MS = 15000;
+  var API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
+
+  var GENRES = {
+    movie: {
+      label: "영화", ico: "🎬", unit: "씬",
+      noLabel: function (n) { return "씬 #" + n; },
+      style: "영화 시나리오의 내레이션처럼. 짧은 장면 지문과 회상하는 목소리가 섞인 문체."
+    },
+    drama: {
+      label: "드라마", ico: "📺", unit: "화",
+      noLabel: function (n) { return "제" + n + "화"; },
+      style: "드라마 회차 줄거리처럼. 한 사람의 하루를 따라가는 다정하고 담백한 문체."
+    },
+    novel: {
+      label: "소설", ico: "📖", unit: "장",
+      noLabel: function (n) { return "단편 제" + n + "장"; },
+      style: "단편 소설의 한 장처럼. 담담한 서술과 작은 감각 묘사가 살아 있는 문체."
+    }
+  };
+
+  /* ══════════════════════════════════════════════
+     상태
+  ══════════════════════════════════════════════ */
+  var settings = { apiKey: "", keySource: "" };
+  var entries = [];
+  var selectedGenre = "movie";
+  var currentPhoto = null;
+  var busy = false;
+  var lastAiError = null;
+  var lastModelUsed = "";
+  var draftTimer = null;
+  var rollFilter = "all";
+  var activeEntryId = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ══════════════════════════════════════════════
+     유틸
+  ══════════════════════════════════════════════ */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function uid() {
+    return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function clampText(s, n) {
+    s = String(s == null ? "" : s).trim();
+    return s.length > n ? s.slice(0, n) : s;
+  }
+  function toast(msg, ms) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, ms || 3200);
+  }
+  function hashSeed(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function makeRnd(seed) {
+    var s = seed >>> 0;
+    if (!s) s = 2463534242;
+    return function () {
+      s ^= s << 13; s >>>= 0;
+      s ^= s >> 17;
+      s ^= s << 5; s >>>= 0;
+      return s / 4294967296;
+    };
+  }
+  function pick(arr, rnd) {
+    if (!arr || !arr.length) return "";
+    return arr[Math.floor(rnd() * arr.length) % arr.length];
+  }
+  /* 받침에 맞춰 조사를 고른다 */
+  function josa(word, withBatchim, withoutBatchim) {
+    var w = String(word || "");
+    if (!w) return w;
+    var code = w.charCodeAt(w.length - 1);
+    if (code < 0xac00 || code > 0xd7a3) return w + withoutBatchim;
+    return w + ((code - 0xac00) % 28 !== 0 ? withBatchim : withoutBatchim);
+  }
+  function fill(tpl, vars) {
+    return String(tpl).replace(/\{(\w+)\}/g, function (m, k) {
+      return vars[k] != null ? String(vars[k]) : "";
+    });
+  }
+
+  /* ══════════════════════════════════════════════
+     날짜 · 시간대 · 계절
+  ══════════════════════════════════════════════ */
+  function dateInfo(d) {
+    var days = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+    var h = d.getHours();
+    var slot = h < 5 ? "새벽" : h < 9 ? "아침" : h < 12 ? "오전" : h < 17 ? "오후" : h < 20 ? "저녁" : "밤";
+    var m = d.getMonth() + 1;
+    var season = (m === 12 || m <= 2) ? "겨울" : (m <= 5 ? "봄" : (m <= 8 ? "여름" : "가을"));
+    var dateLabel = d.getFullYear() + "년 " + m + "월 " + d.getDate() + "일";
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    var ampm = h < 12 ? "오전" : "오후";
+    var mi = d.getMinutes();
+    return {
+      dateLabel: dateLabel,
+      dayLabel: days[d.getDay()],
+      slot: slot,
+      season: season,
+      short: m + "월 " + d.getDate() + "일",
+      dotted: d.getFullYear() + "." + pad2(m) + "." + pad2(d),
+      timeLabel: ampm + " " + h12 + "시 " + (mi < 10 ? "0" + mi : mi) + "분",
+      prompt: dateLabel + " " + days[d.getDay()] + ", " + ampm + " " + h12 + "시 " + mi + "분 무렵, " + season
+    };
+  }
+
+  /* ══════════════════════════════════════════════
+     저장
+  ══════════════════════════════════════════════ */
+  function loadAll() {
+    try {
+      var rawS = localStorage.getItem(SETTINGS_KEY);
+      if (rawS) {
+        var s = JSON.parse(rawS);
+        if (s && typeof s.apiKey === "string") settings.apiKey = s.apiKey;
+        if (s && typeof s.keySource === "string") settings.keySource = s.keySource;
+      }
+    } catch (e) {}
+    try {
+      var rawE = localStorage.getItem(ENTRIES_KEY);
+      if (rawE) {
+        var arr = JSON.parse(rawE);
+        if (Array.isArray(arr)) entries = arr.filter(validEntry);
+      }
+    } catch (e) {}
+  }
+  function validEntry(e) {
+    return !!(e && typeof e === "object" && e.id && GENRES[e.genre] &&
+      typeof e.title === "string" && Array.isArray(e.body) && e.body.length);
+  }
+  function saveSettings() {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+    updateModeLine();
+    renderKeyStatus();
+  }
+  function saveEntries(silent) {
+    try {
+      localStorage.setItem(ENTRIES_KEY, JSON.stringify(entries));
+      return true;
+    } catch (e) {
+      if (!silent) {
+        toast("저장 공간이 가득 찼어요. 사진이 있는 장면을 지우거나 JSON으로 내보낸 뒤 정리해 주세요.", 5200);
+      }
+      return false;
+    }
+  }
+  function saveDraft() {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        text: $("sceneInput").value,
+        genre: selectedGenre
+      }));
+    } catch (e) {}
+  }
+  function restoreDraft() {
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && typeof d.text === "string") {
+        $("sceneInput").value = d.text;
+        updateCount();
+      }
+      if (d && d.genre && GENRES[d.genre]) {
+        selectedGenre = d.genre;
+        renderGenreChips();
+      }
+    } catch (e) {}
+  }
+
+  /* 같은 사이트의 다른 앱에 넣어 둔 Gemini 키를 이어받는다 */
+  function importDonorKey() {
+    if (settings.apiKey) return "";
+    for (var i = 0; i < DONOR_KEYS.length; i++) {
+      try {
+        var raw = localStorage.getItem(DONOR_KEYS[i]);
+        if (!raw) continue;
+        var s = JSON.parse(raw);
+        if (s && typeof s.apiKey === "string" && s.apiKey.trim()) {
+          settings.apiKey = s.apiKey.trim();
+          settings.keySource = DONOR_KEYS[i].indexOf("secret-grimoire") === 0 ? "secret-grimoire" : "anon-lounge";
+          saveSettings();
+          return settings.keySource;
+        }
+      } catch (e) {}
+    }
+    return "";
+  }
+  function keySourceLabel() {
+    if (settings.keySource === "secret-grimoire") return "《나의 비밀 마법서》에서 이어받은 키";
+    if (settings.keySource === "anon-lounge") return "《익명 라운지》에서 이어받은 키";
+    if (settings.keySource === "manual") return "직접 넣은 키";
+    return settings.apiKey ? "저장된 키" : "";
+  }
+
+  /* ══════════════════════════════════════════════
+     Gemini 호출 · 모델 폴백
+  ══════════════════════════════════════════════ */
+  var RESPONSE_SCHEMA = {
+    type: "object",
+    properties: {
+      title: { type: "string" },
+      body: { type: "array", items: { type: "string" } },
+      quote: { type: "string" },
+      peculiar: { type: "string" },
+      special: { type: "string" }
+    },
+    required: ["title", "body", "quote", "peculiar", "special"]
+  };
+
+  function buildPrompt(input, genre, info) {
+    var g = GENRES[genre];
+    var lines = [
+      "너는 작은 영화관 《오늘의 명장면》의 각색가다.",
+      "누군가 적어 보낸 오늘 하루 한두 줄을, 고른 장르의 한 장면으로 정성껏 각색한다.",
+      "",
+      "[오늘]",
+      info.prompt,
+      "",
+      "[장르]",
+      g.label + " — " + g.style,
+      "",
+      "[적어 보낸 하루]",
+      input,
+      "",
+      "[쓰기 규칙]",
+      "1. title: 10~22자의 한국어 장면 제목. 따옴표 없이.",
+      "2. body: 2~3문단. 모두 합쳐 300~430자. 문단은 자연스럽게 이어지고, 첫 문단에 적어 보낸 하루의 결이 드러나게.",
+      "3. quote: 오늘의 여운을 압축한 한 줄 명대사. 25~45자. 따옴표 없이 문장만.",
+      "4. peculiar: '오늘의 특이점'. 평범한 흐름 속에서 오늘만 유독 달랐던 포인트 1~2문장, 60~120자.",
+      "5. special: '일상에서 특별해진 것'. 가장 흔한 사물·음식·순간 하나를 골라, 그것이 오늘 나에게 특별한 추억이 된 이유 1~2문장, 60~120자.",
+      "6. 적어 보낸 문장의 사건과 감정을 존중한다. 없던 사건·인물·대화·사실을 지어내지 않는다. 장소·직업·관계를 추측해 단정하지 않는다.",
+      "7. 사진이 함께 왔다면 그 안의 빛·색·사물만 조용히 곁들인다. 사람의 신원이나 표정을 추측하지 않는다.",
+      "8. 설명이나 인사말 없이 지정된 JSON 형식만 출력한다."
+    ];
+    return lines.join("\n");
+  }
+
+  function timeoutError(model, ms) {
+    var e = new Error("응답이 " + Math.round(ms / 1000) + "초 안에 오지 않았어요");
+    e.timeout = true;
+    e.model = model;
+    return e;
+  }
+
+  function callModel(prompt, model, apiKey, photo, withSchema) {
+    var url = API_BASE + "/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+    var parts = [{ text: prompt }];
+    if (photo) {
+      var m = /^data:(image\/[a-z0-9+.-]+);base64,(.+)$/i.exec(photo);
+      if (m) parts.push({ inlineData: { mimeType: m[1], data: m[2] } });
+    }
+    var gen = { temperature: 0.95, maxOutputTokens: 2048 };
+    if (withSchema) {
+      gen.responseMimeType = "application/json";
+      gen.responseSchema = RESPONSE_SCHEMA;
+    }
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = null;
+    var timedOut = false;
+
+    return new Promise(function (resolve, reject) {
+      var trip = null;
+      var guard = new Promise(function (_, rej) { trip = rej; });
+      guard.catch(function () {});
+      timer = setTimeout(function () {
+        timedOut = true;
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        if (trip) trip(timeoutError(model, MODEL_TIMEOUT_MS));
+      }, MODEL_TIMEOUT_MS);
+
+      Promise.race([
+        fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: parts }],
+            generationConfig: gen
+          }),
+          signal: ctrl ? ctrl.signal : undefined
+        }),
+        guard
+      ]).then(function (res) {
+        if (!res.ok) {
+          return res.json().catch(function () { return null; }).then(function (j) {
+            var detail = (j && j.error && j.error.message) || "";
+            var err = new Error("HTTP " + res.status + (detail ? " · " + detail : ""));
+            err.status = res.status;
+            err.detail = detail;
+            err.model = model;
+            throw err;
+          });
+        }
+        return res.json().then(function (data) {
+          var cand = data && data.candidates && data.candidates[0];
+          var ps = cand && cand.content && cand.content.parts;
+          var text = ps ? ps.map(function (p) { return p.text || ""; }).join("") : "";
+          if (!text) {
+            var blocked = data && data.promptFeedback && data.promptFeedback.blockReason;
+            var err2 = new Error(blocked ? "응답이 차단되었어요 (" + blocked + ")" : "빈 응답이 왔어요");
+            err2.model = model;
+            throw err2;
+          }
+          return text;
+        });
+      }).then(function (text) {
+        clearTimeout(timer);
+        lastModelUsed = model;
+        resolve(text);
+      }).catch(function (e) {
+        clearTimeout(timer);
+        if (timedOut) { reject(timeoutError(model, MODEL_TIMEOUT_MS)); return; }
+        if (e && e.name === "AbortError") { reject(timeoutError(model, MODEL_TIMEOUT_MS)); return; }
+        if (!e.model) e.model = model;
+        if (!e.status && e.message && !e.network) {
+          if (/Failed to fetch|NetworkError|Load failed/i.test(e.message)) {
+            e.network = true;
+            e.message = "네트워크에 연결하지 못했어요";
+          }
+        }
+        reject(e);
+      });
+    });
+  }
+
+  function callWithFallback(prompt, apiKey, photo, onProgress) {
+    var idx = 0;
+    var last = null;
+    function tryNext() {
+      if (idx >= MODELS.length) return Promise.reject(last || new Error("모든 모델이 응답하지 않았어요"));
+      var model = MODELS[idx];
+      if (onProgress) onProgress(model, idx);
+      return callModel(prompt, model, apiKey, photo, true).catch(function (e) {
+        last = e;
+        var d = (e && e.detail ? String(e.detail) : "").toLowerCase();
+        if (e && e.status === 400 && /schema|response_?mime|response_?json/.test(d)) {
+          return callModel(prompt, model, apiKey, photo, false).catch(function (e2) { last = e2; throw e2; });
+        }
+        throw e;
+      }).catch(function (e) {
+        last = e;
+        var d = (e && e.detail ? String(e.detail) : "").toLowerCase();
+        /* 키 자체의 문제는 모델을 바꿔도 같다 — 바로 알린다 */
+        if (e && (e.status === 401 || e.status === 403)) throw e;
+        if (e && e.status === 400 && /api key|api_key|invalid|permission|not valid|expired/.test(d)) throw e;
+        idx += 1;
+        return tryNext();
+      });
+    }
+    return tryNext();
+  }
+
+  function parseJsonLoose(text) {
+    var t = String(text || "").trim();
+    t = t.replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim();
+    var a = t.indexOf("{");
+    var b = t.lastIndexOf("}");
+    if (a !== -1 && b > a) t = t.slice(a, b + 1);
+    return JSON.parse(t);
+  }
+
+  function friendlyAiError(e) {
+    if (!e) return "알 수 없는 문제";
+    var d = (e.detail || "").toLowerCase();
+    if (e.timeout) return "응답이 늦어 시간이 초과됐어요";
+    if (e.status === 400 && (d.indexOf("api key") !== -1 || d.indexOf("invalid") !== -1)) return "API 키가 올바르지 않은 것 같아요";
+    if (e.status === 401 || e.status === 403) return "이 키로는 요청할 수 없어요";
+    if (e.status === 429) return "무료 사용 한도를 넘었어요";
+    if (e.status === 404) return "사용할 수 있는 모델을 찾지 못했어요";
+    if (e.status >= 500) return "Gemini 서버가 잠시 응답하지 않아요";
+    if (e.network) return "네트워크에 연결하지 못했어요";
+    return e.message || "응답 오류";
+  }
+
+  /* ══════════════════════════════════════════════
+     AI 응답 다듬기
+  ══════════════════════════════════════════════ */
+  function normalizeAi(obj, genre, seed, info, input) {
+    if (!obj || typeof obj !== "object") throw new Error("형식을 읽지 못했어요");
+    var body = (Array.isArray(obj.body) ? obj.body : [obj.body])
+      .map(function (s) { return String(s == null ? "" : s).trim(); })
+      .filter(Boolean);
+    if (!body.length) throw new Error("본문이 비어 있어요");
+    if (body.join(" ").length < 80) throw new Error("본문이 너무 짧아요");
+    var quote = clampText(String(obj.quote || "").replace(/^[\"'“”「『\s]+|[\"'“”」』\s]+$/g, ""), 120);
+    var peculiar = clampText(obj.peculiar, 260);
+    var special = clampText(obj.special, 260);
+    if (!quote || !peculiar || !special) throw new Error("네 가지 요소가 다 오지 않았어요");
+    var title = clampText(String(obj.title || "").replace(/^[\"'“”「『\s]+|[\"'“”」』\s]+$/g, ""), 40);
+    if (!title) title = clampText(quote, 24);
+    return {
+      title: title,
+      body: body.slice(0, 4),
+      quote: quote,
+      peculiar: peculiar,
+      special: special
+    };
+  }
+
+  /* ══════════════════════════════════════════════
+     내장 각색 엔진 (키가 없거나 네트워크가 막혔을 때)
+  ══════════════════════════════════════════════ */
+  var OBJECTS = [
+    { re: /우산|비가|비를|비도|빗소리|소나기|장맛비|눈이|눈을/, short: "우산" },
+    { re: /커피|라떼|아메리카노|에스프레소|카페/, short: "커피잔" },
+    { re: /녹차|홍차|티백|차를|차 한|보리차|유자차/, short: "차" },
+    { re: /라면|국수|찌개|국밥|밥을|밥을|점심|저녁|아침을|식탁|반찬/, short: "식탁 위의 그릇" },
+    { re: /빵|과자|케이크|초콜릿|간식|디저트|마카롱/, short: "간식" },
+    { re: /책|소설|문장|페이지|독서|읽었|읽다/, short: "책" },
+    { re: /노래|음악|플레이리스트|멜로디|가사/, short: "노래" },
+    { re: /산책|걸었|걷|걸음|골목|거리|동네/, short: "골목" },
+    { re: /지하철|버스|출근|퇴근|환승|정류장/, short: "창" },
+    { re: /어항|구피|물고기|수초|수족관/, short: "물고기" },
+    { re: /강아지|고양이|반려|동물/, short: "동물" },
+    { re: /하늘|노을|구름|별|달|해가|햇살/, short: "하늘" },
+    { re: /문자|연락|전화|카톡|메시지|알림/, short: "휴대폰" },
+    { re: /청소|빨래|설거지|정리|집안일/, short: "그릇" },
+    { re: /꽃|화분|식물|잎/, short: "꽃" },
+    { re: /운동|요가|스트레칭|걸음수|계단/, short: "운동화" },
+    { re: /회의|업무|야근|서류|메일|보고서/, short: "서류" },
+    { re: /잠|침대|이불|베개|낮잠/, short: "베개" }
+  ];
+  var FALLBACK_OBJECTS = [
+    "작은 물건", "머그컵", "신발", "영수증", "시계", "접시", "볼펜", "빛"
+  ];
+
+  function findObject(input) {
+    /* '산책'의 '책', '책임'의 '책'처럼 다른 낱말에 섞인 글자를 오인하지 않도록 지운다 */
+    var scan = String(input || "").replace(/산책/g, "걸음").replace(/책임|숙제/g, " ");
+    for (var i = 0; i < OBJECTS.length; i++) {
+      if (OBJECTS[i].re.test(scan)) return OBJECTS[i];
+    }
+    return null;
+  }
+
+  var OFFLINE = {
+    movie: {
+      p1: [
+        "{date} {slot}, 창밖의 빛이 {season}의 색으로 천천히 기울고 있었다. {input} 오늘의 첫 장면은 이렇게 시작된다.",
+        "화면이 천천히 열린다. {season}의 {slot}, {input} 카메라는 서두르지 않는다.",
+        "{date}, {slot}. {input} 그 문장 하나가 오늘 하루의 오프닝 신이다.",
+        "필름이 돌아가기 시작한다. {season}의 공기가 화면을 한 번 채운다. {input} 그다음에야 장면이 열린다."
+      ],
+      p2: [
+        "{objI} 프레임 한쪽에 놓인다. 클로즈업도 설명도 없다. 다만 그 위로 지나가는 공기의 결이 오래 남는다.",
+        "카메라가 {objEul} 잠깐 비춘다. 특별한 사건은 없다. 그래서 더 오래 기억되는 장면이다.",
+        "{objI} 이 장면의 소품이 된다. 배경음은 없고, {slot}의 소리만 남는다.",
+        "초점이 {obj}에 맞춰졌다가 천천히 풀린다. 초점이 풀린 자리에도 오늘의 공기가 남아 있었다."
+      ],
+      p3: [
+        "이 장면에 자막은 필요 없다. 오늘 하루가 여기 있었다는 사실만으로 충분하다. 화면이 어두워지고, 관객석의 나는 조용히 박수를 보낸다.",
+        "엔딩 크레딧 대신 {day}의 공기가 남는다. 평범한 하루도 이렇게 길게 보면 한 편의 영화가 된다.",
+        "다음 장면은 아직 찍히지 않았다. 그것으로 충분하다. 오늘의 필름에는 이 장면 하나가 또렷하게 남았다.",
+        "조명이 꺼지고, 화면 가장자리에 {season}의 어둠이 번진다. 오늘은 이 한 장면으로 개봉을 마친다."
+      ],
+      q: [
+        "오늘은 {obj} 앞에서 오래 서 있었다. 그게 이 장면의 전부였다.",
+        "잘 찍히지 않아도 괜찮아. 오늘은 오늘로 필름에 남으니까.",
+        "특별할 것 없는 하루도, 이렇게 길게 보면 한 편의 영화가 된다.",
+        "카메라가 멈춘 자리에 {objI} 있었다. 그래서 다행이었다."
+      ]
+    },
+    drama: {
+      p1: [
+        "제{n}화. {date} {slot}, {day}의 하루가 천천히 막을 올린다. {input}",
+        "{ep}. {season}의 {slot}이었다. {input} 이번 화는 이 문장에서 출발한다.",
+        "{ep}. 큰 사건은 없다. {input} 그런데 이상하게 다음 장면이 궁금해진다."
+      ],
+      p2: [
+        "이번 화의 중심에는 {objI} 있다. 사건 대신 그 앞에 서 있던 시간이 길게 잡힌다. 대사는 짧고, 여백은 길다.",
+        "카메라가 {objEul} 따라 천천히 움직인다. 누군가의 하루가 그 위에 겹쳐 보인다. 설명은 다음 화로 미뤄 둔다.",
+        "{objUn} 이번 화의 복선이다. 별일 아닌 것처럼 지나가지만, 보고 나면 계속 생각나는 장면이 된다.",
+        "배경에는 {slot}의 소리가 깔린다. {obj} 하나가 이 회차의 작은 표지가 된다."
+      ],
+      p3: [
+        "예고편이 궁금해지는 건 오늘이 그런 하루였기 때문이다. 다음 화도 크게 다르지 않겠지만, 그래서 계속 보게 된다.",
+        "오늘 회차는 이렇게 끝난다. 다음 화 예고에 특별한 사건은 없다. 그래도 채널은 돌아오게 되어 있다.",
+        "엔딩 음악이 흐르고, {day}의 하루가 천천히 자리를 잡는다. 이 정도면 오늘 회차는 성공이다.",
+        "다음 화는 아직 쓰이지 않았다. 오늘만큼은 이 장면에서 잠시 쉬어 가도 좋겠다."
+      ],
+      q: [
+        "다음 화가 궁금한 건, 오늘이 그런 하루였기 때문이야.",
+        "{objI} 오늘의 복선이었던 걸까. 별일 없던 하루가 계속 생각난다.",
+        "이 정도면 오늘 회차는 성공이야. 다음 주에 또 보자.",
+        "대사는 짧았는데, 이상하게 오래 남는 장면이었다."
+      ]
+    },
+    novel: {
+      p1: [
+        "{season}의 {slot}이었다. {input} 문장으로 적으니 조금 낯설고, 그래서 조금 더 정확한 하루였다.",
+        "그날은 {day}이었다. {input} 그 문장을 노트에 옮겨 적자, 하루가 처음으로 또렷해졌다.",
+        "{date}. {slot}의 공기는 {season}의 냄새를 품고 있었다. {input} 이야기는 그렇게 시작된다."
+      ],
+      p2: [
+        "{objI} 거기 있었다. 아무 일도 일어나지 않았고, 아무 일도 일어나지 않은 채로 마음 한쪽이 조용히 움직였다.",
+        "창가에 {objI} 놓여 있었다. 오래 바라보았지만 아무 말도 하지 않았다. 그 침묵이 오히려 오래 남았다.",
+        "{objEul} 손끝으로 한 번 스쳤다. 차갑지도 따뜻하지도 않았다. 그 온도가 이상하게 정확하게 기억된다."
+      ],
+      p3: [
+        "이야기는 늘 이런 자리에서 시작된다. 사건이 아니라, 사건이 없던 시간을 오래 바라보는 마음에서.",
+        "그날의 하루는 이렇게 접힌다. 페이지 사이에 {season}의 냄새 하나를 끼워 둔 채로.",
+        "별일 없었다는 말로 끝내기에는 조금 아쉬운 하루였다. 그래서 이렇게 적어 둔다. 적어 두면 남으니까."
+      ],
+      q: [
+        "그날의 {objUn} 오래도록 마음에 남았다.",
+        "별일 없던 하루가, 이상하게 오래 기억될 것 같았다.",
+        "문장이 되지 못한 하루도, 이렇게 적으면 이야기가 된다.",
+        "{objI} 거기 있었다. 그것으로 오늘은 충분했다."
+      ]
+    }
+  };
+
+  var PECULIAR = [
+    "평소라면 그냥 지나쳤을 {objEul} 오늘은 몇 번이고 바라봤다. {slot}의 공기가 조금 달랐던 탓일까.",
+    "같은 하루인데 {day}이라 더 눈에 들어온 순간이 있었다. {inputShort} — 오늘만의 표식 같은 문장이다.",
+    "오늘은 {slot}에 유난히 마음이 느려졌다. 서두르지 않은 시간이 하루의 결을 바꿔 놓았다.",
+    "어제의 나였다면 하지 않았을 작은 선택이 하나 있었다. {obj} 앞에서 잠깐 멈춘 것, 그 정도의 일이었다."
+  ];
+  var SPECIAL = [
+    "{objUn} 어제까지 그냥 {objI}었다. 오늘은 그 앞에서 잠깐 멈춘 시간 덕분에, 손에 잡히는 기억 하나가 되었다.",
+    "가장 흔한 {objI} 오늘의 좌표가 되었다. 특별한 일이 아니라, 특별하게 바라본 시간이 남은 것이다.",
+    "{objUn} 오늘따라 낯설게 반짝였다. 일상은 늘 그 자리에 있었고, 오늘의 내가 그 앞에 조금 오래 머물렀을 뿐이다.",
+    "{obj} 하나로 하루의 온도가 달라졌다. 흔한 것이 흔하지 않게 보이는 날이 있다. 오늘이 그런 날이었다."
+  ];
+
+  function normalizeInputText(s) {
+    var t = String(s || "").replace(/\s+/g, " ").trim();
+    if (!t) return "오늘의 하루";
+    if (!/[.!?…~]$/.test(t)) t += ".";
+    return t;
+  }
+
+  function offlineCompose(input, genre, info, seed, sceneNo) {
+    var rnd = makeRnd(seed);
+    var no = Number(sceneNo) > 0 ? Number(sceneNo) : 1;
+    var found = findObject(input);
+    var obj = found ? found.short : FALLBACK_OBJECTS[Math.floor(rnd() * FALLBACK_OBJECTS.length) % FALLBACK_OBJECTS.length];
+    var text = normalizeInputText(input);
+    var vars = {
+      date: info.short,
+      slot: info.slot,
+      season: info.season,
+      day: info.dayLabel,
+      input: text,
+      inputShort: text.length > 48 ? text.slice(0, 46) + "…" : text,
+      obj: obj,
+      objI: josa(obj, "이", "가"),
+      objEul: josa(obj, "을", "를"),
+      objUn: josa(obj, "은", "는"),
+      n: no,
+      ep: "제" + no + "화"
+    };
+    var src = OFFLINE[genre] || OFFLINE.movie;
+    var bodyParas = [
+      pick(src.p1, rnd),
+      pick(src.p2, rnd),
+      pick(src.p3, rnd)
+    ].map(function (t) { return fill(t, vars); });
+
+    var quote = fill(pick(src.q, rnd), vars);
+    var peculiar = fill(pick(PECULIAR, rnd), vars);
+    var special = fill(pick(SPECIAL, rnd), vars);
+
+    var titles = genre === "movie"
+      ? ["{slot}의 한 장면", "{objI} 있던 자리", "오늘의 오프닝 신", "카메라가 멈춘 곳"]
+      : genre === "drama"
+        ? ["{day}의 한 회", "{obj}라는 복선", "다음 화를 기다리며", "오늘의 엔딩 장면"]
+        : ["{obj}에 대한 짧은 기록", "{season}의 한 페이지", "사건이 없던 시간", "접힌 하루의 문장"];
+    var title = fill(pick(titles, rnd), vars);
+    title = title.length > 24 ? title.slice(0, 24) : title;
+
+    return {
+      title: title,
+      body: bodyParas,
+      quote: quote,
+      peculiar: peculiar,
+      special: special,
+      source: "offline",
+      model: "",
+      note: ""
+    };
+  }
+
+  /* ══════════════════════════════════════════════
+     각색 실행
+  ══════════════════════════════════════════════ */
+  function nextSceneNo(genre) {
+    var max = 0;
+    entries.forEach(function (e) { if (e.genre === genre && e.sceneNo > max) max = e.sceneNo; });
+    return max + 1;
+  }
+
+  async function compose(input, genre, photo, info, seed, onProgress, sceneNo) {
+    lastAiError = null;
+    if (settings.apiKey) {
+      try {
+        var text = await callWithFallback(buildPrompt(input, genre, info), settings.apiKey, photo, onProgress);
+        var obj = parseJsonLoose(text);
+        var norm = normalizeAi(obj, genre, seed, info, input);
+        norm.source = "ai";
+        norm.model = lastModelUsed || "";
+        norm.note = "";
+        return norm;
+      } catch (e) {
+        lastAiError = e;
+      }
+    }
+    var off = offlineCompose(input, genre, info, seed, sceneNo);
+    off.note = lastAiError ? friendlyAiError(lastAiError) : "";
+    return off;
+  }
+
+  function makeEntry(input, genre, photo, info, result, sceneNo) {
+    return {
+      id: uid(),
+      genre: genre,
+      sceneNo: Number(sceneNo) > 0 ? Number(sceneNo) : nextSceneNo(genre),
+      title: result.title,
+      body: result.body,
+      quote: result.quote,
+      peculiar: result.peculiar,
+      special: result.special,
+      input: input,
+      photo: photo || "",
+      dateLabel: info.dateLabel,
+      dayLabel: info.dayLabel,
+      slot: info.slot,
+      season: info.season,
+      dotted: info.dotted,
+      source: result.source,
+      model: result.model || "",
+      note: result.note || "",
+      createdAt: Date.now()
+    };
+  }
+
+  async function shoot() {
+    if (busy) return;
+    var input = $("sceneInput").value.trim();
+    if (!input) {
+      toast("오늘의 하루를 한 줄 먼저 적어 주세요");
+      $("sceneInput").focus();
+      return;
+    }
+    var genre = selectedGenre;
+    var info = dateInfo(new Date());
+    var seed = hashSeed(input + "|" + genre + "|" + Date.now());
+    var sceneNo = nextSceneNo(genre);
+    busy = true;
+    setShooting(true, "필름을 감는 중…");
+    var result;
+    try {
+      result = await compose(input, genre, currentPhoto, info, seed, function (model, i) {
+        setShooting(true, "「" + model + "」로 각색하는 중… (" + (i + 1) + "/" + MODELS.length + ")");
+      }, sceneNo);
+    } catch (e) {
+      result = offlineCompose(input, genre, info, seed, sceneNo);
+      result.note = friendlyAiError(lastAiError || e);
+    }
+    var entry = makeEntry(input, genre, currentPhoto, info, result, sceneNo);
+    entries.push(entry);
+    saveEntries();
+    busy = false;
+    setShooting(false);
+    renderResult(entry);
+    renderArchive();
+    updateRollCount();
+    updateStorageInfo();
+    if (result.source === "offline" && result.note) {
+      toast("내장 각색으로 장면을 남겼어요 · " + result.note, 4200);
+    } else if (result.source === "offline") {
+      toast("장면을 남겼어요 · 내장 각색 엔진", 2800);
+    } else {
+      toast("장면 한 편을 필름에 남겼어요", 2600);
+    }
+    try {
+      $("resultArea").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {}
+  }
+
+  async function regenerate(entry) {
+    if (busy) return;
+    busy = true;
+    var btn = $("againBtn");
+    if (btn) { btn.disabled = true; btn.textContent = "각색 중…"; }
+    var info = dateInfo(new Date());
+    var seed = hashSeed(entry.input + "|" + entry.genre + "|" + Date.now());
+    var result;
+    try {
+      result = await compose(entry.input, entry.genre, entry.photo, info, seed, function (model, i) {
+        if (btn) btn.textContent = "각색 중 (" + (i + 1) + "/" + MODELS.length + ")";
+      }, entry.sceneNo);
+    } catch (e) {
+      result = offlineCompose(entry.input, entry.genre, info, seed, entry.sceneNo);
+      result.note = friendlyAiError(lastAiError || e);
+    }
+    entry.title = result.title;
+    entry.body = result.body;
+    entry.quote = result.quote;
+    entry.peculiar = result.peculiar;
+    entry.special = result.special;
+    entry.source = result.source;
+    entry.model = result.model || "";
+    entry.note = result.note || "";
+    entry.updatedAt = Date.now();
+    saveEntries();
+    busy = false;
+    if (btn) { btn.disabled = false; btn.textContent = "다시 각색"; }
+    if (activeEntryId === entry.id) openDetail(entry.id, true);
+    renderArchive();
+    var cur = entries[entries.length - 1];
+    if (cur && cur.id === entry.id) renderResult(entry);
+    toast(result.source === "offline" ? "내장 각색으로 새로 썼어요" : "같은 하루를 새로 각색했어요", 2600);
+  }
+
+  function setShooting(on, text) {
+    var btn = $("shootBtn");
+    if (on) {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="rec"></span> 각색 중…';
+      var area = $("resultArea");
+      area.innerHTML = '<div class="shooting"><div class="reel"></div><p class="shoot-text" id="shootText">' +
+        esc(text || "필름을 감는 중…") + '</p><p class="shoot-sub">보통 5~15초 걸려요 · 잠시만 기다려 주세요</p></div>';
+    } else {
+      btn.disabled = false;
+      btn.innerHTML = '<span class="rec"></span> 명장면 찍기';
+      var sh = document.querySelector(".shooting");
+      if (sh) sh.remove();
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     렌더링
+  ══════════════════════════════════════════════ */
+  function genreBadge(genre) {
+    var g = GENRES[genre] || GENRES.movie;
+    return '<span class="tk-genre">' + g.ico + " " + esc(g.label) + "</span>";
+  }
+
+  function entryHtml(entry) {
+    var g = GENRES[entry.genre] || GENRES.movie;
+    var bodyHtml = (entry.body || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+    var photoHtml = entry.photo
+      ? '<div class="filmframe"><img src="' + entry.photo + '" alt="함께 남긴 사진" loading="lazy"></div>'
+      : "";
+    var srcText = entry.source === "ai"
+      ? "AI가 각색함" + (entry.model ? " · " + esc(entry.model) : "")
+      : "내장 각색 엔진";
+    var noteHtml = (entry.source === "offline" && entry.note)
+      ? '<span class="ai-note">AI 연결이 어긋나 내장 각색으로 남김 · ' + esc(entry.note) + "</span>"
+      : "";
+    return '<article class="ticket">' +
+      '<div class="tk-top">' + genreBadge(entry.genre) +
+        '<span class="tk-no">' + esc(g.noLabel(entry.sceneNo || 1)) + "</span></div>" +
+      '<p class="tk-date">' + esc(entry.dotted || "") + " · " + esc(entry.dayLabel || "") + " · " + esc(entry.slot || "") + "</p>" +
+      "<h2 class=\"tk-title\">" + esc(entry.title) + "</h2>" +
+      photoHtml +
+      '<div class="perf"><span class="line"></span><i class="l"></i><i class="r"></i></div>' +
+      '<div class="scene-body">' + bodyHtml + "</div>" +
+      '<blockquote class="quote"><span class="qmark">“</span><p>' + esc(entry.quote) + "</p><p class=\"qsub\">ONE LINE</p></blockquote>" +
+      '<div class="notes">' +
+        '<div class="note"><div class="note-label">✦ 오늘의 특이점</div><p>' + esc(entry.peculiar) + "</p></div>" +
+        '<div class="note alt"><div class="note-label">☕ 일상에서 특별해진 것</div><p>' + esc(entry.special) + "</p></div>" +
+      "</div>" +
+      '<div class="tk-foot"><span class="tk-src">' + srcText + noteHtml + '</span><span class="stamp">FILM ROLL</span></div>' +
+      "</article>";
+  }
+
+  function renderResult(entry) {
+    $("resultArea").innerHTML = entryHtml(entry) +
+      '<div class="result-actions">' +
+        '<button class="btn solid" type="button" data-act="again" data-id="' + entry.id + '">다시 각색</button>' +
+        '<button class="btn" type="button" data-act="roll">필름 롤에서 보기</button>' +
+        '<button class="btn ghost" type="button" data-act="delete" data-id="' + entry.id + '">삭제</button>' +
+      "</div>";
+  }
+
+  function renderArchive() {
+    var list = $("rollList");
+    var shown = entries.filter(function (e) { return rollFilter === "all" || e.genre === rollFilter; })
+      .slice()
+      .sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+
+    var photos = entries.filter(function (e) { return e.photo; }).length;
+    $("rollSummary").textContent = entries.length
+      ? entries.length + "장면 · 사진 " + photos + "장"
+      : "아직 장면이 없어요";
+
+    if (!shown.length) {
+      list.innerHTML = '<div class="empty"><span class="reel-ico">🎞</span><p>' +
+        (entries.length ? "이 장르의 장면은 아직 없어요." : "아직 필름이 비어 있어요.<br>오늘의 하루를 한 줄 적으면 첫 장면이 남습니다.") +
+        "</p></div>";
+      return;
+    }
+    list.innerHTML = shown.map(function (e) {
+      var g = GENRES[e.genre] || GENRES.movie;
+      var thumb = e.photo
+        ? '<img src="' + e.photo + '" alt="" loading="lazy">'
+        : '<span class="ph">' + g.ico + "</span>";
+      return '<button class="roll-item" type="button" data-id="' + e.id + '">' +
+        '<span class="thumb">' + thumb + "</span>" +
+        '<span class="roll-meta">' +
+          '<span class="roll-line1"><span class="g">' + g.ico + " " + esc(g.label) + "</span>" +
+            '<span class="n">' + esc(g.noLabel(e.sceneNo || 1)) + "</span>" +
+            '<span class="d">' + esc((e.dotted || "").replace(/^\d{4}\./, "")) + "</span></span>" +
+          '<span class="roll-title">' + esc(e.title) + "</span>" +
+          '<span class="roll-quote">“' + esc(e.quote) + "”</span>" +
+        "</span></button>";
+    }).join("");
+  }
+
+  function updateRollCount() {
+    $("tabCount").textContent = entries.length;
+  }
+
+  function updateCount() {
+    $("countNow").textContent = $("sceneInput").value.length;
+  }
+
+  function renderGenreChips() {
+    Array.prototype.forEach.call(document.querySelectorAll("#genreChips .genre"), function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-genre") === selectedGenre ? "true" : "false");
+    });
+  }
+
+  function renderFilters() {
+    Array.prototype.forEach.call(document.querySelectorAll("#rollFilters .filter"), function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-filter") === rollFilter ? "true" : "false");
+    });
+  }
+
+  function updateModeLine() {
+    var dot = $("modeDot");
+    var txt = $("modeText");
+    if (settings.apiKey) {
+      dot.classList.add("on");
+      txt.textContent = "Gemini 연결됨 · " + keySourceLabel();
+    } else {
+      dot.classList.remove("on");
+      txt.textContent = "키 없이 내장 각색 엔진으로 동작해요";
+    }
+  }
+
+  function renderKeyStatus() {
+    var el = $("keyStatus");
+    if (!el) return;
+    if (settings.apiKey) {
+      el.innerHTML = '<span class="dot-live on"></span><span>연결되어 있어요 · ' + esc(keySourceLabel()) + "</span>";
+    } else {
+      el.innerHTML = '<span class="dot-live"></span><span>키가 없어 내장 각색 엔진으로 동작합니다</span>';
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     탭 · 뷰
+  ══════════════════════════════════════════════ */
+  function switchView(name) {
+    var compose = name === "compose";
+    $("view-compose").classList.toggle("hidden", !compose);
+    $("view-roll").classList.toggle("hidden", compose);
+    $("tabCompose").classList.toggle("active", compose);
+    $("tabRoll").classList.toggle("active", !compose);
+    $("tabCompose").setAttribute("aria-selected", compose ? "true" : "false");
+    $("tabRoll").setAttribute("aria-selected", compose ? "false" : "true");
+    if (!compose) renderArchive();
+  }
+
+  /* ══════════════════════════════════════════════
+     상세 · 삭제
+  ══════════════════════════════════════════════ */
+  function findEntry(id) {
+    for (var i = 0; i < entries.length; i++) if (entries[i].id === id) return entries[i];
+    return null;
+  }
+
+  function openDetail(id, keep) {
+    var entry = findEntry(id);
+    if (!entry) return;
+    activeEntryId = id;
+    $("detailBody").innerHTML = entryHtml(entry);
+    $("detailModal").classList.remove("hidden");
+    $("againBtn").disabled = false;
+    $("againBtn").textContent = "다시 각색";
+    if (!keep) $("detailSheet").scrollTop = 0;
+  }
+  function closeDetail() {
+    $("detailModal").classList.add("hidden");
+    activeEntryId = null;
+  }
+
+  function askDelete(id) {
+    var entry = findEntry(id);
+    if (!entry) return;
+    pendingDelete = id;
+    $("confirmText").innerHTML = "이 장면을 필름 롤에서 지울까요?<br><span style=\"font-size:.76rem;color:#95866e\">" +
+      esc(entry.title) + " · 지운 장면은 되돌릴 수 없어요.</span>";
+    $("confirmModal").classList.remove("hidden");
+  }
+  var pendingDelete = null;
+
+  function doDelete() {
+    var id = pendingDelete;
+    pendingDelete = null;
+    $("confirmModal").classList.add("hidden");
+    if (!id) return;
+    entries = entries.filter(function (e) { return e.id !== id; });
+    saveEntries();
+    if (activeEntryId === id) closeDetail();
+    var res = $("resultArea");
+    if (res.querySelector('[data-act="delete"][data-id="' + id + '"]')) res.innerHTML = "";
+    renderArchive();
+    updateRollCount();
+    updateStorageInfo();
+    toast("장면을 지웠어요", 2400);
+  }
+
+  /* ══════════════════════════════════════════════
+     사진
+  ══════════════════════════════════════════════ */
+  function fileToDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(String(r.result || "")); };
+      r.onerror = function () { reject(new Error("파일을 읽지 못했어요")); };
+      r.readAsDataURL(file);
+    });
+  }
+  function compressImage(dataUrl, maxSide, quality) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          var scale = Math.min(1, maxSide / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale));
+          var chh = Math.max(1, Math.round(h * scale));
+          var c = document.createElement("canvas");
+          c.width = cw; c.height = chh;
+          var ctx = c.getContext("2d");
+          ctx.fillStyle = "#fffaf0";
+          ctx.fillRect(0, 0, cw, chh);
+          ctx.drawImage(img, 0, 0, cw, chh);
+          resolve(c.toDataURL("image/jpeg", quality));
+        } catch (e) { reject(e); }
+      };
+      img.onerror = function () { reject(new Error("사진을 열지 못했어요")); };
+      img.src = dataUrl;
+    });
+  }
+  async function handlePhoto(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { toast("사진 파일만 곁들일 수 있어요"); return; }
+    toast("사진을 줄이는 중…", 1400);
+    try {
+      var raw = await fileToDataUrl(file);
+      var out = await compressImage(raw, 1000, 0.72);
+      if (out.length > 420000) out = await compressImage(raw, 720, 0.62);
+      currentPhoto = out;
+      $("photoImg").src = out;
+      $("photoPreview").classList.remove("hidden");
+      $("photoAdd").classList.add("hidden");
+      toast("사진을 곁들일 준비가 됐어요", 1800);
+    } catch (e) {
+      toast("사진을 붙이지 못했어요 (" + (e.message || "오류") + ")");
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     백업
+  ══════════════════════════════════════════════ */
+  function exportJson() {
+    if (!entries.length) { toast("내보낼 장면이 아직 없어요"); return; }
+    var payload = {
+      app: "today-scene",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      entries: entries
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var d = new Date();
+    var name = "today-scene-" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "-" + pad2(d.getHours()) + pad2(d.getMinutes()) + ".json";
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 400);
+    toast(entries.length + "장면을 " + name + "(으)로 내보냈어요", 3600);
+  }
+
+  function importJson(file) {
+    if (!file) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var data = JSON.parse(String(r.result || ""));
+        var arr = Array.isArray(data) ? data : (data && Array.isArray(data.entries) ? data.entries : null);
+        if (!arr) throw new Error("필름 롤 백업 파일이 아니에요");
+        var valid = arr.filter(validEntry);
+        if (!valid.length) throw new Error("가져올 장면이 없어요");
+        var existing = {};
+        entries.forEach(function (e) { existing[e.id] = true; });
+        var added = 0;
+        valid.forEach(function (e) {
+          if (existing[e.id]) return;
+          var genre = GENRES[e.genre] ? e.genre : "movie";
+          var copy = {
+            id: uid(),
+            genre: genre,
+            sceneNo: Number(e.sceneNo) || nextSceneNo(genre),
+            title: String(e.title || "제목 없는 장면"),
+            body: (Array.isArray(e.body) ? e.body : []).map(function (p) { return String(p || ""); }).filter(Boolean),
+            quote: String(e.quote || ""),
+            peculiar: String(e.peculiar || ""),
+            special: String(e.special || ""),
+            input: String(e.input || ""),
+            photo: typeof e.photo === "string" ? e.photo : "",
+            dateLabel: String(e.dateLabel || ""),
+            dayLabel: String(e.dayLabel || ""),
+            slot: String(e.slot || ""),
+            season: String(e.season || ""),
+            dotted: String(e.dotted || ""),
+            source: e.source === "ai" ? "ai" : "offline",
+            model: String(e.model || ""),
+            note: "",
+            createdAt: Number(e.createdAt) || Date.now()
+          };
+          if (!copy.body.length) return;
+          if (copy.photo && copy.photo.length > 900000) copy.photo = "";
+          if (!copy.quote) copy.quote = copy.body[0].slice(0, 40);
+          if (!copy.peculiar) copy.peculiar = "오늘만의 결이 남아 있는 하루였습니다.";
+          if (!copy.special) copy.special = "흔한 것 하나가 오늘은 조금 다르게 보였습니다.";
+          entries.push(copy);
+          added++;
+        });
+        if (!added) { toast("이미 모두 들어 있는 장면이에요"); return; }
+        saveEntries();
+        renderArchive();
+        updateRollCount();
+        updateStorageInfo();
+        toast(added + "장면을 필름 롤에 더했어요", 3200);
+      } catch (e) {
+        toast("가져오지 못했어요 (" + (e.message || "파일 오류") + ")", 4200);
+      }
+    };
+    r.onerror = function () { toast("파일을 읽지 못했어요"); };
+    r.readAsText(file);
+  }
+
+  function updateStorageInfo() {
+    var size = 0;
+    try { size = (localStorage.getItem(ENTRIES_KEY) || "").length; } catch (e) {}
+    var kb = (size / 1024).toFixed(1);
+    var photos = entries.filter(function (e) { return e.photo; }).length;
+    $("storageInfo").textContent = entries.length + "장면 · 사진 " + photos + "장 · 약 " + kb + "KB 사용 중";
+  }
+
+  /* ══════════════════════════════════════════════
+     설정 동작
+  ══════════════════════════════════════════════ */
+  function openSettings() {
+    if (!settings.apiKey) importDonorKey();
+    $("apiKeyInput").value = settings.apiKey || "";
+    $("apiKeyInput").type = "password";
+    $("keyToggle").textContent = "보기";
+    renderKeyStatus();
+    updateModeLine();
+    updateStorageInfo();
+    $("settingsModal").classList.remove("hidden");
+  }
+  function closeSettings() {
+    $("settingsModal").classList.add("hidden");
+  }
+
+  async function testKey() {
+    var key = $("apiKeyInput").value.trim() || settings.apiKey;
+    if (!key) { toast("먼저 Gemini API 키를 넣어 주세요"); return; }
+    var btn = $("keyTest");
+    btn.disabled = true;
+    btn.textContent = "확인 중…";
+    $("keyStatus").innerHTML = '<span class="dot-live"></span><span>연결을 확인하는 중…</span>';
+    var t0 = Date.now();
+    try {
+      await callWithFallback("한국어로 '연결되었습니다'라고만 한 줄 답해 주세요.", key, null, function (model, i) {
+        $("keyStatus").innerHTML = '<span class="dot-live"></span><span>「' + esc(model) + "」 확인 중… (" + (i + 1) + "/" + MODELS.length + ")</span>";
+      });
+      var ms = Date.now() - t0;
+      $("keyStatus").innerHTML = '<span class="dot-live on"></span><span>연결됐어요 · ' + esc(lastModelUsed) + " · " + ms + "ms</span>";
+      toast("Gemini에 연결됐어요 · " + lastModelUsed, 3600);
+    } catch (e) {
+      $("keyStatus").innerHTML = '<span class="dot-live"></span><span>연결하지 못했어요 · ' + esc(friendlyAiError(e)) + "</span>";
+      toast("연결하지 못했어요 · " + friendlyAiError(e), 4200);
+    }
+    btn.disabled = false;
+    btn.textContent = "연결 테스트";
+  }
+
+  /* ══════════════════════════════════════════════
+     이벤트
+  ══════════════════════════════════════════════ */
+  function bind() {
+    $("gearBtn").addEventListener("click", openSettings);
+    $("settingsClose").addEventListener("click", closeSettings);
+    $("settingsModal").addEventListener("click", function (e) {
+      if (e.target === $("settingsModal")) closeSettings();
+    });
+
+    $("tabCompose").addEventListener("click", function () { switchView("compose"); });
+    $("tabRoll").addEventListener("click", function () { switchView("roll"); });
+
+    $("genreChips").addEventListener("click", function (e) {
+      var btn = e.target.closest(".genre");
+      if (!btn) return;
+      selectedGenre = btn.getAttribute("data-genre");
+      renderGenreChips();
+      saveDraft();
+    });
+
+    $("sceneInput").addEventListener("input", function () {
+      updateCount();
+      clearTimeout(draftTimer);
+      draftTimer = setTimeout(saveDraft, 350);
+    });
+
+    $("shootBtn").addEventListener("click", shoot);
+
+    $("photoAdd").addEventListener("click", function () { $("photoInput").click(); });
+    $("photoInput").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      handlePhoto(f);
+      e.target.value = "";
+    });
+    $("photoRemove").addEventListener("click", function () {
+      currentPhoto = null;
+      $("photoPreview").classList.add("hidden");
+      $("photoAdd").classList.remove("hidden");
+      $("photoImg").removeAttribute("src");
+    });
+
+    $("resultArea").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-act]");
+      if (!btn) return;
+      var act = btn.getAttribute("data-act");
+      if (act === "again") {
+        var entry = findEntry(btn.getAttribute("data-id"));
+        if (entry) regenerate(entry);
+      } else if (act === "delete") {
+        askDelete(btn.getAttribute("data-id"));
+      } else if (act === "roll") {
+        switchView("roll");
+        var res = $("resultArea");
+        var id = res.querySelector('[data-act="delete"]');
+        if (id) {
+          var target = document.querySelector('.roll-item[data-id="' + id.getAttribute("data-id") + '"]');
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    });
+
+    $("rollFilters").addEventListener("click", function (e) {
+      var btn = e.target.closest(".filter");
+      if (!btn) return;
+      rollFilter = btn.getAttribute("data-filter");
+      renderFilters();
+      renderArchive();
+    });
+
+    $("rollList").addEventListener("click", function (e) {
+      var item = e.target.closest(".roll-item");
+      if (!item) return;
+      openDetail(item.getAttribute("data-id"));
+    });
+
+    $("detailClose").addEventListener("click", closeDetail);
+    $("detailModal").addEventListener("click", function (e) {
+      if (e.target === $("detailModal")) closeDetail();
+    });
+    $("againBtn").addEventListener("click", function () {
+      var entry = findEntry(activeEntryId);
+      if (entry) regenerate(entry);
+    });
+    $("deleteBtn").addEventListener("click", function () {
+      if (activeEntryId) askDelete(activeEntryId);
+    });
+
+    $("confirmCancel").addEventListener("click", function () {
+      pendingDelete = null;
+      $("confirmModal").classList.add("hidden");
+    });
+    $("confirmModal").addEventListener("click", function (e) {
+      if (e.target === $("confirmModal")) {
+        pendingDelete = null;
+        $("confirmModal").classList.add("hidden");
+      }
+    });
+    $("confirmOk").addEventListener("click", doDelete);
+
+    $("keySave").addEventListener("click", function () {
+      var v = $("apiKeyInput").value.trim();
+      settings.apiKey = v;
+      settings.keySource = v ? "manual" : "";
+      saveSettings();
+      toast(v ? "키를 저장했어요" : "키를 비웠어요 · 내장 각색으로 동작해요", 2800);
+    });
+    $("keyClear").addEventListener("click", function () {
+      settings.apiKey = "";
+      settings.keySource = "";
+      saveSettings();
+      $("apiKeyInput").value = "";
+      toast("저장된 키를 지웠어요", 2600);
+    });
+    $("keyToggle").addEventListener("click", function () {
+      var inp = $("apiKeyInput");
+      var show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      $("keyToggle").textContent = show ? "숨기기" : "보기";
+    });
+    $("keyTest").addEventListener("click", testKey);
+
+    $("exportBtn").addEventListener("click", exportJson);
+    $("importBtn").addEventListener("click", function () { $("importInput").click(); });
+    $("importInput").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      importJson(f);
+      e.target.value = "";
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (!$("confirmModal").classList.contains("hidden")) {
+        pendingDelete = null;
+        $("confirmModal").classList.add("hidden");
+      } else if (!$("detailModal").classList.contains("hidden")) {
+        closeDetail();
+      } else if (!$("settingsModal").classList.contains("hidden")) {
+        closeSettings();
+      }
+    });
+  }
+
+  /* ══════════════════════════════════════════════
+     시작
+  ══════════════════════════════════════════════ */
+  function init() {
+    loadAll();
+    importDonorKey();
+    $("dateline").textContent = (function () {
+      var d = new Date();
+      var info = dateInfo(d);
+      return info.dotted + "  " + info.dayLabel + "  ·  " + info.slot;
+    })();
+    restoreDraft();
+    renderGenreChips();
+    renderFilters();
+    updateCount();
+    updateModeLine();
+    updateRollCount();
+    renderArchive();
+    bind();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
