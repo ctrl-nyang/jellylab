@@ -734,11 +734,15 @@
   }
   /* 예전 기록(영화·드라마·소설)을 추억 에세이 한 가지 결로 이어 붙인다 */
   function migrateEntries() {
-    var legacy = false;
+    var needFix = false;
+    var seen = {};
     entries.forEach(function (e) {
-      if (e.genre !== "essay") { e.genre = "essay"; legacy = true; }
+      if (e.genre !== "essay") { e.genre = "essay"; needFix = true; }
+      var n = Number(e.sceneNo) || 0;
+      if (n <= 0 || seen[n]) needFix = true;
+      else seen[n] = 1;
     });
-    if (!legacy) return;
+    if (!needFix) return;
     /* 장르별로 따로 매기던 번호를 쓴 순서대로 다시 이어 붙인다 */
     entries.slice()
       .sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); })
@@ -1578,12 +1582,14 @@
         var existing = {};
         entries.forEach(function (e) { existing[e.id] = true; });
         var added = 0;
+        /* 오래된 하루부터 번호가 겹치지 않게 이어 붙인다 */
+        valid.sort(function (a, b) { return (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0); });
         valid.forEach(function (e) {
           if (existing[e.id]) return;
           var copy = {
             id: uid(),
             genre: "essay",
-            sceneNo: Number(e.sceneNo) || nextSceneNo(),
+            sceneNo: nextSceneNo(),
             title: String(e.title || "제목 없는 추억"),
             body: (Array.isArray(e.body) ? e.body : []).map(function (p) { return String(p || ""); }).filter(Boolean),
             quote: String(e.quote || ""),
